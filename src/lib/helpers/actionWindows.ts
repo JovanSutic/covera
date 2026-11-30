@@ -33,7 +33,10 @@ export interface ActionWindowSubject extends ProofWindowSubject {
   id: string;
   /** D16: set by `confirmAirbnbFiling` in the same write that files the claim. */
   claimFiled?: boolean;
-  /** The guest inspection link, when one exists. */
+  /**
+   * D6: the reservation's inspection record, when one exists — the thing the guest's link IS.
+   * It blocks button 2 because `POST /inspections` answers `409 INSPECTION_ALREADY_EXISTS`.
+   */
   hasInspection?: boolean;
   /**
    * D1/D2: an outstanding `inspection_proof` grant for this stay — `grantState(...) === "active"`.
@@ -75,6 +78,7 @@ const TOOLTIP = {
   guestInspectionLink: "actionWindows.tooltip.guestInspectionLink",
   notCovered: "actionWindows.tooltip.notCovered",
   pastCheckInGrace: "actionWindows.tooltip.pastCheckInGrace",
+  noPhotoProof: "actionWindows.tooltip.noPhotoProof",
   hasInspection: "actionWindows.tooltip.hasInspection",
   startClaim: "actionWindows.tooltip.startClaim",
   tooEarly: "actionWindows.tooltip.tooEarly",
@@ -184,11 +188,15 @@ export function getActionWindows({
   const nextStayStarted = nextStarts !== null && now >= nextStarts;
   const canManageClaimPhotos = !nextStayStarted && !claimFiled;
 
-  // Button 2 (doc rule 2): the guest runs the inspection, so the link opens once the
-  // reservation is COVERED and closes one hour past the effective check-in.
+  // Button 2 (doc rule 2): the guest's link IS the reservation's inspection, so this button
+  // creates that record. It opens once the reservation is COVERED and closes one hour past the
+  // effective check-in. `hasPhotoProof` is part of the rule because `POST /inspections` refuses
+  // with INSPECTION_NO_PHOTO_PROOF, and COVERED does not imply it — `CreateReservation` accepts
+  // `status` and `hasPhotoProof` as independent fields.
   const pastCheckInGrace = checkIn !== null && now > checkIn + INSPECTION_GRACE_MS;
+  const hasPhotoProof = Boolean(reservation.hasPhotoProof);
   const canCreateGuestInspectionLink =
-    isCovered && !pastCheckInGrace && !reservation.hasInspection;
+    isCovered && !pastCheckInGrace && hasPhotoProof && !reservation.hasInspection;
 
   // Button 3 (doc rule 3): the claim window's own bounds come from `claimDeadline`, and the
   // next stay's start is the only bound this module adds.
@@ -230,13 +238,20 @@ export function getActionWindows({
     },
     guestInspectionLink: {
       enabled: canCreateGuestInspectionLink,
+      // The chain's order is unchanged from before this feature, with `noPhotoProof` added
+      // LAST: the existing reasons keep their precedence, and a missing photo proof is only
+      // worth saying when none of them applies. An existing inspection outranks it — that is
+      // the state where the host's goal is already met, and an inspection cannot exist without
+      // a photo proof in the first place.
       tooltipKey: !isCovered
         ? TOOLTIP.notCovered
         : pastCheckInGrace
           ? TOOLTIP.pastCheckInGrace
           : reservation.hasInspection
             ? TOOLTIP.hasInspection
-            : TOOLTIP.guestInspectionLink,
+            : !hasPhotoProof
+              ? TOOLTIP.noPhotoProof
+              : TOOLTIP.guestInspectionLink,
     },
     startClaim: {
       enabled: canStartClaim,

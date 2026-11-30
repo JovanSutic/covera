@@ -58,9 +58,10 @@ vi.mock("@/lib/api/queries/incidents", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/queries/incidents")>()),
   useIncidents,
 }));
-// The guest message section now renders from the reservation's ACTIVE access grant
-// (D10), which the page reads through this hook — the same hook and key
-// `ReservationLinksSection` uses. Without the mock the read would fire a real request.
+// The page reads the reservation's access grants through this hook: they are the page's
+// single `now`-dated answer to "is there a live link", which feeds both the guest
+// section's message (D10) and button 4's window (D2). Without the mock the read would
+// fire a real request — the same hook and key `ReservationLinksSection` uses.
 vi.mock("@/lib/api/queries/specialAccess", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/queries/specialAccess")>()),
   useSpecialAccessList,
@@ -223,8 +224,9 @@ beforeEach(() => {
     isError: false,
   });
 
-  // Default: no grants, so the guest message section is absent unless a test says
-  // otherwise. An active grant is one with no `revokedAt`/`usedAt` and a future expiry.
+  // Default: no grants. The guest's section does not read them — it reads the reservation's
+  // `inspection` — but button 4's rule does, and the page must not fire a real request.
+  // An active grant is one with no `revokedAt`/`usedAt` and a future expiry.
   useSpecialAccessList.mockReturnValue({
     data: [],
     isLoading: false,
@@ -327,20 +329,28 @@ describe("ReservationPage", () => {
     ).not.toBeDisabled();
   });
 
-  it("shows the guest message section when an active access link exists, and copies it", async () => {
+  it("shows the guest inspection flag and its message together once the stay has one", async () => {
+    // `reservation()` carries an inspection by default, and that record is the whole source:
+    // the grant list is mocked empty here, so nothing about a link's existence is consulted.
     useReservation.mockReturnValue({ data: reservation(), isLoading: false, isError: false });
-    useSpecialAccessList.mockReturnValue({
-      data: [activeGrant()],
-      isLoading: false,
-      isError: false,
-    });
 
     render(<ReservationPage />, { wrapper: Wrapper });
 
+    // One section: the flag saying the inspection exists, and the message that carries its
+    // link. The page's own `reservation.inspection` is what both read (D2).
+    expect(
+      screen.getByText("reservationPage.guestInspection.title"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("reservationPage.guestInspection.inspectionCreated"),
+    ).toBeInTheDocument();
     expect(screen.getByText("reservationPage.guestMessage.title")).toBeInTheDocument();
     expect(screen.getByText("reservationPage.guestMessage.hint")).toBeInTheDocument();
 
     const textarea = screen.getByLabelText("reservationPage.guestMessage.title");
+    // `t()` is stubbed to return the key and DISCARD its interpolation options, so the URL
+    // the message carries is not visible here — `GuestInspectionSection.test.tsx` pins that
+    // with a `t` that records them.
     expect((textarea as HTMLTextAreaElement).value).toContain(
       "guestInspectionMessage.messageTemplate",
     );
@@ -354,18 +364,62 @@ describe("ReservationPage", () => {
     });
   });
 
-  it("hides the guest message section when the reservation has no active access link", () => {
+  it("does not report a cleaner's grant as the guest's link", () => {
+    // The reported bug, end to end. This stay is PENDING_PROOF and its only grant came from
+    // "Grant special photo access" — a cleaner's link. Both buttons used to mint that same
+    // object, so the section announced "Link created" and offered the guest message anyway.
+    // It reads the inspection now, and this stay has none.
+    useReservation.mockReturnValue({
+      data: reservation({ status: "PENDING_PROOF", inspection: undefined }),
+      isLoading: false,
+      isError: false,
+    });
+    useSpecialAccessList.mockReturnValue({
+      data: [activeGrant()],
+      isLoading: false,
+      isError: false,
+    });
+
+    render(<ReservationPage />, { wrapper: Wrapper });
+
+    expect(
+      screen.queryByText("reservationPage.guestInspection.inspectionCreated"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("reservationPage.guestMessage.title"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("keeps the message hidden with no inspection, while the section and its button stay", () => {
     useReservation.mockReturnValue({
       data: reservation({ inspection: undefined }),
       isLoading: false,
       isError: false,
     });
-    // The `beforeEach` mock returns no grants, which is what the section keys on now.
 
     render(<ReservationPage />, { wrapper: Wrapper });
 
+    // The section does not disappear — it is where the inspection is created. Only the text
+    // to send is absent, because there is no link to send.
+    expect(
+      screen.getByText("reservationPage.guestInspection.title"),
+    ).toBeInTheDocument();
+    // Reached through the label rather than by role and name: `ActionButton` gives its
+    // tooltip trigger the same accessible name it gives the button.
+    expect(
+      screen
+        .getByText("reservationPage.guestInspection.create")
+        .closest("button"),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.queryByText("reservationPage.guestInspection.inspectionCreated"),
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByText("reservationPage.guestMessage.title"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "guestInspectionMessage.copyButton" }),
     ).not.toBeInTheDocument();
   });
 

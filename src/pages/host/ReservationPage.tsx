@@ -9,14 +9,13 @@ import { ReservationTimeSection } from "@/components/host/ReservationTimeSection
 import { ReservationProofSection } from "@/components/host/ReservationProofSection";
 import { ReservationIncidentSection } from "@/components/host/incident/ReservationIncidentSection";
 import { ReservationLinksSection } from "@/components/host/ReservationLinksSection";
-import { CopyMessageSection } from "@/components/shared/CopyMessageSection";
+import { GuestInspectionSection } from "@/components/host/GuestInspectionSection";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { useApartmentsHost } from "@/lib/api/queries/apartment";
 import { useReservation } from "@/lib/api/queries/reservation";
 import { useReservations } from "@/lib/api/queries/reservations";
 import { useSpecialAccessList } from "@/lib/api/queries/specialAccess";
-import { SIBLING_LIMIT } from "@/lib/helpers/actionWindows";
-import { guestInspectionLinkUrl } from "@/lib/helpers/guestInspectionUrl";
+import { getActionWindows, SIBLING_LIMIT } from "@/lib/helpers/actionWindows";
 import { getProofWindowState } from "@/lib/helpers/proofWindow";
 import { grantState } from "@/lib/helpers/specialAccessState";
 import { appPaths, buildPath, useRouteParams } from "@/lib/router";
@@ -47,9 +46,9 @@ export default function ReservationPage() {
     limit: SIBLING_LIMIT,
   });
 
-  // D10: the same hook and key `ReservationLinksSection` uses, so this is a cache read
-  // rather than a second request — the page and the section cannot disagree about which
-  // grant the guest message carries.
+  // D2: the same hook and key `ReservationLinksSection` uses, so this is a cache read rather
+  // than a second request — the page and the section cannot disagree about whether button 4
+  // is blocked by a live grant.
   const { data: grants = [] } = useSpecialAccessList(reservationId);
 
   const apartmentPath = withLang(
@@ -88,9 +87,30 @@ export default function ReservationPage() {
   const now = Date.now();
   const proofWindow = getProofWindowState(reservation, now);
 
-  // D2/D10: the first ACTIVE grant — a used, revoked or expired one is not a link the host
-  // can still send. `now` is the page's single clock (invariant 10), not a second one.
+  // D2: the first ACTIVE grant — a used, revoked or expired one is not a link the host can
+  // still send. `now` is the page's single clock (invariant 10), not a second one.
+  //
+  // This answers button 4's rule and nothing else: the guest's section reads
+  // `reservation.inspection`, because a grant is a cleaner's credential and the two are
+  // indistinguishable objects (both mint `inspection_proof` with this `reservationId`).
   const activeGrant = grants.find((grant) => grantState(grant, now) === "active");
+
+  // Invariant 9: the page's ONE call to the rule table, feeding both link sections — the
+  // guest link's button and button 4's. Two calls would be two answers to the same question,
+  // and the two buttons' rules share inputs (`status`, the neighbour stays, `now`).
+  const windows = getActionWindows({
+    reservation: {
+      ...reservation,
+      // `hasInspection` is derived here because the API's reservation carries the inspection
+      // object, not the helper's flag.
+      hasInspection: Boolean(reservation.inspection?.id),
+      // D2: button 4 is blocked while a live link exists, and this list already answers
+      // whether one does.
+      hasActiveLink: Boolean(activeGrant),
+    },
+    siblings: siblingPage?.data ?? [],
+    now,
+  });
 
   return (
     <PageLayout size="lg">
@@ -113,18 +133,14 @@ export default function ReservationPage() {
           onDeleted={() => navigate(apartmentPath)}
         />
 
-        {/* D17/D18: both access-link affordances, each gated by its own window from the
-            ONE helper. `hasInspection` is derived here because the API's reservation
-            carries the inspection object, not the helper's flag. */}
+        {/* D17/D18: the access links — button 4 and the list of every link this reservation
+            has. Button 2 lives in the Guest inspection section below, beside the message that
+            carries its link. Each button reads its own window from the ONE helper. */}
         <ReservationLinksSection
           reservationId={reservationId}
           apartmentId={id}
-          reservation={{
-            ...reservation,
-            hasInspection: Boolean(reservation.inspection?.id),
-          }}
-          siblings={siblingPage?.data ?? []}
           now={now}
+          specialAccessWindow={windows.specialPhotoAccess}
         />
 
         <ReservationProofSection
@@ -143,31 +159,19 @@ export default function ReservationPage() {
           }
         />
 
-        {/* The guest message, shown in place rather than behind a popover. It renders
-            only when an active access link exists — without one there is nothing to send,
-            so the section is absent rather than empty. The text is the same
+        {/* The guest's inspection and the message that carries it, in one section: the message
+            IS the link, so the text is absent until the inspection exists — the section itself
+            is always here, with its button. The source is the reservation's own `inspection`,
+            not the grant list: a grant belongs to a cleaner, and reading one here is what made
+            a cleaner's link show up as the guest's. The text is the same
             `guestInspectionMessage.messageTemplate` the table's kebab popover copies. */}
-        {activeGrant && (
-          <CopyMessageSection
-            title={t("reservationPage.guestMessage.title")}
-            message={t("guestInspectionMessage.messageTemplate", {
-              guestName: reservation.guestName,
-              // Prep 4a: absolute, because the host pastes this into a message. D8: the
-              // ONE builder, the same one the table's popover and the section use.
-              guestInspectionUrl: guestInspectionLinkUrl({
-                apartmentId: id,
-                reservationId,
-                accessId: activeGrant.accessId,
-                origin: window.location.origin,
-              }),
-            })}
-            copyLabel={t("guestInspectionMessage.copyButton")}
-            copySuccess={t("guestInspectionMessage.toastCopySuccess")}
-            copyError={t("guestInspectionMessage.toastCopyError")}
-            hint={t("reservationPage.guestMessage.hint")}
-            rows={6}
-          />
-        )}
+        <GuestInspectionSection
+          reservationId={reservationId}
+          apartmentId={id}
+          guestName={reservation.guestName}
+          inspection={reservation.inspection}
+          createWindow={windows.guestInspectionLink}
+        />
 
         {/* D2: a compact status report that links to the claim page — the guidance
             copy lives there. `now` is the page's own single clock (D46), and the two

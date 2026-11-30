@@ -98,10 +98,29 @@ describe("button 2 — guest inspection link", () => {
     expect(windows(mine).guestInspectionLink.enabled).toBe(true);
   });
 
-  it("is shut once a link already exists", () => {
+  it("is shut once the inspection already exists", () => {
     const result = windows(stay({ id: "a", hasInspection: true }));
 
     expect(result.guestInspectionLink.enabled).toBe(false);
+    expect(result.guestInspectionLink.tooltipKey).toBe("actionWindows.tooltip.hasInspection");
+  });
+
+  it("is shut without a photo proof, because the backend refuses to create one", () => {
+    // `POST /inspections` answers INSPECTION_NO_PHOTO_PROOF, and COVERED does not imply it:
+    // `CreateReservation` takes `status` and `hasPhotoProof` as independent fields, so a
+    // covered stay can still have none. Offering the button would offer a call that can only
+    // fail.
+    const result = windows(stay({ id: "a", hasPhotoProof: false }));
+
+    expect(result.guestInspectionLink.enabled).toBe(false);
+    expect(result.guestInspectionLink.tooltipKey).toBe("actionWindows.tooltip.noPhotoProof");
+  });
+
+  it("prefers the existing inspection over the missing photo proof as the reason", () => {
+    // Both are true; the host's own goal — an inspection — is the more useful thing to say,
+    // and an inspection can only exist on a stay that had a photo proof anyway.
+    const result = windows(stay({ id: "a", hasPhotoProof: false, hasInspection: true }));
+
     expect(result.guestInspectionLink.tooltipKey).toBe("actionWindows.tooltip.hasInspection");
   });
 });

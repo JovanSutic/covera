@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Camera, Check, Copy, Link2, Loader2, Trash2 } from "lucide-react";
+import { Camera, Check, Copy, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { ActionButton } from "@/components/shared/ActionButton";
@@ -17,13 +17,9 @@ import {
   revokeSpecialAccess,
 } from "@/lib/api/specialAccess";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
-import { getActionWindows } from "@/lib/helpers/actionWindows";
-import type {
-  ActionWindowSubject,
-  SiblingStay,
-} from "@/lib/helpers/actionWindows";
+import type { ActionWindow } from "@/lib/helpers/actionWindows";
 import type { ClaimTone } from "@/lib/helpers/claimStatus";
-import { guestInspectionLinkUrl } from "@/lib/helpers/guestInspectionUrl";
+import { accessLinkUrl } from "@/lib/helpers/accessLinkUrl";
 import {
   grantState,
   grantStateLabelKey,
@@ -32,20 +28,22 @@ import {
 } from "@/lib/helpers/specialAccessState";
 
 interface ReservationLinksSectionProps {
-  /** The reservation the link is scoped to. */
+  /** The reservation the links are scoped to. */
   reservationId: string;
   /** For the apartment's reservation list invalidation after a revoke (invariant 6). */
   apartmentId: string;
-  /** D14/D13: the stay itself — `status` and the four datetimes the windows are read from. */
-  reservation: ActionWindowSubject;
-  /** D14: the apartment's other stays, which bound buttons 2 and 4 in time. */
-  siblings: readonly SiblingStay[];
   /**
    * The page's single clock, passed in rather than read here (invariant 10): the
    * reservation page already computes one `now`, and a second `Date.now()` in the same
-   * render is a second answer to the same question.
+   * render is a second answer to the same question. The list's chips are dated by it.
    */
   now: number;
+  /**
+   * Button 4's window, from the page's single `getActionWindows` call (invariant 9).
+   * The rule needs the neighbouring stays, which the page already holds, so the section
+   * is handed the answer rather than the inputs.
+   */
+  specialAccessWindow: ActionWindow;
 }
 
 /**
@@ -64,13 +62,15 @@ const GRANT_TONES: Record<GrantState, ClaimTone> = {
  * Prep 5 / the Feature section: a host with several apartments cannot always be on site,
  * so they mint a short-lived link for a photographer or a cleaner who has no account.
  *
- * D17/D18: this section owns BOTH access-link affordances. The guest inspection link was
- * moved here from the actions bar, and beside it sits the special photo access grant. They
- * are the same kind of thing — a link for someone who has no account — so they are one
- * section with two windows, not two sections.
+ * The guest's own inspection link is NOT here: it lives beside the message that carries it
+ * (`GuestInspectionSection`), because the two are only useful together. What is left is the
+ * other half of the same idea — a link for someone the booking does not know — plus the list
+ * that shows every link this reservation has, including the guest's.
  *
- * D19: BOTH buttons mint the same `inspection_proof` grant. They differ only in WHEN each
- * may be issued (the window) and in what their copy explains.
+ * Button 4 is the CLEANER's link — an `inspection_proof` grant — and this section is now the
+ * only surface that mints one. The guest's button used to mint the same object with the same
+ * `reservationId`, which is what made a cleaner's link show up as the guest's; it creates the
+ * reservation's inspection instead (`POST /inspections`), so the two no longer meet.
  *
  * D18: ONLY `inspection_proof` is offered. `damage_evidence` is in the API enum but no
  * endpoint accepts it, so a link minted with it would open nothing.
@@ -84,15 +84,14 @@ const GRANT_TONES: Record<GrantState, ClaimTone> = {
  * The copy affordance is `IncidentFieldLink`'s (D22): a readonly input, a copy button,
  * and a 2 s tick that clears the "Copied" label.
  *
- * Invariant 9: every enable rule and every tooltip reason comes from `getActionWindows`.
- * Neither button does its own arithmetic.
+ * Invariant 9: the button does no arithmetic of its own — `enabled` and its tooltip reason
+ * are the page's `getActionWindows` answer for button 4.
  */
 export function ReservationLinksSection({
   reservationId,
   apartmentId,
-  reservation,
-  siblings,
   now,
+  specialAccessWindow,
 }: ReservationLinksSectionProps) {
   const { t } = useTranslation("host");
   const queryClient = useQueryClient();
@@ -100,17 +99,7 @@ export function ReservationLinksSection({
 
   const listQuery = useSpecialAccessList(reservationId);
 
-  // D1/D2: an outstanding `inspection_proof` grant is a fact about THIS reservation's own
-  // state, which the list already answers — so the rule table reads a flag and stays pure.
   const grants = listQuery.data ?? [];
-  const hasActiveLink = grants.some((grant) => grantState(grant, now) === "active");
-
-  // Invariant 9: the four windows from the ONE helper, computed from the page's own clock.
-  const windows = getActionWindows({
-    reservation: { ...reservation, hasActiveLink },
-    siblings,
-    now,
-  });
 
   const invalidateList = () => {
     // D6: the new grant appears because this read is refetched, not because the
@@ -120,29 +109,16 @@ export function ReservationLinksSection({
     });
   };
 
-  // D19: the two buttons differ in their window and their copy, never in what they mint.
-  const mintGrant = () =>
-    createSpecialAccess({ scope: "inspection_proof", reservationId });
-
-  const onGrantCreated = () => {
-    invalidateList();
-    toast.success(t("reservationPage.links.created"));
-  };
-
-  const onGrantError = (error: any) => {
-    toast.error(error?.error?.message || t("reservationPage.links.createError"));
-  };
-
-  const guestLinkMutation = useMutation({
-    mutationFn: mintGrant,
-    onSuccess: onGrantCreated,
-    onError: onGrantError,
-  });
-
   const specialAccessMutation = useMutation({
-    mutationFn: mintGrant,
-    onSuccess: onGrantCreated,
-    onError: onGrantError,
+    mutationFn: () =>
+      createSpecialAccess({ scope: "inspection_proof", reservationId }),
+    onSuccess: () => {
+      invalidateList();
+      toast.success(t("reservationPage.links.created"));
+    },
+    onError: (error: any) => {
+      toast.error(error?.error?.message || t("reservationPage.links.createError"));
+    },
   });
 
   const revokeMutation = useMutation({
@@ -171,11 +147,12 @@ export function ReservationLinksSection({
 
   // D16: the accessId travels as a query parameter — the transport the backend reads. The
   // URL is DERIVED from the grant every render and never stored: a stored one would outlive
-  // the `window.location.origin` it was built from. D8: it comes from the ONE builder.
+  // the `window.location.origin` it was built from. D5: it comes from the ONE builder for a
+  // grant's link — the guest's own link is a different URL from a different builder.
   const copyLink = async (accessId: string) => {
     try {
       await navigator.clipboard.writeText(
-        guestInspectionLinkUrl({
+        accessLinkUrl({
           apartmentId,
           reservationId,
           accessId,
@@ -188,38 +165,13 @@ export function ReservationLinksSection({
     }
   };
 
-  const guestLinkLabel = t("reservationPage.links.create");
   const specialAccessLabel = t("reservationPage.links.grantSpecialAccess");
 
   return (
     <SectionCard title={t("reservationPage.links.title")}>
-      {/* Button 2 (D17). Its window is the room the guest's own inspection needs: the
-          link opens once the reservation is COVERED and closes an hour past check-in. */}
-      <p className="text-sm text-gray-500 dark:text-gray-400">
-        {t("reservationPage.links.intro")}
-      </p>
-
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <ActionButton
-          variant="primary"
-          size="md"
-          icon={<Link2 className="w-4 h-4 shrink-0" />}
-          label={
-            guestLinkMutation.isPending
-              ? t("reservationPage.links.creating")
-              : guestLinkLabel
-          }
-          loading={guestLinkMutation.isPending}
-          disabled={!windows.guestInspectionLink.enabled}
-          tooltip={t(windows.guestInspectionLink.tooltipKey)}
-          tooltipLabel={guestLinkLabel}
-          onClick={() => guestLinkMutation.mutate()}
-        />
-      </div>
-
       {/* Button 4 (D18). The cleaner collects the PRE-reservation state, so its window is
           the gap between the previous stay's check-out and this stay's check-in. */}
-      <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+      <p className="text-sm text-gray-500 dark:text-gray-400">
         {t("reservationPage.links.specialAccessIntro")}
       </p>
 
@@ -234,8 +186,8 @@ export function ReservationLinksSection({
               : specialAccessLabel
           }
           loading={specialAccessMutation.isPending}
-          disabled={!windows.specialPhotoAccess.enabled}
-          tooltip={t(windows.specialPhotoAccess.tooltipKey)}
+          disabled={!specialAccessWindow.enabled}
+          tooltip={t(specialAccessWindow.tooltipKey)}
           tooltipLabel={specialAccessLabel}
           onClick={() => specialAccessMutation.mutate()}
         />
@@ -270,7 +222,7 @@ export function ReservationLinksSection({
                 <li key={grant.id} className="flex flex-wrap items-center gap-2">
                   <input
                     readOnly
-                    value={guestInspectionLinkUrl({
+                    value={accessLinkUrl({
                       apartmentId,
                       reservationId,
                       accessId: grant.accessId,

@@ -5,11 +5,11 @@ import { toast } from "sonner";
 import { ActionButton } from "@/components/shared/ActionButton";
 import { SectionCard } from "@/components/shared/SectionCard";
 
-interface CopyMessageSectionProps {
-  /** Already-translated section title. */
-  title: string;
+export interface CopyMessageBodyProps {
   /** The text to show and copy. */
   message: string;
+  /** An already-translated accessible name for the textarea. */
+  label: string;
   /** Already-translated copy control label. */
   copyLabel: string;
   /** Already-translated toast copy, on success. */
@@ -25,24 +25,30 @@ interface CopyMessageSectionProps {
 }
 
 /**
- * The "message + copy" pattern, shared by the incident page's Request text and the
- * reservation page's guest message.
+ * The message, its guidance and its copy control — everything the "message + copy"
+ * pattern puts inside its card, and nothing that needs a card of its own.
  *
  * It takes an ALREADY-BUILT message and ALREADY-TRANSLATED strings: the incident's
  * text is assembled from the claim's items, the guest's from the inspection link's
- * template, so the section itself has nothing to translate or compute. It owns only
- * the clipboard write and its toast.
+ * template, so this has nothing to translate or compute. It owns only the clipboard
+ * write and its toast.
+ *
+ * The body is separate from `CopyMessageSection`'s card because the reservation page's
+ * Guest inspection section renders it INSIDE its own card, under its own heading: there
+ * the message is one part of a section — the part that only exists once a link has been
+ * minted — rather than a section of its own. Two layouts, one clipboard write and one
+ * set of strings.
  */
-export function CopyMessageSection({
-  title,
+export function CopyMessageBody({
   message,
+  label,
   copyLabel,
   copySuccess,
   copyError,
   hint,
   rows = 10,
   action,
-}: CopyMessageSectionProps) {
+}: CopyMessageBodyProps) {
   const copyMessage = async () => {
     try {
       await navigator.clipboard.writeText(message);
@@ -53,12 +59,12 @@ export function CopyMessageSection({
   };
 
   return (
-    <SectionCard title={title}>
+    <>
       <textarea
         readOnly
         rows={rows}
         value={message}
-        aria-label={title}
+        aria-label={label}
         className="w-full resize-y rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-300"
       />
 
@@ -76,6 +82,23 @@ export function CopyMessageSection({
         />
         {action}
       </div>
+    </>
+  );
+}
+
+interface CopyMessageSectionProps extends Omit<CopyMessageBodyProps, "label"> {
+  /** Already-translated section title — and the textarea's accessible name. */
+  title: string;
+}
+
+/**
+ * The "message + copy" pattern as a self-contained section, for callers whose message
+ * IS the section (the incident page's Request text).
+ */
+export function CopyMessageSection({ title, ...body }: CopyMessageSectionProps) {
+  return (
+    <SectionCard title={title}>
+      <CopyMessageBody label={title} {...body} />
     </SectionCard>
   );
 }

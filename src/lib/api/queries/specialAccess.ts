@@ -16,22 +16,19 @@ export function specialAccessListQueryKey(reservationId: string) {
 }
 
 /**
- * D11: `enabled` mirrors `useInspection`'s (`queries/inspection.ts`), including the reason it
- * exists. The reservations TABLE renders one of these per row, and its popover is the only
- * surface that needs the grants — an ungated read there would fire one request per row on mount.
- * The default keeps every existing caller (the reservation page's section) reading eagerly.
+ * Both callers read eagerly: the reservation page needs the answer for button 4's rule, and
+ * `ReservationLinksSection` renders the list. The `enabled` parameter is gone with the table
+ * popover that needed it — the popover reads the row's inspection now, so the per-row fetch it
+ * gated no longer exists.
  */
-export function useSpecialAccessList(
-  reservationId: string | undefined,
-  enabled = true,
-) {
+export function useSpecialAccessList(reservationId: string | undefined) {
   return useQuery({
     queryKey: specialAccessListQueryKey(reservationId ?? ""),
     queryFn: ({ signal }) => {
       if (!reservationId) throw new Error("reservationIdRequired");
       return listSpecialAccess(reservationId, signal);
     },
-    enabled: Boolean(reservationId) && enabled,
+    enabled: Boolean(reservationId),
     staleTime: PREFETCH_STALE_TIME_MS,
   });
 }

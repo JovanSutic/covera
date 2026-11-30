@@ -7,7 +7,8 @@
       "guestInspectionLink": "Erstellt einen Link, der an den Gast gesendet wird, damit dieser den Ankunftsstatus des Apartments selbst überprüfen kann.",
       "notCovered": "Der Link zur Gästekontrolle kann erst erstellt werden, wenn die Reservierung gedeckt ist.",
       "pastCheckInGrace": "Der Check-in des Gastes liegt zurück, daher kann der Inspektionslink nicht mehr erstellt werden.",
-      "hasInspection": "Die Ankunftsübergabe für diese Reservierung wurde bereits abgeschlossen, daher ist kein neuer Gastlink erforderlich.",
+      "noPhotoProof": "Für diese Reservierung liegt noch kein Fotobeleg vor, den der Link zur Gästebesichtigung benötigt.",
+      "hasInspection": "Der Link zur Gästebesichtigung für diese Reservierung wurde bereits erstellt.",
       "startClaim": "Eröffnet einen Schadens- oder Diebstahlsanspruch für diesen Aufenthalt.",
       "tooEarly": "Ein Anspruch kann ab einer Stunde vor dem Check-out eröffnet werden.",
       "past30Days": "Seit dem Check-out sind mehr als 30 Tage vergangen, daher kann kein Anspruch mehr eröffnet werden.",
@@ -22,7 +23,7 @@
     "copyButton": "Nachricht kopieren",
     "toastCopySuccess": "Gastnachricht in die Zwischenablage kopiert!",
     "toastCopyError": "Nachricht konnte nicht kopiert werden",
-    "messageTemplate": "Hallo {{guestName}}! Wir möchten, dass Ihr Aufenthalt völlig sorgenfrei verläuft. Bevor Sie auspacken und sich entspannen, nehmen Sie sich bitte 2 Minuten Zeit, um Ihre Ankunftsübergabe abzuschließen:\n\n{{guestInspectionUrl}}\n\nVielen Dank und genießen Sie Ihren Aufenthalt!"
+    "messageTemplate": "Hallo {{guestName}}! Wir möchten, dass Ihr Aufenthalt völlig sorgenfrei verläuft. Nehmen Sie sich bitte 2 Minuten Zeit, um die Fotos anzusehen, die wir vor Ihrer Ankunft vom Apartment gemacht haben, und melden Sie, was nicht in Ordnung aussieht:\n\n{{guestInspectionUrl}}\n\nVielen Dank und genießen Sie Ihren Aufenthalt!"
   },
   "inlineCamera": {
     "title": "Nehmen Sie ein Verifizierungsfoto auf",
@@ -175,7 +176,7 @@
     "takeProofs": "Fotobeweise erstellen",
     "createInspection": "Link zur Gästebesichtigung erstellen",
     "copyGuestMessage": "Gastnachricht kopieren",
-    "noActiveLink": "No active access link for this reservation yet. Create one in the reservation's Access links section.",
+    "noInspection": "Für diese Reservierung gibt es noch keinen Link zur Gästebesichtigung. Erstellen Sie ihn im Bereich „Gästebesichtigung“.",
     "delete": "Reservierung löschen"
   },
   "reservationPage": {
@@ -244,12 +245,10 @@
     },
     "guestMessage": {
       "title": "Gastnachricht",
-      "hint": "Kopieren Sie diesen Text und senden Sie ihn dem Gast im Nachrichtenbereich Ihrer Buchungsplattform oder per E-Mail. Über den Link kann er die Ankunftsübergabe abschließen."
+      "hint": "Kopieren Sie diesen Text und senden Sie ihn dem Gast im Nachrichtenbereich Ihrer Buchungsplattform oder per E-Mail. Über den Link sieht er die Fotos des Apartments und kann melden, was nicht in Ordnung ist."
     },
     "links": {
       "title": "Zugriffslinks",
-      "intro": "Erstellen Sie einen Link für Ihren Gast, damit er die Ankunftsübergabe abschließen und den Zustand des Apartments bei Ankunft bestätigen kann.",
-      "create": "Link zur Gästebesichtigung erstellen",
       "grantSpecialAccess": "Speziellen Fotozugriff gewähren",
       "specialAccessIntro": "Geben Sie jemandem ohne Konto — einer Reinigungskraft oder einem Fotografen — Zugriff, den Zustand des Apartments vor Beginn dieser Reservierung zu fotografieren.",
       "creating": "Wird erstellt…",
@@ -319,6 +318,12 @@
       "guestOverdue": "Das Gastantwortfenster wurde geschlossen. Innerhalb von {{days}} Tagen an AirCover eskalieren.",
       "aircoverOverdue": "Beide Airbnb-Fenster wurden für diesen Anspruch geschlossen.",
       "notYetCheckOut": "Sie können einen Anspruch geltend machen, sobald der Aufenthalt ausgecheckt ist."
+    },
+    "guestInspection": {
+      "title": "Gästebesichtigung",
+      "intro": "Erstellen Sie einen Link für Ihren Gast, damit er die Fotos des Apartments ansehen und melden kann, was nicht in Ordnung ist.",
+      "create": "Link zur Gästebesichtigung erstellen",
+      "inspectionCreated": "Besichtigung erstellt"
     }
   },
   "inspectionGuidePage": {

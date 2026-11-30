@@ -7,7 +7,8 @@
       "guestInspectionLink": "Create a link to send to the guest so they can verify the apartment's arrival state themselves.",
       "notCovered": "The guest inspection link can only be created once this reservation is covered.",
       "pastCheckInGrace": "The guest's check-in has passed, so the inspection link can no longer be created.",
-      "hasInspection": "This reservation's arrival handover has already been completed, so a new guest link is not needed.",
+      "noPhotoProof": "This reservation has no photo proof yet, and the guest inspection link needs one.",
+      "hasInspection": "The guest inspection link for this reservation has already been created.",
       "startClaim": "Open a damage or theft claim for this stay.",
       "tooEarly": "A claim can be opened from one hour before check-out.",
       "past30Days": "More than 30 days have passed since check-out, so a claim can no longer be opened.",
@@ -22,7 +23,7 @@
     "copyButton": "Copy Message",
     "toastCopySuccess": "Guest message copied to clipboard!",
     "toastCopyError": "Failed to copy message",
-    "messageTemplate": "Hi {{guestName}}! We want your stay to be completely worry-free. Before you unpack and relax, please take 2 minutes to complete your arrival handover:\n\n{{guestInspectionUrl}}\n\nThank you, and enjoy your stay!"
+    "messageTemplate": "Hi {{guestName}}! We want your stay to be completely worry-free. Please take 2 minutes to look through the photos we took of the apartment before you arrived, and flag anything that looks wrong:\n\n{{guestInspectionUrl}}\n\nThank you, and enjoy your stay!"
   },
   "inlineCamera": {
     "title": "Capture Verification Photo",
@@ -65,7 +66,7 @@
     "takeProofs": "Take photo proofs",
     "createInspection": "Create guest inspection link",
     "copyGuestMessage": "Copy guest message",
-    "noActiveLink": "No active access link for this reservation yet. Create one in the reservation's Access links section.",
+    "noInspection": "No guest inspection link for this reservation yet. Create one in the reservation's Guest inspection section.",
     "delete": "Delete reservation"
   },
   "reservationPage": {
@@ -155,12 +156,10 @@
     },
     "guestMessage": {
       "title": "Guest message",
-      "hint": "Copy this text and send it to the guest in your booking platform's message thread or by email. The link lets them complete their arrival handover."
+      "hint": "Copy this text and send it to the guest in your booking platform's message thread or by email. The link opens the apartment's photos, where they can flag anything that is wrong."
     },
     "links": {
       "title": "Access links",
-      "intro": "Create a link to send to your guest, so they can complete their arrival handover and confirm the apartment's condition as they found it.",
-      "create": "Create guest inspection link",
       "grantSpecialAccess": "Grant special photo access",
       "specialAccessIntro": "Give someone without an account — a cleaner or a photographer — access to photograph the apartment's state before this reservation begins.",
       "creating": "Creating…",
@@ -209,6 +208,12 @@
     "notFound": {
       "title": "Reservation not found",
       "subtitle": "This reservation does not exist, or it does not belong to one of your apartments."
+    },
+    "guestInspection": {
+      "title": "Guest inspection",
+      "intro": "Create a link to send to your guest, so they can review the photos of the apartment and flag anything that is wrong.",
+      "create": "Create guest inspection link",
+      "inspectionCreated": "Inspection created"
     }
   },
   "inspectionGuidePage": {

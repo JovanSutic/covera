@@ -7,7 +7,8 @@
       "guestInspectionLink": "Dairenin varış durumunu kendisinin doğrulayabilmesi için misafire gönderilecek bir bağlantı oluşturur.",
       "notCovered": "Misafir inceleme bağlantısı yalnızca rezervasyon tamamlandıktan sonra oluşturulabilir.",
       "pastCheckInGrace": "Misafirin giriş saati geçti, bu nedenle inceleme bağlantısı artık oluşturulamaz.",
-      "hasInspection": "Bu rezervasyonun varış teslimi zaten tamamlandı, bu nedenle yeni bir misafir bağlantısına gerek yok.",
+      "noPhotoProof": "Bu rezervasyon için henüz fotoğraf kanıtı yok; misafir denetim bağlantısı bunu gerektirir.",
+      "hasInspection": "Bu rezervasyon için misafir denetim bağlantısı zaten oluşturuldu.",
       "startClaim": "Bu konaklama için hasar veya hırsızlık talebi açın.",
       "tooEarly": "Talep, çıkıştan bir saat öncesinden itibaren açılabilir.",
       "past30Days": "Çıkıştan bu yana 30 günden fazla zaman geçti, bu nedenle talep artık açılamaz.",
@@ -22,7 +23,7 @@
     "copyButton": "Mesajı Kopyala",
     "toastCopySuccess": "Misafir mesajı panoya kopyalandı!",
     "toastCopyError": "Mesaj kopyalanamadı",
-    "messageTemplate": "Merhaba {{guestName}}! Konaklamanızın tamamen endişesiz olmasını istiyoruz. Paketinizi açıp dinlenmeden önce lütfen varış teslim işlemini tamamlamak için 2 dakikanızı ayırın:\n\n{{guestInspectionUrl}}\n\nTeşekkür ederiz ve konaklamanızın tadını çıkarın!"
+    "messageTemplate": "Merhaba {{guestName}}! Konaklamanızın tamamen endişesiz olmasını istiyoruz. Siz gelmeden önce apartmanda çektiğimiz fotoğraflara bakmak ve sorun gördüğünüz yerleri bildirmek için lütfen 2 dakikanızı ayırın:\n\n{{guestInspectionUrl}}\n\nTeşekkür ederiz ve konaklamanızın tadını çıkarın!"
   },
   "inlineCamera": {
     "title": "Doğrulama Fotoğrafı Çek",
@@ -175,7 +176,7 @@
     "takeProofs": "Fotoğraf provaları alın",
     "createInspection": "Konuk inceleme bağlantısı oluşturun",
     "copyGuestMessage": "Konuk mesajını kopyalayın",
-    "noActiveLink": "No active access link for this reservation yet. Create one in the reservation's Access links section.",
+    "noInspection": "Bu rezervasyon için henüz misafir denetim bağlantısı yok. Rezervasyonun „Misafir denetimi“ bölümünden oluşturun.",
     "delete": "Rezervasyonu silin"
   },
   "reservationPage": {
@@ -244,12 +245,10 @@
     },
     "guestMessage": {
       "title": "Konuk mesajı",
-      "hint": "Bu metni kopyalayıp rezervasyon platformunuzun mesaj alanında veya e-posta ile konuğa gönderin. Bağlantı sayesinde konuk varış teslimini tamamlayabilir."
+      "hint": "Bu metni kopyalayıp rezervasyon platformunuzun mesaj alanında veya e-posta ile konuğa gönderin. Bağlantı sayesinde konuk apartmanın fotoğraflarını görür ve sorun gördüğü yerleri bildirebilir."
     },
     "links": {
       "title": "Erişim bağlantıları",
-      "intro": "Misafirinize göndereceğiniz bir bağlantı oluşturun; böylece varış teslimini tamamlayabilir ve apartmanın durumunu geldiği hâliyle onaylayabilir.",
-      "create": "Misafir denetim bağlantısı oluştur",
       "grantSpecialAccess": "Özel fotoğraf erişimi ver",
       "specialAccessIntro": "Hesabı olmayan birine — bir temizlikçi veya fotoğrafçı — bu rezervasyon başlamadan önce dairenin durumunu fotoğraflama erişimi verin.",
       "creating": "Oluşturuluyor…",
@@ -319,6 +318,12 @@
       "guestOverdue": "Misafir yanıt penceresi kapandı. {{days}} gün içinde AirCover'a iletin.",
       "aircoverOverdue": "Bu iddia nedeniyle her iki Airbnb penceresi de kapatıldı.",
       "notYetCheckOut": "Konaklamanın çıkışını yaptıktan sonra talep açabilirsiniz."
+    },
+    "guestInspection": {
+      "title": "Misafir denetimi",
+      "intro": "Misafirinize göndereceğiniz bir bağlantı oluşturun; böylece apartmanın fotoğraflarına bakabilir ve sorun gördüğü yerleri bildirebilir.",
+      "create": "Misafir denetim bağlantısı oluştur",
+      "inspectionCreated": "Denetim oluşturuldu"
     }
   },
   "inspectionGuidePage": {

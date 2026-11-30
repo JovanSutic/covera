@@ -1,13 +1,10 @@
-import { useState } from "react";
-import { Link as LinkIcon, Loader2, MoreVertical, Trash2 } from "lucide-react";
+import { Link as LinkIcon, MoreVertical, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/Popover";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { GuestInspectionMessage } from "./GuestInspectionMessage";
-import { useSpecialAccessList } from "@/lib/api/queries/specialAccess";
-import { guestInspectionLinkUrl } from "@/lib/helpers/guestInspectionUrl";
-import { grantState } from "@/lib/helpers/specialAccessState";
+import { inspectionGuestUrl } from "@/lib/helpers/inspectionGuestUrl";
 import { useReservationActions } from "@/hooks/useReservationActions";
 import type { ReservationRow } from "@/types/component.types";
 
@@ -33,6 +30,11 @@ interface ReservationActionsMenuProps {
  * No `InfoTooltip` here. The trigger is a 16px icon with no room for a second one, and
  * the panel would be clipped inside a table cell; the rows use native `title`, which is
  * always present rather than width-gated (invariant 11).
+ *
+ * D11: the copy row's message is built from the ROW's inspection, not from a grant fetched when
+ * the popover opens. The guest's link is the reservation's inspection record, and every row
+ * already carries it — so the fetch, the `enabled` gate it needed and the loading/empty/success
+ * trio are gone, and the row cannot show a cleaner's grant as the guest's link.
  */
 const ITEM_CLASSES =
   "w-full flex items-center gap-2.5 px-3 py-2 text-sm text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent cursor-pointer transition-colors";
@@ -48,18 +50,11 @@ export function ReservationActionsMenu({
     apartmentId,
   });
 
-  // D11: the read is gated on the popover being open — the table renders one of these per
-  // row, so an ungated list would fire a request per row on mount. The hook itself is
-  // called unconditionally (rules of hooks); it is the QUERY that `copyOpen` gates.
-  const [copyOpen, setCopyOpen] = useState(false);
-  const listQuery = useSpecialAccessList(reservation.id, copyOpen);
-
-  // Invariant 10 note: this is a leaf popover, not a page, and it has no `now` prop — the
-  // list arrives asynchronously, so it reads its own clock at render. The one deliberate
-  // departure from "one clock per page" in this feature.
-  const activeGrant = (listQuery.data ?? []).find(
-    (grant) => grantState(grant, Date.now()) === "active",
-  );
+  // D11: the message's source is the row's own `inspection`, which every row of
+  // `PaginatedReservations.data` already carries. The per-row grant fetch, its `enabled` gate
+  // and its three states are all gone with it: there is nothing to load, and the two states
+  // left — the inspection exists, or it does not — are a prop test.
+  const inspection = reservation.inspection;
 
   return (
     <div
@@ -86,7 +81,7 @@ export function ReservationActionsMenu({
                 target — so an unavailable copy action renders the same row with no
                 popover around it. */}
             {rules.copyMessage.enabled ? (
-              <Popover onOpenChange={setCopyOpen}>
+              <Popover>
                 <PopoverTrigger>
                   <button
                     type="button"
@@ -97,25 +92,21 @@ export function ReservationActionsMenu({
                     {t("reservationActionsMenu.copyGuestMessage")}
                   </button>
                 </PopoverTrigger>
-                {/* D13: the popover owns the link's three states, because the row above
-                    cannot know whether a grant exists without fetching per row (D11). */}
+                {/* The popover owns the two states the row cannot state itself: the guest's
+                    message, or the fact that this stay has no inspection to point at. */}
                 <PopoverContent align="left">
-                  {listQuery.isLoading ? (
-                    <Loader2 className="h-4 w-4 shrink-0 animate-spin text-gray-400" />
-                  ) : !activeGrant ? (
-                    <p className="w-64 text-xs text-gray-500 dark:text-gray-400">
-                      {t("reservationActionsMenu.noActiveLink")}
-                    </p>
-                  ) : (
+                  {inspection ? (
                     <GuestInspectionMessage
                       guestName={reservation.guestName}
-                      guestInspectionUrl={guestInspectionLinkUrl({
-                        apartmentId,
-                        reservationId: reservation.id,
-                        accessId: activeGrant.accessId,
+                      guestInspectionUrl={inspectionGuestUrl({
+                        inspectionId: inspection.id,
                         origin: window.location.origin,
                       })}
                     />
+                  ) : (
+                    <p className="w-64 text-xs text-gray-500 dark:text-gray-400">
+                      {t("reservationActionsMenu.noInspection")}
+                    </p>
                   )}
                 </PopoverContent>
               </Popover>

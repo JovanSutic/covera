@@ -66,6 +66,32 @@ Checked in the working tree on **2026-11-30**, `npm run gate` → exit 0, **54 f
 - **Rename `appPaths.inspection` or delete `InspectionPage`.** Rejected: out of scope; the read-only
   walkthrough stays reachable, only the message stops pointing at it.
 
+## Amendment — 2026-11-30 (after phase 5, executed directly)
+
+**D18. The guest inspection link and the guest message are ONE section, not two.**
+`GuestInspectionSection` (new, titled "Guest inspection") owns button 2 *and* the message: the
+subtitle, the button, and — once an active grant exists — a `linkCreated` flag on the section's
+heading row plus the message and its copy control. The message is **absent** until then, not
+disabled or empty: with no grant there is no URL to put in it. `ReservationLinksSection` keeps
+button 4 and the list of every grant; it no longer renders button 2.
+
+**Supersedes D6** ("one card, no second section"), which the operator reversed for button 2.
+D10 is unchanged in substance — the message still renders only for an ACTIVE grant — but it now
+lives inside that grant's own section rather than in a section of its own, so it is the section
+that is always present and the message that comes and goes.
+
+**Key moves.** `reservationPage.links.intro` → `reservationPage.guestInspection.intro`,
+`reservationPage.links.create` → `reservationPage.guestInspection.create`; new
+`reservationPage.guestInspection.{title,linkCreated}`, in all four locales. `links.created`,
+`links.creating` and `links.createError` stay shared — both buttons mint the same grant and raise
+the same toast.
+
+**Invariant 9, sharpened.** The page now makes the ONE `getActionWindows` call and hands each
+section its own window (`ReservationLinksSection` takes `specialAccessWindow`,
+`GuestInspectionSection` takes `createWindow`). It can, because it already holds every input,
+including the grant list that answers `hasActiveLink`. This replaces D3's arrangement, in which
+the section derived `hasActiveLink` itself — same rule table, one call per render instead of two.
+
 ## Open questions
 
 None.
