@@ -13,7 +13,8 @@
       "past30Days": "Çıkıştan bu yana 30 günden fazla zaman geçti, bu nedenle talep artık açılamaz.",
       "specialPhotoAccess": "Hesabı olmayan birine bu rezervasyondan önce dairenin durumunu fotoğraflama erişimi verir.",
       "noPrecedingCheckout": "Bu daire için daha önceki bir rezervasyon yok, bu nedenle erişim verilecek bir rezervasyon öncesi dönem bulunmuyor.",
-      "pastCheckIn": "Bu rezervasyonun giriş saati geçti, bu nedenle rezervasyon öncesi erişim artık verilemez."
+      "pastCheckIn": "Bu rezervasyonun giriş saati geçti, bu nedenle rezervasyon öncesi erişim artık verilemez.",
+      "activeLinkExists": "An access link for this reservation is still active, so another one cannot be created yet."
     }
   },
   "guestInspectionMessage": {

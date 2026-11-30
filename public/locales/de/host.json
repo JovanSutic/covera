@@ -13,7 +13,8 @@
       "past30Days": "Seit dem Check-out sind mehr als 30 Tage vergangen, daher kann kein Anspruch mehr eröffnet werden.",
       "specialPhotoAccess": "Gewährt jemandem ohne Konto Zugriff, den Zustand des Apartments vor dieser Reservierung zu fotografieren.",
       "noPrecedingCheckout": "Es gibt keine frühere Reservierung für dieses Apartment, daher gibt es kein Fenster vor der Reservierung, für das Zugriff gewährt werden könnte.",
-      "pastCheckIn": "Der Check-in dieser Reservierung liegt zurück, daher kann kein Zugriff vor der Reservierung mehr gewährt werden."
+      "pastCheckIn": "Der Check-in dieser Reservierung liegt zurück, daher kann kein Zugriff vor der Reservierung mehr gewährt werden.",
+      "activeLinkExists": "An access link for this reservation is still active, so another one cannot be created yet."
     }
   },
   "guestInspectionMessage": {

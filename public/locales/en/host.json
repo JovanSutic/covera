@@ -13,7 +13,8 @@
       "past30Days": "More than 30 days have passed since check-out, so a claim can no longer be opened.",
       "specialPhotoAccess": "Grant someone without an account access to photograph the apartment's state before this reservation.",
       "noPrecedingCheckout": "There is no earlier reservation for this apartment, so there is no pre-reservation window to grant access for.",
-      "pastCheckIn": "This reservation's check-in has passed, so pre-reservation access can no longer be granted."
+      "pastCheckIn": "This reservation's check-in has passed, so pre-reservation access can no longer be granted.",
+      "activeLinkExists": "An access link for this reservation is still active, so another one cannot be created yet."
     }
   },
   "guestInspectionMessage": {

@@ -13,7 +13,8 @@
       "past30Days": "Prošlo je više od 30 dana od odjave, tako da se zahtev više ne može otvoriti.",
       "specialPhotoAccess": "Daje nekome bez naloga pristup da fotografiše stanje apartmana pre ove rezervacije.",
       "noPrecedingCheckout": "Ne postoji ranija rezervacija za ovaj apartman, tako da nema perioda pre rezervacije za koji bi se pristup dodelio.",
-      "pastCheckIn": "Prijava za ovu rezervaciju je prošla, tako da se pristup pre rezervacije više ne može dodeliti."
+      "pastCheckIn": "Prijava za ovu rezervaciju je prošla, tako da se pristup pre rezervacije više ne može dodeliti.",
+      "activeLinkExists": "An access link for this reservation is still active, so another one cannot be created yet."
     }
   },
   "guestInspectionMessage": {

@@ -17,20 +17,19 @@ import {
   revokeSpecialAccess,
 } from "@/lib/api/specialAccess";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
-import { absoluteUrl } from "@/lib/helpers/absoluteUrl";
 import { getActionWindows } from "@/lib/helpers/actionWindows";
 import type {
   ActionWindowSubject,
   SiblingStay,
 } from "@/lib/helpers/actionWindows";
 import type { ClaimTone } from "@/lib/helpers/claimStatus";
+import { guestInspectionLinkUrl } from "@/lib/helpers/guestInspectionUrl";
 import {
   grantState,
   grantStateLabelKey,
   isRevocable,
   type GrantState,
 } from "@/lib/helpers/specialAccessState";
-import { appPaths, buildPath } from "@/lib/router";
 
 interface ReservationLinksSectionProps {
   /** The reservation the link is scoped to. */
@@ -99,10 +98,19 @@ export function ReservationLinksSection({
   const queryClient = useQueryClient();
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Invariant 9: the four windows from the ONE helper, computed from the page's own clock.
-  const windows = getActionWindows({ reservation, siblings, now });
-
   const listQuery = useSpecialAccessList(reservationId);
+
+  // D1/D2: an outstanding `inspection_proof` grant is a fact about THIS reservation's own
+  // state, which the list already answers — so the rule table reads a flag and stays pure.
+  const grants = listQuery.data ?? [];
+  const hasActiveLink = grants.some((grant) => grantState(grant, now) === "active");
+
+  // Invariant 9: the four windows from the ONE helper, computed from the page's own clock.
+  const windows = getActionWindows({
+    reservation: { ...reservation, hasActiveLink },
+    siblings,
+    now,
+  });
 
   const invalidateList = () => {
     // D6: the new grant appears because this read is refetched, not because the
@@ -163,23 +171,22 @@ export function ReservationLinksSection({
 
   // D16: the accessId travels as a query parameter — the transport the backend reads. The
   // URL is DERIVED from the grant every render and never stored: a stored one would outlive
-  // the `window.location.origin` it was built from.
-  const linkUrl = (accessId: string) =>
-    absoluteUrl(
-      buildPath(appPaths.inspectionGuide, { apartmentId, reservationId }),
-      window.location.origin,
-    ) + `?accessId=${accessId}`;
-
+  // the `window.location.origin` it was built from. D8: it comes from the ONE builder.
   const copyLink = async (accessId: string) => {
     try {
-      await navigator.clipboard.writeText(linkUrl(accessId));
+      await navigator.clipboard.writeText(
+        guestInspectionLinkUrl({
+          apartmentId,
+          reservationId,
+          accessId,
+          origin: window.location.origin,
+        }),
+      );
       setCopiedId(accessId);
     } catch {
       toast.error(t("reservationPage.links.copyError"));
     }
   };
-
-  const grants = listQuery.data ?? [];
 
   const guestLinkLabel = t("reservationPage.links.create");
   const specialAccessLabel = t("reservationPage.links.grantSpecialAccess");
@@ -263,7 +270,12 @@ export function ReservationLinksSection({
                 <li key={grant.id} className="flex flex-wrap items-center gap-2">
                   <input
                     readOnly
-                    value={linkUrl(grant.accessId)}
+                    value={guestInspectionLinkUrl({
+                      apartmentId,
+                      reservationId,
+                      accessId: grant.accessId,
+                      origin: window.location.origin,
+                    })}
                     aria-label={t("reservationPage.links.label")}
                     onFocus={(event) => event.currentTarget.select()}
                     className="min-w-0 flex-1 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1 text-xs text-gray-600 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-400"
