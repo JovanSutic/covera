@@ -35,6 +35,12 @@ export interface ActionWindowSubject extends ProofWindowSubject {
   claimFiled?: boolean;
   /** The guest inspection link, when one exists. */
   hasInspection?: boolean;
+  /**
+   * D1/D2: an outstanding `inspection_proof` grant for this stay — `grantState(...) === "active"`.
+   * Derived by the caller from the list it already read, because this module is pure and holds
+   * no query client; the same reason `hasInspection` arrives as a boolean.
+   */
+  hasActiveLink?: boolean;
 }
 
 export interface ActionWindowParams {
@@ -76,6 +82,7 @@ const TOOLTIP = {
   specialPhotoAccess: "actionWindows.tooltip.specialPhotoAccess",
   noPrecedingCheckout: "actionWindows.tooltip.noPrecedingCheckout",
   pastCheckIn: "actionWindows.tooltip.pastCheckIn",
+  activeLinkExists: "actionWindows.tooltip.activeLinkExists",
 } as const;
 
 /**
@@ -200,8 +207,17 @@ export function getActionWindows({
   const tooEarlyForAccess =
     previousEnds !== null && now < previousEnds - CLAIM_OPEN_LEAD_MS;
   const pastCheckIn = checkIn !== null && now >= checkIn;
+  // Button 4 (D2): an active grant already covers this window, so a second one would be a
+  // duplicate — and `POST /special-access` documents no duplicate refusal, so nothing
+  // downstream would catch it. Only "active" blocks: a used, revoked or expired grant is not
+  // a link the host can still send, which is `isRevocable`'s predicate and not a second
+  // derivation of it.
+  const activeLinkExists = Boolean(reservation.hasActiveLink);
   const canGrantSpecialPhotoAccess =
-    previousEnds !== null && !tooEarlyForAccess && !pastCheckIn;
+    previousEnds !== null &&
+    !tooEarlyForAccess &&
+    !pastCheckIn &&
+    !activeLinkExists;
 
   return {
     manageClaimPhotos: {
@@ -234,13 +250,15 @@ export function getActionWindows({
     },
     specialPhotoAccess: {
       enabled: canGrantSpecialPhotoAccess,
-      tooltipKey: previousEnds === null
-        ? TOOLTIP.noPrecedingCheckout
-        : tooEarlyForAccess
-          ? TOOLTIP.tooEarly
-          : pastCheckIn
-            ? TOOLTIP.pastCheckIn
-            : TOOLTIP.specialPhotoAccess,
+      tooltipKey: activeLinkExists
+        ? TOOLTIP.activeLinkExists
+        : previousEnds === null
+          ? TOOLTIP.noPrecedingCheckout
+          : tooEarlyForAccess
+            ? TOOLTIP.tooEarly
+            : pastCheckIn
+              ? TOOLTIP.pastCheckIn
+              : TOOLTIP.specialPhotoAccess,
     },
   };
 }

@@ -198,6 +198,49 @@ describe("button 4 — grant special photo access", () => {
 
     expect(windows(mine, [previous, mine]).specialPhotoAccess.enabled).toBe(true);
   });
+
+  it("is shut while an active link is outstanding, even inside its window", () => {
+    const previous = stay({ id: "p", checkOutDatetime: iso(-30 * 60 * 1000) });
+    const mine = stay({
+      id: "a",
+      checkInDatetime: iso(2 * HOUR),
+      hasActiveLink: true,
+    });
+
+    const result = windows(mine, [previous, mine]);
+
+    // Every calendar bound is satisfied — this is the window's own same-day case — so the
+    // ONLY thing that can shut it is the outstanding grant.
+    expect(result.specialPhotoAccess.enabled).toBe(false);
+    expect(result.specialPhotoAccess.tooltipKey).toBe(
+      "actionWindows.tooltip.activeLinkExists",
+    );
+  });
+
+  it("prefers the active-link reason over a calendar one", () => {
+    // Too early AND a live link. The link is the actionable fact, so it must win.
+    const previous = stay({ id: "p", checkOutDatetime: iso(2 * HOUR) });
+    const mine = stay({
+      id: "a",
+      checkInDatetime: iso(3 * HOUR),
+      hasActiveLink: true,
+    });
+
+    expect(windows(mine, [previous, mine]).specialPhotoAccess.tooltipKey).toBe(
+      "actionWindows.tooltip.activeLinkExists",
+    );
+  });
+
+  it("is unaffected by hasActiveLink being absent or false", () => {
+    const previous = stay({ id: "p", checkOutDatetime: iso(-30 * 60 * 1000) });
+    const mine = stay({ id: "a", checkInDatetime: iso(2 * HOUR) });
+
+    expect(windows(mine, [previous, mine]).specialPhotoAccess.enabled).toBe(true);
+    expect(
+      windows({ ...mine, hasActiveLink: false }, [previous, mine]).specialPhotoAccess
+        .enabled,
+    ).toBe(true);
+  });
 });
 
 describe("neighbour selection", () => {
