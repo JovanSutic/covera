@@ -175,6 +175,7 @@
     "takeProofs": "Snimite dokaze fotografija",
     "createInspection": "Kreirajte vezu za inspekciju gostiju",
     "copyGuestMessage": "Kopirajte poruku gosta",
+    "noActiveLink": "No active access link for this reservation yet. Create one in the reservation's Access links section.",
     "delete": "Izbriši rezervaciju"
   },
   "reservationPage": {

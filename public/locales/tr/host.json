@@ -175,6 +175,7 @@
     "takeProofs": "Fotoğraf provaları alın",
     "createInspection": "Konuk inceleme bağlantısı oluşturun",
     "copyGuestMessage": "Konuk mesajını kopyalayın",
+    "noActiveLink": "No active access link for this reservation yet. Create one in the reservation's Access links section.",
     "delete": "Rezervasyonu silin"
   },
   "reservationPage": {

@@ -175,6 +175,7 @@
     "takeProofs": "Fotobeweise erstellen",
     "createInspection": "Link zur Gästebesichtigung erstellen",
     "copyGuestMessage": "Gastnachricht kopieren",
+    "noActiveLink": "No active access link for this reservation yet. Create one in the reservation's Access links section.",
     "delete": "Reservierung löschen"
   },
   "reservationPage": {

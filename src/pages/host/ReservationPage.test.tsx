@@ -9,16 +9,27 @@ import ReservationPage from "./ReservationPage";
 import { AccessProvider, SessionProvider } from "@/lib/router/AppContext";
 import { createSessionStore } from "@/lib/router/session";
 import type { AccessLayer } from "@/lib/router/access";
-import type { Inspection, ReservationWithInspection } from "@/api/generated/requests/types.gen";
+import type {
+  Inspection,
+  ReservationWithInspection,
+  SpecialAccess,
+} from "@/api/generated/requests/types.gen";
 
-const { useReservation, useReservationPhotos, useApartmentsHost, useIncidents, writeText } =
-  vi.hoisted(() => ({
-    useReservation: vi.fn(),
-    useReservationPhotos: vi.fn(),
-    useApartmentsHost: vi.fn(),
-    useIncidents: vi.fn(),
-    writeText: vi.fn(),
-  }));
+const {
+  useReservation,
+  useReservationPhotos,
+  useApartmentsHost,
+  useIncidents,
+  useSpecialAccessList,
+  writeText,
+} = vi.hoisted(() => ({
+  useReservation: vi.fn(),
+  useReservationPhotos: vi.fn(),
+  useApartmentsHost: vi.fn(),
+  useIncidents: vi.fn(),
+  useSpecialAccessList: vi.fn(),
+  writeText: vi.fn(),
+}));
 
 // The three reads the page and its children make, mocked at the module boundary so
 // no request is attempted and no cache is involved.
@@ -47,6 +58,13 @@ vi.mock("@/lib/api/queries/incidents", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/queries/incidents")>()),
   useIncidents,
 }));
+// The guest message section now renders from the reservation's ACTIVE access grant
+// (D10), which the page reads through this hook — the same hook and key
+// `ReservationLinksSection` uses. Without the mock the read would fire a real request.
+vi.mock("@/lib/api/queries/specialAccess", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/queries/specialAccess")>()),
+  useSpecialAccessList,
+}));
 
 const RESERVATION_ID = "11111111-1111-1111-1111-111111111111";
 const APARTMENT_ID = "22222222-2222-2222-2222-222222222222";
@@ -73,6 +91,29 @@ function reservation(overrides: Partial<ReservationWithInspection> = {}): Reserv
     createdAt: "2026-01-01T00:00:00.000Z",
     updatedAt: "2026-01-01T00:00:00.000Z",
     inspection: { id: INSPECTION_ID, reservationId: RESERVATION_ID, createdAt: "2026-01-02T00:00:00.000Z" } as Inspection,
+    ...overrides,
+  };
+}
+
+const ACCESS_ID = "44444444-4444-4444-4444-444444444444";
+
+/**
+ * A live grant: no `revokedAt`/`usedAt`, and an expiry in the far future — the shape
+ * `grantState` calls "active", which is the only state that makes the guest message
+ * renderable (D2/D10).
+ */
+function activeGrant(overrides: Partial<SpecialAccess> = {}): SpecialAccess {
+  return {
+    id: "55555555-5555-5555-5555-555555555555",
+    accessId: ACCESS_ID,
+    scope: "inspection_proof",
+    apartmentId: APARTMENT_ID,
+    reservationId: RESERVATION_ID,
+    incidentItemId: null,
+    expiresAt: "2099-06-01T00:00:00.000Z",
+    revokedAt: null,
+    usedAt: null,
+    createdAt: "2026-01-02T00:00:00.000Z",
     ...overrides,
   };
 }
@@ -181,6 +222,14 @@ beforeEach(() => {
     isLoading: false,
     isError: false,
   });
+
+  // Default: no grants, so the guest message section is absent unless a test says
+  // otherwise. An active grant is one with no `revokedAt`/`usedAt` and a future expiry.
+  useSpecialAccessList.mockReturnValue({
+    data: [],
+    isLoading: false,
+    isError: false,
+  });
 });
 
 describe("ReservationPage", () => {
@@ -278,8 +327,13 @@ describe("ReservationPage", () => {
     ).not.toBeDisabled();
   });
 
-  it("shows the guest message section when the inspection link exists, and copies it", async () => {
+  it("shows the guest message section when an active access link exists, and copies it", async () => {
     useReservation.mockReturnValue({ data: reservation(), isLoading: false, isError: false });
+    useSpecialAccessList.mockReturnValue({
+      data: [activeGrant()],
+      isLoading: false,
+      isError: false,
+    });
 
     render(<ReservationPage />, { wrapper: Wrapper });
 
@@ -300,12 +354,13 @@ describe("ReservationPage", () => {
     });
   });
 
-  it("hides the guest message section when the reservation has no inspection", () => {
+  it("hides the guest message section when the reservation has no active access link", () => {
     useReservation.mockReturnValue({
       data: reservation({ inspection: undefined }),
       isLoading: false,
       isError: false,
     });
+    // The `beforeEach` mock returns no grants, which is what the section keys on now.
 
     render(<ReservationPage />, { wrapper: Wrapper });
 

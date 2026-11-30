@@ -65,6 +65,7 @@
     "takeProofs": "Take photo proofs",
     "createInspection": "Create guest inspection link",
     "copyGuestMessage": "Copy guest message",
+    "noActiveLink": "No active access link for this reservation yet. Create one in the reservation's Access links section.",
     "delete": "Delete reservation"
   },
   "reservationPage": {

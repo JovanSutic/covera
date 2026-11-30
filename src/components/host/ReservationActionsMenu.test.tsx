@@ -86,9 +86,10 @@ describe("ReservationActionsMenu inside a clickable row", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the copy row PRESENT and DISABLED when the reservation is not usable", async () => {
+  it("renders the copy row PRESENT and DISABLED when the reservation is not covered", async () => {
     const user = userEvent.setup();
-    // A reservation with no inspection and no coverage: the copy action is unavailable.
+    // A reservation that is not COVERED: the copy action is unavailable on the window
+    // rules alone (D12) — the link's existence is the popover's answer, not the row's.
     const unusable: ReservationRow = {
       ...row(),
       status: "PENDING_PROOF",

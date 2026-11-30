@@ -28,27 +28,22 @@ export interface ReservationActionAvailability {
 
 export interface ReservationActionParams {
   reservation: ProofWindowSubject;
-  /** The guest-inspection id, when one exists. */
-  inspectionId?: string | null;
   /** Captured once by the caller at render (invariant 10). */
   now: number;
 }
 
 const TOOLTIP = {
   copyGuestMessage: "reservationPage.actions.tooltip.copyGuestMessage",
-  noInspection: "reservationPage.actions.tooltip.noInspection",
   copyNotCovered: "reservationPage.actions.tooltip.copyNotCovered",
   past: "reservationPage.actions.tooltip.actionPast",
 } as const;
 
 export function getReservationActionAvailability({
   reservation,
-  inspectionId,
   now,
 }: ReservationActionParams): ReservationActionAvailability {
   const window = getProofWindowState(reservation, now);
 
-  const hasInspection = Boolean(inspectionId);
   const isCovered = reservation.status === "COVERED";
 
   // D8 / prep §7: every action dies at the EFFECTIVE check-in. `getProofWindowState` has
@@ -56,8 +51,10 @@ export function getReservationActionAvailability({
   // derivation and cannot disagree with the proof window's own answer.
   const isPast = window.checkInTime === null || window.checkInTime <= now;
 
-  // D7 / prep §7: present but disabled without a link, and without COVERED.
-  const canCopyMessage = !isPast && hasInspection && isCovered;
+  // D12: the window rules only. The no-link reason is gone with `inspectionId` — whether a usable
+  // grant exists is the POPOVER's answer, because it is the only surface that reads the list (and
+  // gating a table row on it would mean one request per row).
+  const canCopyMessage = !isPast && isCovered;
 
   // Unchanged rule: deleting is allowed strictly before the effective check-in.
   const canDelete = !isPast;
@@ -67,11 +64,9 @@ export function getReservationActionAvailability({
       enabled: canCopyMessage,
       tooltipKey: isPast
         ? TOOLTIP.past
-        : !hasInspection
-          ? TOOLTIP.noInspection
-          : !isCovered
-            ? TOOLTIP.copyNotCovered
-            : TOOLTIP.copyGuestMessage,
+        : !isCovered
+          ? TOOLTIP.copyNotCovered
+          : TOOLTIP.copyGuestMessage,
     },
     // No `tooltipKey` — prep §2.
     delete: { enabled: canDelete },

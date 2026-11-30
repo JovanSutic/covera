@@ -1,9 +1,13 @@
-import { Link as LinkIcon, MoreVertical, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { Link as LinkIcon, Loader2, MoreVertical, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/Popover";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { GuestInspectionMessage } from "./GuestInspectionMessage";
+import { useSpecialAccessList } from "@/lib/api/queries/specialAccess";
+import { guestInspectionLinkUrl } from "@/lib/helpers/guestInspectionUrl";
+import { grantState } from "@/lib/helpers/specialAccessState";
 import { useReservationActions } from "@/hooks/useReservationActions";
 import type { ReservationRow } from "@/types/component.types";
 
@@ -39,11 +43,23 @@ export function ReservationActionsMenu({
 }: ReservationActionsMenuProps) {
   const { t } = useTranslation("host");
 
-  const { rules, guestInspectionUrl, deleteMutation } = useReservationActions({
+  const { rules, deleteMutation } = useReservationActions({
     reservation,
     apartmentId,
-    inspectionId: reservation.inspection?.id ?? null,
   });
+
+  // D11: the read is gated on the popover being open — the table renders one of these per
+  // row, so an ungated list would fire a request per row on mount. The hook itself is
+  // called unconditionally (rules of hooks); it is the QUERY that `copyOpen` gates.
+  const [copyOpen, setCopyOpen] = useState(false);
+  const listQuery = useSpecialAccessList(reservation.id, copyOpen);
+
+  // Invariant 10 note: this is a leaf popover, not a page, and it has no `now` prop — the
+  // list arrives asynchronously, so it reads its own clock at render. The one deliberate
+  // departure from "one clock per page" in this feature.
+  const activeGrant = (listQuery.data ?? []).find(
+    (grant) => grantState(grant, Date.now()) === "active",
+  );
 
   return (
     <div
@@ -70,7 +86,7 @@ export function ReservationActionsMenu({
                 target — so an unavailable copy action renders the same row with no
                 popover around it. */}
             {rules.copyMessage.enabled ? (
-              <Popover>
+              <Popover onOpenChange={setCopyOpen}>
                 <PopoverTrigger>
                   <button
                     type="button"
@@ -81,11 +97,26 @@ export function ReservationActionsMenu({
                     {t("reservationActionsMenu.copyGuestMessage")}
                   </button>
                 </PopoverTrigger>
+                {/* D13: the popover owns the link's three states, because the row above
+                    cannot know whether a grant exists without fetching per row (D11). */}
                 <PopoverContent align="left">
-                  <GuestInspectionMessage
-                    guestName={reservation.guestName}
-                    guestInspectionUrl={guestInspectionUrl}
-                  />
+                  {listQuery.isLoading ? (
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin text-gray-400" />
+                  ) : !activeGrant ? (
+                    <p className="w-64 text-xs text-gray-500 dark:text-gray-400">
+                      {t("reservationActionsMenu.noActiveLink")}
+                    </p>
+                  ) : (
+                    <GuestInspectionMessage
+                      guestName={reservation.guestName}
+                      guestInspectionUrl={guestInspectionLinkUrl({
+                        apartmentId,
+                        reservationId: reservation.id,
+                        accessId: activeGrant.accessId,
+                        origin: window.location.origin,
+                      })}
+                    />
+                  )}
                 </PopoverContent>
               </Popover>
             ) : (

@@ -14,9 +14,11 @@ import { SectionCard } from "@/components/shared/SectionCard";
 import { useApartmentsHost } from "@/lib/api/queries/apartment";
 import { useReservation } from "@/lib/api/queries/reservation";
 import { useReservations } from "@/lib/api/queries/reservations";
-import { absoluteUrl } from "@/lib/helpers/absoluteUrl";
+import { useSpecialAccessList } from "@/lib/api/queries/specialAccess";
 import { SIBLING_LIMIT } from "@/lib/helpers/actionWindows";
+import { guestInspectionLinkUrl } from "@/lib/helpers/guestInspectionUrl";
 import { getProofWindowState } from "@/lib/helpers/proofWindow";
+import { grantState } from "@/lib/helpers/specialAccessState";
 import { appPaths, buildPath, useRouteParams } from "@/lib/router";
 import { withLang } from "@/lib/router/lang";
 
@@ -44,6 +46,11 @@ export default function ReservationPage() {
     apartmentId: id,
     limit: SIBLING_LIMIT,
   });
+
+  // D10: the same hook and key `ReservationLinksSection` uses, so this is a cache read
+  // rather than a second request — the page and the section cannot disagree about which
+  // grant the guest message carries.
+  const { data: grants = [] } = useSpecialAccessList(reservationId);
 
   const apartmentPath = withLang(
     buildPath(appPaths.hostApartment, { id }),
@@ -81,6 +88,10 @@ export default function ReservationPage() {
   const now = Date.now();
   const proofWindow = getProofWindowState(reservation, now);
 
+  // D2/D10: the first ACTIVE grant — a used, revoked or expired one is not a link the host
+  // can still send. `now` is the page's single clock (invariant 10), not a second one.
+  const activeGrant = grants.find((grant) => grantState(grant, now) === "active");
+
   return (
     <PageLayout size="lg">
       {/* Prep §3. The back link, the guest's name and email, the check-in and the
@@ -97,7 +108,6 @@ export default function ReservationPage() {
         <ReservationActionsBar
           reservation={reservation}
           apartmentId={id}
-          inspectionId={reservation.inspection?.id ?? null}
           // D17: the page this action is standing on is gone once the reservation
           // is, so the apartment is the only destination that still exists.
           onDeleted={() => navigate(apartmentPath)}
@@ -134,22 +144,22 @@ export default function ReservationPage() {
         />
 
         {/* The guest message, shown in place rather than behind a popover. It renders
-            only when the guest inspection link exists — without a link there is nothing
-            to send, so the section is absent rather than empty. The text is the same
+            only when an active access link exists — without one there is nothing to send,
+            so the section is absent rather than empty. The text is the same
             `guestInspectionMessage.messageTemplate` the table's kebab popover copies. */}
-        {reservation.inspection?.id && (
+        {activeGrant && (
           <CopyMessageSection
             title={t("reservationPage.guestMessage.title")}
             message={t("guestInspectionMessage.messageTemplate", {
               guestName: reservation.guestName,
-              // Prep 4a: absolute, because the host pastes this into a message. The same
-              // helper the table's popover uses, so the two cannot disagree.
-              guestInspectionUrl: absoluteUrl(
-                buildPath(appPaths.inspection, {
-                  id: reservation.inspection.id,
-                }),
-                window.location.origin,
-              ),
+              // Prep 4a: absolute, because the host pastes this into a message. D8: the
+              // ONE builder, the same one the table's popover and the section use.
+              guestInspectionUrl: guestInspectionLinkUrl({
+                apartmentId: id,
+                reservationId,
+                accessId: activeGrant.accessId,
+                origin: window.location.origin,
+              }),
             })}
             copyLabel={t("guestInspectionMessage.copyButton")}
             copySuccess={t("guestInspectionMessage.toastCopySuccess")}
