@@ -5,13 +5,11 @@ import { toast } from "sonner";
 import { deleteReservationsById } from "@/api/generated/requests/services.gen";
 import { withAuth } from "@/lib/api/api";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
-import { absoluteUrl } from "@/lib/helpers/absoluteUrl";
 import { getActionWindows } from "@/lib/helpers/actionWindows";
 import type { SiblingStay } from "@/lib/helpers/actionWindows";
 import { getProofWindowState } from "@/lib/helpers/proofWindow";
 import type { ProofWindowSubject } from "@/lib/helpers/proofWindow";
 import { getReservationActionAvailability } from "@/lib/helpers/reservationActions";
-import { appPaths, buildPath } from "@/lib/router";
 
 /**
  * D16: ONE owner of the four reservation actions, shared by the table's kebab and
@@ -28,8 +26,6 @@ import { appPaths, buildPath } from "@/lib/router";
 export interface UseReservationActionsParams {
   reservation: ProofWindowSubject & { id: string; guestName: string };
   apartmentId: string;
-  /** The guest-inspection id, when one exists — it is the shared link's only source. */
-  inspectionId?: string | null;
   /** Called after a successful delete. The page navigates away; the table does nothing. */
   onDeleted?: () => void;
   /** D14: every reservation for the same apartment, including this one. */
@@ -41,7 +37,6 @@ export interface UseReservationActionsParams {
 export function useReservationActions({
   reservation,
   apartmentId,
-  inspectionId,
   onDeleted,
   siblings,
   claimFiled,
@@ -59,7 +54,6 @@ export function useReservationActions({
   // above was computed with (invariant 10) — this is not a second clock.
   const rules = getReservationActionAvailability({
     reservation,
-    inspectionId,
     now,
   });
 
@@ -70,19 +64,6 @@ export function useReservationActions({
     siblings: siblings ?? [],
     now,
   });
-
-  const hasInspection = Boolean(inspectionId);
-
-  // Prep 4a: this URL is PASTED into an email or chat, not clicked in the app, so it must
-  // be absolute — a relative path resolves against the reader's origin, or against
-  // nothing. `window.location.origin` is read here, at the one place the value is made,
-  // and the helper stays pure.
-  const guestInspectionUrl = inspectionId
-    ? absoluteUrl(
-        buildPath(appPaths.inspection, { id: inspectionId }),
-        window.location.origin,
-      )
-    : "";
 
   const invalidateReservations = () => {
     queryClient.invalidateQueries({
@@ -136,8 +117,6 @@ export function useReservationActions({
     window: proofWindow,
     rules,
     actionWindows,
-    hasInspection,
-    guestInspectionUrl,
     takeShotsTooltip,
     deleteMutation,
   };

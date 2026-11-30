@@ -7,13 +7,15 @@
       "guestInspectionLink": "Pravi vezu za slanje gostu kako bi on sam mogao da proveri stanje dolaska u apartman.",
       "notCovered": "Veza za inspekciju gosta može se kreirati samo kada je rezervacija pokrivena.",
       "pastCheckInGrace": "Prijava gosta je prošla, tako da se veza za inspekciju više ne može kreirati.",
-      "hasInspection": "Veza za inspekciju gosta je već kreirana za ovu rezervaciju.",
+      "noPhotoProof": "Ova rezervacija još nema fotografski dokaz, koji je potreban za vezu za inspekciju gosta.",
+      "hasInspection": "Veza za inspekciju gosta za ovu rezervaciju je već napravljena.",
       "startClaim": "Otvorite zahtev za štetu ili krađu za ovaj boravak.",
       "tooEarly": "Zahtev se može otvoriti od jednog sata pre odjave.",
       "past30Days": "Prošlo je više od 30 dana od odjave, tako da se zahtev više ne može otvoriti.",
       "specialPhotoAccess": "Daje nekome bez naloga pristup da fotografiše stanje apartmana pre ove rezervacije.",
       "noPrecedingCheckout": "Ne postoji ranija rezervacija za ovaj apartman, tako da nema perioda pre rezervacije za koji bi se pristup dodelio.",
-      "pastCheckIn": "Prijava za ovu rezervaciju je prošla, tako da se pristup pre rezervacije više ne može dodeliti."
+      "pastCheckIn": "Prijava za ovu rezervaciju je prošla, tako da se pristup pre rezervacije više ne može dodeliti.",
+      "activeLinkExists": "An access link for this reservation is still active, so another one cannot be created yet."
     }
   },
   "guestInspectionMessage": {
@@ -21,7 +23,7 @@
     "copyButton": "Kopiraj poruku",
     "toastCopySuccess": "Poruka gosta je kopirana u međuspremnik!",
     "toastCopyError": "Kopiranje poruke nije uspelo",
-    "messageTemplate": "Zdravo {{guestName}}! Želimo da vaš boravak bude potpuno bezbrižan. Pre nego što se raspakujete i opustite, odvojite 2 minuta da završite primopredaju:\n\n{{guestInspectionUrl}}\n\nHvala vam i uživajte u boravku!"
+    "messageTemplate": "Zdravo {{guestName}}! Želimo da vaš boravak bude potpuno bezbrižan. Odvojite 2 minuta da pogledate fotografije apartmana koje smo napravili pre vašeg dolaska i prijavite sve što izgleda pogrešno:\n\n{{guestInspectionUrl}}\n\nHvala vam i uživajte u boravku!"
   },
   "inlineCamera": {
     "title": "Snimite fotografiju za verifikaciju",
@@ -174,6 +176,7 @@
     "takeProofs": "Snimite dokaze fotografija",
     "createInspection": "Kreirajte vezu za inspekciju gostiju",
     "copyGuestMessage": "Kopirajte poruku gosta",
+    "noInspection": "Ova rezervacija još nema vezu za inspekciju gosta. Napravite je u odeljku „Inspekcija gosta“.",
     "delete": "Izbriši rezervaciju"
   },
   "reservationPage": {
@@ -242,12 +245,10 @@
     },
     "guestMessage": {
       "title": "Poruka gosta",
-      "hint": "Kopirajte ovaj tekst i pošaljite ga gostu u porukama vaše platforme za rezervaciju ili e-poštom. Putem veze gost može da završi primopredaju."
+      "hint": "Kopirajte ovaj tekst i pošaljite ga gostu u porukama vaše platforme za rezervaciju ili e-poštom. Putem veze gost vidi fotografije apartmana i može da prijavi sve što nije u redu."
     },
     "links": {
       "title": "Linkovi za pristup",
-      "intro": "Napravite privremeni link za nekoga bez naloga — fotografa ili čistačicu — da može da otvori vodič za pregled za ovu rezervaciju.",
-      "create": "Napravi link za pregled",
       "grantSpecialAccess": "Dodeli poseban foto pristup",
       "specialAccessIntro": "Dajte nekome bez naloga — čistačici ili fotografu — pristup da fotografiše stanje apartmana pre nego što ova rezervacija počne.",
       "creating": "Pravljenje…",
@@ -317,6 +318,12 @@
       "guestOverdue": "Prozor odgovora gosta je zatvoren. Pošaljite AirCover-u u roku od {{days}} dana.",
       "aircoverOverdue": "Oba Airbnb prozora su zatvorena zbog ovog potraživanja.",
       "notYetCheckOut": "Možete otvoriti zahtev nakon što se boravak odjavi."
+    },
+    "guestInspection": {
+      "title": "Inspekcija gosta",
+      "intro": "Kreirajte vezu koju ćete poslati gostu, kako bi mogao da pogleda fotografije apartmana i prijavi sve što nije u redu.",
+      "create": "Kreiraj vezu za inspekciju gosta",
+      "inspectionCreated": "Inspekcija napravljena"
     }
   },
   "inspectionGuidePage": {

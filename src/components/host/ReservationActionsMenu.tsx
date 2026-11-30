@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/Popover";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { GuestInspectionMessage } from "./GuestInspectionMessage";
+import { inspectionGuestUrl } from "@/lib/helpers/inspectionGuestUrl";
 import { useReservationActions } from "@/hooks/useReservationActions";
 import type { ReservationRow } from "@/types/component.types";
 
@@ -29,6 +30,11 @@ interface ReservationActionsMenuProps {
  * No `InfoTooltip` here. The trigger is a 16px icon with no room for a second one, and
  * the panel would be clipped inside a table cell; the rows use native `title`, which is
  * always present rather than width-gated (invariant 11).
+ *
+ * D11: the copy row's message is built from the ROW's inspection, not from a grant fetched when
+ * the popover opens. The guest's link is the reservation's inspection record, and every row
+ * already carries it — so the fetch, the `enabled` gate it needed and the loading/empty/success
+ * trio are gone, and the row cannot show a cleaner's grant as the guest's link.
  */
 const ITEM_CLASSES =
   "w-full flex items-center gap-2.5 px-3 py-2 text-sm text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent cursor-pointer transition-colors";
@@ -39,11 +45,16 @@ export function ReservationActionsMenu({
 }: ReservationActionsMenuProps) {
   const { t } = useTranslation("host");
 
-  const { rules, guestInspectionUrl, deleteMutation } = useReservationActions({
+  const { rules, deleteMutation } = useReservationActions({
     reservation,
     apartmentId,
-    inspectionId: reservation.inspection?.id ?? null,
   });
+
+  // D11: the message's source is the row's own `inspection`, which every row of
+  // `PaginatedReservations.data` already carries. The per-row grant fetch, its `enabled` gate
+  // and its three states are all gone with it: there is nothing to load, and the two states
+  // left — the inspection exists, or it does not — are a prop test.
+  const inspection = reservation.inspection;
 
   return (
     <div
@@ -81,11 +92,22 @@ export function ReservationActionsMenu({
                     {t("reservationActionsMenu.copyGuestMessage")}
                   </button>
                 </PopoverTrigger>
+                {/* The popover owns the two states the row cannot state itself: the guest's
+                    message, or the fact that this stay has no inspection to point at. */}
                 <PopoverContent align="left">
-                  <GuestInspectionMessage
-                    guestName={reservation.guestName}
-                    guestInspectionUrl={guestInspectionUrl}
-                  />
+                  {inspection ? (
+                    <GuestInspectionMessage
+                      guestName={reservation.guestName}
+                      guestInspectionUrl={inspectionGuestUrl({
+                        inspectionId: inspection.id,
+                        origin: window.location.origin,
+                      })}
+                    />
+                  ) : (
+                    <p className="w-64 text-xs text-gray-500 dark:text-gray-400">
+                      {t("reservationActionsMenu.noInspection")}
+                    </p>
+                  )}
                 </PopoverContent>
               </Popover>
             ) : (

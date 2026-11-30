@@ -18,28 +18,16 @@ function subject(overrides: Record<string, unknown> = {}) {
   };
 }
 
-const rule = (overrides = {}, inspectionId: string | null = null) =>
-  getReservationActionAvailability({
-    reservation: subject(overrides),
-    inspectionId,
-    now: NOW,
-  });
+const rule = (overrides = {}) =>
+  getReservationActionAvailability({ reservation: subject(overrides), now: NOW });
 
 describe("copy guest message", () => {
-  it("enables only with a link, COVERED, and before check-in", () => {
-    expect(rule({}, "inspection-1").copyMessage.enabled).toBe(true);
-  });
-
-  it("disables without a link, and explains why", () => {
-    const result = rule();
-    expect(result.copyMessage.enabled).toBe(false);
-    expect(result.copyMessage.tooltipKey).toBe(
-      "reservationPage.actions.tooltip.noInspection",
-    );
+  it("enables when the reservation is COVERED and before check-in", () => {
+    expect(rule().copyMessage.enabled).toBe(true);
   });
 
   it("disables when the reservation is not COVERED", () => {
-    const result = rule({ status: "PENDING_PROOF" }, "inspection-1");
+    const result = rule({ status: "PENDING_PROOF" });
     expect(result.copyMessage.enabled).toBe(false);
     expect(result.copyMessage.tooltipKey).toBe(
       "reservationPage.actions.tooltip.copyNotCovered",

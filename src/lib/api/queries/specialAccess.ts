@@ -15,6 +15,12 @@ export function specialAccessListQueryKey(reservationId: string) {
   return [...QUERY_ACTIONS.SPECIAL_ACCESS_LIST, reservationId] as const;
 }
 
+/**
+ * Both callers read eagerly: the reservation page needs the answer for button 4's rule, and
+ * `ReservationLinksSection` renders the list. The `enabled` parameter is gone with the table
+ * popover that needed it — the popover reads the row's inspection now, so the per-row fetch it
+ * gated no longer exists.
+ */
 export function useSpecialAccessList(reservationId: string | undefined) {
   return useQuery({
     queryKey: specialAccessListQueryKey(reservationId ?? ""),

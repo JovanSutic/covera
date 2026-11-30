@@ -9,7 +9,6 @@ import type { UseReservationActionsParams } from "@/hooks/useReservationActions"
 interface ReservationActionsBarProps {
   reservation: UseReservationActionsParams["reservation"];
   apartmentId: string;
-  inspectionId: string | null;
   onDeleted: () => void;
 }
 
@@ -41,7 +40,6 @@ interface ReservationActionsBarProps {
 export function ReservationActionsBar({
   reservation,
   apartmentId,
-  inspectionId,
   onDeleted,
 }: ReservationActionsBarProps) {
   const { t } = useTranslation("host");
@@ -49,7 +47,6 @@ export function ReservationActionsBar({
   const { rules, deleteMutation } = useReservationActions({
     reservation,
     apartmentId,
-    inspectionId,
     onDeleted,
   });
 

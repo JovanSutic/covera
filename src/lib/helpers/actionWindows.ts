@@ -33,8 +33,17 @@ export interface ActionWindowSubject extends ProofWindowSubject {
   id: string;
   /** D16: set by `confirmAirbnbFiling` in the same write that files the claim. */
   claimFiled?: boolean;
-  /** The guest inspection link, when one exists. */
+  /**
+   * D6: the reservation's inspection record, when one exists — the thing the guest's link IS.
+   * It blocks button 2 because `POST /inspections` answers `409 INSPECTION_ALREADY_EXISTS`.
+   */
   hasInspection?: boolean;
+  /**
+   * D1/D2: an outstanding `inspection_proof` grant for this stay — `grantState(...) === "active"`.
+   * Derived by the caller from the list it already read, because this module is pure and holds
+   * no query client; the same reason `hasInspection` arrives as a boolean.
+   */
+  hasActiveLink?: boolean;
 }
 
 export interface ActionWindowParams {
@@ -69,6 +78,7 @@ const TOOLTIP = {
   guestInspectionLink: "actionWindows.tooltip.guestInspectionLink",
   notCovered: "actionWindows.tooltip.notCovered",
   pastCheckInGrace: "actionWindows.tooltip.pastCheckInGrace",
+  noPhotoProof: "actionWindows.tooltip.noPhotoProof",
   hasInspection: "actionWindows.tooltip.hasInspection",
   startClaim: "actionWindows.tooltip.startClaim",
   tooEarly: "actionWindows.tooltip.tooEarly",
@@ -76,6 +86,7 @@ const TOOLTIP = {
   specialPhotoAccess: "actionWindows.tooltip.specialPhotoAccess",
   noPrecedingCheckout: "actionWindows.tooltip.noPrecedingCheckout",
   pastCheckIn: "actionWindows.tooltip.pastCheckIn",
+  activeLinkExists: "actionWindows.tooltip.activeLinkExists",
 } as const;
 
 /**
@@ -177,11 +188,15 @@ export function getActionWindows({
   const nextStayStarted = nextStarts !== null && now >= nextStarts;
   const canManageClaimPhotos = !nextStayStarted && !claimFiled;
 
-  // Button 2 (doc rule 2): the guest runs the inspection, so the link opens once the
-  // reservation is COVERED and closes one hour past the effective check-in.
+  // Button 2 (doc rule 2): the guest's link IS the reservation's inspection, so this button
+  // creates that record. It opens once the reservation is COVERED and closes one hour past the
+  // effective check-in. `hasPhotoProof` is part of the rule because `POST /inspections` refuses
+  // with INSPECTION_NO_PHOTO_PROOF, and COVERED does not imply it — `CreateReservation` accepts
+  // `status` and `hasPhotoProof` as independent fields.
   const pastCheckInGrace = checkIn !== null && now > checkIn + INSPECTION_GRACE_MS;
+  const hasPhotoProof = Boolean(reservation.hasPhotoProof);
   const canCreateGuestInspectionLink =
-    isCovered && !pastCheckInGrace && !reservation.hasInspection;
+    isCovered && !pastCheckInGrace && hasPhotoProof && !reservation.hasInspection;
 
   // Button 3 (doc rule 3): the claim window's own bounds come from `claimDeadline`, and the
   // next stay's start is the only bound this module adds.
@@ -200,8 +215,17 @@ export function getActionWindows({
   const tooEarlyForAccess =
     previousEnds !== null && now < previousEnds - CLAIM_OPEN_LEAD_MS;
   const pastCheckIn = checkIn !== null && now >= checkIn;
+  // Button 4 (D2): an active grant already covers this window, so a second one would be a
+  // duplicate — and `POST /special-access` documents no duplicate refusal, so nothing
+  // downstream would catch it. Only "active" blocks: a used, revoked or expired grant is not
+  // a link the host can still send, which is `isRevocable`'s predicate and not a second
+  // derivation of it.
+  const activeLinkExists = Boolean(reservation.hasActiveLink);
   const canGrantSpecialPhotoAccess =
-    previousEnds !== null && !tooEarlyForAccess && !pastCheckIn;
+    previousEnds !== null &&
+    !tooEarlyForAccess &&
+    !pastCheckIn &&
+    !activeLinkExists;
 
   return {
     manageClaimPhotos: {
@@ -214,13 +238,20 @@ export function getActionWindows({
     },
     guestInspectionLink: {
       enabled: canCreateGuestInspectionLink,
+      // The chain's order is unchanged from before this feature, with `noPhotoProof` added
+      // LAST: the existing reasons keep their precedence, and a missing photo proof is only
+      // worth saying when none of them applies. An existing inspection outranks it — that is
+      // the state where the host's goal is already met, and an inspection cannot exist without
+      // a photo proof in the first place.
       tooltipKey: !isCovered
         ? TOOLTIP.notCovered
         : pastCheckInGrace
           ? TOOLTIP.pastCheckInGrace
           : reservation.hasInspection
             ? TOOLTIP.hasInspection
-            : TOOLTIP.guestInspectionLink,
+            : !hasPhotoProof
+              ? TOOLTIP.noPhotoProof
+              : TOOLTIP.guestInspectionLink,
     },
     startClaim: {
       enabled: canStartClaim,
@@ -234,13 +265,15 @@ export function getActionWindows({
     },
     specialPhotoAccess: {
       enabled: canGrantSpecialPhotoAccess,
-      tooltipKey: previousEnds === null
-        ? TOOLTIP.noPrecedingCheckout
-        : tooEarlyForAccess
-          ? TOOLTIP.tooEarly
-          : pastCheckIn
-            ? TOOLTIP.pastCheckIn
-            : TOOLTIP.specialPhotoAccess,
+      tooltipKey: activeLinkExists
+        ? TOOLTIP.activeLinkExists
+        : previousEnds === null
+          ? TOOLTIP.noPrecedingCheckout
+          : tooEarlyForAccess
+            ? TOOLTIP.tooEarly
+            : pastCheckIn
+              ? TOOLTIP.pastCheckIn
+              : TOOLTIP.specialPhotoAccess,
     },
   };
 }

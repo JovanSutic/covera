@@ -98,10 +98,29 @@ describe("button 2 — guest inspection link", () => {
     expect(windows(mine).guestInspectionLink.enabled).toBe(true);
   });
 
-  it("is shut once a link already exists", () => {
+  it("is shut once the inspection already exists", () => {
     const result = windows(stay({ id: "a", hasInspection: true }));
 
     expect(result.guestInspectionLink.enabled).toBe(false);
+    expect(result.guestInspectionLink.tooltipKey).toBe("actionWindows.tooltip.hasInspection");
+  });
+
+  it("is shut without a photo proof, because the backend refuses to create one", () => {
+    // `POST /inspections` answers INSPECTION_NO_PHOTO_PROOF, and COVERED does not imply it:
+    // `CreateReservation` takes `status` and `hasPhotoProof` as independent fields, so a
+    // covered stay can still have none. Offering the button would offer a call that can only
+    // fail.
+    const result = windows(stay({ id: "a", hasPhotoProof: false }));
+
+    expect(result.guestInspectionLink.enabled).toBe(false);
+    expect(result.guestInspectionLink.tooltipKey).toBe("actionWindows.tooltip.noPhotoProof");
+  });
+
+  it("prefers the existing inspection over the missing photo proof as the reason", () => {
+    // Both are true; the host's own goal — an inspection — is the more useful thing to say,
+    // and an inspection can only exist on a stay that had a photo proof anyway.
+    const result = windows(stay({ id: "a", hasPhotoProof: false, hasInspection: true }));
+
     expect(result.guestInspectionLink.tooltipKey).toBe("actionWindows.tooltip.hasInspection");
   });
 });
@@ -197,6 +216,49 @@ describe("button 4 — grant special photo access", () => {
     const mine = stay({ id: "a", checkInDatetime: iso(2 * HOUR) });
 
     expect(windows(mine, [previous, mine]).specialPhotoAccess.enabled).toBe(true);
+  });
+
+  it("is shut while an active link is outstanding, even inside its window", () => {
+    const previous = stay({ id: "p", checkOutDatetime: iso(-30 * 60 * 1000) });
+    const mine = stay({
+      id: "a",
+      checkInDatetime: iso(2 * HOUR),
+      hasActiveLink: true,
+    });
+
+    const result = windows(mine, [previous, mine]);
+
+    // Every calendar bound is satisfied — this is the window's own same-day case — so the
+    // ONLY thing that can shut it is the outstanding grant.
+    expect(result.specialPhotoAccess.enabled).toBe(false);
+    expect(result.specialPhotoAccess.tooltipKey).toBe(
+      "actionWindows.tooltip.activeLinkExists",
+    );
+  });
+
+  it("prefers the active-link reason over a calendar one", () => {
+    // Too early AND a live link. The link is the actionable fact, so it must win.
+    const previous = stay({ id: "p", checkOutDatetime: iso(2 * HOUR) });
+    const mine = stay({
+      id: "a",
+      checkInDatetime: iso(3 * HOUR),
+      hasActiveLink: true,
+    });
+
+    expect(windows(mine, [previous, mine]).specialPhotoAccess.tooltipKey).toBe(
+      "actionWindows.tooltip.activeLinkExists",
+    );
+  });
+
+  it("is unaffected by hasActiveLink being absent or false", () => {
+    const previous = stay({ id: "p", checkOutDatetime: iso(-30 * 60 * 1000) });
+    const mine = stay({ id: "a", checkInDatetime: iso(2 * HOUR) });
+
+    expect(windows(mine, [previous, mine]).specialPhotoAccess.enabled).toBe(true);
+    expect(
+      windows({ ...mine, hasActiveLink: false }, [previous, mine]).specialPhotoAccess
+        .enabled,
+    ).toBe(true);
   });
 });
 
