@@ -7,6 +7,10 @@ import Typography from "@/components/Typography";
 import { DataTable } from "@/components/DataTable";
 import { AccessLink } from "@/components/router/AccessLink";
 import { useReservations } from "@/lib/api/queries/reservations";
+import {
+  formatShortDate,
+  formatShortDateWithYear,
+} from "@/lib/helpers/formatShortDate";
 import { appPaths, buildPath } from "@/lib/router";
 import { withLang } from "@/lib/router/lang";
 import type { ColumnDef, ReservationRow } from "@/types/component.types";
@@ -27,6 +31,19 @@ const STATUS_BADGE_CLASSES: Record<string, string> = {
     "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 border-blue-200 dark:border-blue-800",
   CLOSED:
     "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300 border-gray-200 dark:border-gray-700",
+};
+
+/**
+ * D25: the per-row tint, keyed by the same five statuses the badge above uses and built
+ * from the same colour family, so one status reads as one colour. Light and dark both
+ * get a tinted surface — the row is a large area, so the opacity is low.
+ */
+const STATUS_ROW_CLASSES: Record<string, string> = {
+  PENDING_PROOF: "bg-amber-50/60 dark:bg-amber-950/20",
+  COVERED: "bg-emerald-50/60 dark:bg-emerald-950/20",
+  DISPUTED: "bg-rose-50/60 dark:bg-rose-950/20",
+  RESOLVED: "bg-blue-50/60 dark:bg-blue-950/20",
+  CLOSED: "bg-gray-50/60 dark:bg-gray-950/20",
 };
 
 /**
@@ -58,16 +75,13 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
       : (reservationsResponse as any)?.data || [];
   }, [reservationsResponse]);
 
-  const formatDate = useCallback((isoString: string) => {
-    if (!isoString) return "-";
-    return new Date(isoString).toLocaleDateString(undefined, {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  }, []);
+  // D24: the locale is passed explicitly. It used to be `undefined`, which resolves to the
+  // browser's locale rather than the page's — a host reading the German UI on an en-US
+  // machine got `Nov 30, 2026` in a German table.
+  const formatDate = useCallback(
+    (isoString: string) => formatShortDateWithYear(isoString, i18n.language),
+    [i18n.language],
+  );
 
   // D14: the row click. `AccessLink` in the guest cell is what gives the row a real
   // <a> — keyboard, middle-click and the 100 ms hover preload — while this handler
@@ -151,6 +165,12 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
     [t, formatDate, apartmentId],
   );
 
+  // D22: the narrow-viewport list is a second rendering of the SAME `reservations` array —
+  // no second query and no second `useReservations` call (D15). It is only split once there
+  // is data, so loading and empty keep rendering through `DataTable` and cannot end up as an
+  // empty `<ul>` beside a spinner.
+  const hasRows = reservations.length > 0;
+
   return (
     <div className="space-y-6">
       {isError && !isLoading && (
@@ -169,35 +189,69 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
       )}
 
       {!isError && (
-        <DataTable
-          data={reservations}
-          columns={columns}
-          isLoading={isLoading}
-          onRowClick={openReservation}
-          pagination={{
-            page,
-            limit,
-            total: reservationsResponse?.pagination.totalItems || 0,
-            onPageChange: setPage,
-            onLimitChange: (newLimit: number) => {
-              setLimit(newLimit);
-              setPage(1);
-            },
-          }}
-          emptyMessage={
-            <div className="flex flex-col items-center justify-center py-4">
-              <Typography
-                type="h4"
-                className="text-gray-700 dark:text-gray-300 mb-2"
-              >
-                {t("apartmentReservationsManager.empty.title")}
-              </Typography>
-              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto">
-                {t("apartmentReservationsManager.empty.description")}
-              </p>
-            </div>
-          }
-        />
+        <>
+          {hasRows && (
+            <ul className="md:hidden space-y-2">
+              {reservations.map((row) => (
+                <li key={row.id} className="rounded-lg overflow-hidden">
+                  <AccessLink
+                    to={appPaths.hostReservation}
+                    params={{ id: apartmentId, reservationId: row.id }}
+                    className={`flex items-center justify-between gap-3 px-4 py-3 text-sm border border-gray-200/80 dark:border-gray-800 ${
+                      STATUS_ROW_CLASSES[row.status] ?? ""
+                    }`}
+                  >
+                    <span className="font-medium text-gray-900 dark:text-gray-100 truncate">
+                      {row.guestName}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-1.5 tabular-nums text-gray-600 dark:text-gray-300">
+                      <span>
+                        {formatShortDate(row.checkInDatetime, i18n.language)}
+                      </span>
+                      <span aria-hidden="true">→</span>
+                      <span>
+                        {formatShortDate(row.checkOutDatetime, i18n.language)}
+                      </span>
+                    </span>
+                  </AccessLink>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className={hasRows ? "hidden md:block" : undefined}>
+            <DataTable
+              data={reservations}
+              columns={columns}
+              isLoading={isLoading}
+              onRowClick={openReservation}
+              rowClassName={(row) => STATUS_ROW_CLASSES[row.status] ?? ""}
+              pagination={{
+                page,
+                limit,
+                total: reservationsResponse?.pagination.totalItems || 0,
+                onPageChange: setPage,
+                onLimitChange: (newLimit: number) => {
+                  setLimit(newLimit);
+                  setPage(1);
+                },
+              }}
+              emptyMessage={
+                <div className="flex flex-col items-center justify-center py-4">
+                  <Typography
+                    type="h4"
+                    className="text-gray-700 dark:text-gray-300 mb-2"
+                  >
+                    {t("apartmentReservationsManager.empty.title")}
+                  </Typography>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+                    {t("apartmentReservationsManager.empty.description")}
+                  </p>
+                </div>
+              }
+            />
+          </div>
+        </>
       )}
     </div>
   );

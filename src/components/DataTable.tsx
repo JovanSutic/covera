@@ -15,6 +15,7 @@ export function DataTable<T>({
   pagination,
   isRowDisabled,
   onRowClick,
+  rowClassName,
 }: ExtendedDataTableProps<T>) {
   const { t } = useTranslation("general");
 
@@ -101,7 +102,7 @@ export function DataTable<T>({
                       : `hover:bg-gray-50/70 dark:hover:bg-gray-800/40${
                           onRowClick ? " cursor-pointer" : ""
                         }`
-                  }`}
+                  } ${rowClassName ? rowClassName(row) : ""}`}
                 >
                   {columns.map((column, colIdx) => {
                     const content =
