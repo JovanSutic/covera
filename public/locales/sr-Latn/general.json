@@ -10,6 +10,9 @@
       "invalidLinkError": "Veza za poziv je nevažeća ili nedostaje.",
       "goToLogin": "Idite na Prijava",
       "verifyingDetails": "Provera detalja pozivnice..."
+    },
+    "forgot": {
+      "title": "Resetujte lozinku"
     }
   },
   "errorPage": {
@@ -207,7 +210,8 @@
     },
     "messages": {
       "welcomeBack": "Dobrodošli nazad!"
-    }
+    },
+    "forgotPassword": "Zaboravili ste lozinku?"
   },
   "passUpdateForm": {
     "validation": {
@@ -231,6 +235,27 @@
     "toast": {
       "success": "Lozinka je uspešno ažurirana!",
       "error": "Došlo je do greške pri ažuriranju lozinke."
+    }
+  },
+  "forgotPasswordForm": {
+    "title": "Resetujte lozinku",
+    "description": "Unesite e-adresu sa kojom ste se registrovali i poslaćemo vam vezu za izbor nove lozinke.",
+    "labels": {
+      "email": "E-adresa"
+    },
+    "button": {
+      "submit": "Pošalji vezu za resetovanje",
+      "submitting": "Slanje..."
+    },
+    "sent": {
+      "title": "Proverite svoju e-poštu",
+      "description": "Ako nalog postoji za tu adresu, veza za resetovanje lozinke je na putu."
+    },
+    "error": "Nismo mogli da pošaljemo vezu za resetovanje. Pokušajte ponovo za koji trenutak.",
+    "backToLogin": "Nazad na prijavu",
+    "validation": {
+      "emailRequired": "E-adresa je potrebna",
+      "emailInvalid": "Nevažeća e-adresa"
     }
   }
 }

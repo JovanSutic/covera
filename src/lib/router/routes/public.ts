@@ -16,6 +16,15 @@ export const outsideRoutes: readonly RouteNode[] = [
     handle: { crumb: "login.welcome" },
   },
   {
+    // D10: reached before a session exists, so it renders outside the app shell beside
+    // /login and /update-password. `isAnonymous` matches /login's rule for the same reason.
+    path: "forgot-password",
+    requires: "isAnonymous",
+    page: () => import("@/pages/ForgotPasswordPage"),
+    denyRedirect: (sources) => dashboardPathForRole(sources.role ?? "guest"),
+    handle: { crumb: "login.forgot.title" },
+  },
+  {
     // Deliberately still public: reached from an emailed invite link BEFORE a
     // session exists, so a login guard would lock out the flow it serves (D6).
     path: "update-password",

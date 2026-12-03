@@ -10,6 +10,9 @@
       "invalidLinkError": "Ungültiger oder fehlender Einladungslink.",
       "goToLogin": "Gehen Sie zu Anmelden",
       "verifyingDetails": "Einladungsdetails werden überprüft..."
+    },
+    "forgot": {
+      "title": "Passwort zurücksetzen"
     }
   },
   "errorPage": {
@@ -207,7 +210,8 @@
     },
     "messages": {
       "welcomeBack": "Willkommen zurück!"
-    }
+    },
+    "forgotPassword": "Passwort vergessen?"
   },
   "passUpdateForm": {
     "validation": {
@@ -231,6 +235,27 @@
     "toast": {
       "success": "Passwort erfolgreich aktualisiert!",
       "error": "Beim Aktualisieren des Passworts ist ein Fehler aufgetreten."
+    }
+  },
+  "forgotPasswordForm": {
+    "title": "Passwort zurücksetzen",
+    "description": "Geben Sie die E-Mail-Adresse ein, mit der Sie sich registriert haben, und wir senden Ihnen einen Link zum Festlegen eines neuen Passworts.",
+    "labels": {
+      "email": "E-Mail"
+    },
+    "button": {
+      "submit": "Link zum Zurücksetzen senden",
+      "submitting": "Wird gesendet..."
+    },
+    "sent": {
+      "title": "Prüfen Sie Ihre E-Mails",
+      "description": "Falls ein Konto für diese Adresse existiert, ist ein Link zum Zurücksetzen des Passworts unterwegs."
+    },
+    "error": "Der Link zum Zurücksetzen konnte nicht gesendet werden. Bitte versuchen Sie es gleich noch einmal.",
+    "backToLogin": "Zurück zur Anmeldung",
+    "validation": {
+      "emailRequired": "E-Mail ist erforderlich",
+      "emailInvalid": "Ungültige E-Mail-Adresse"
     }
   }
 }
