@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Drawer from "../Drawer";
 import CreateApartmentForm from "../forms/CreateApartmentForm";
+import EditApartmentForm from "../forms/EditApartmentForm";
 import {
   useApartmentsAll,
   useLocations,
@@ -16,6 +17,10 @@ import { DataTable } from "../DataTable";
 export default function ApartmentsSection() {
   const { t, i18n } = useTranslation("general");
   const [isApartmentDrawerOpen, setIsApartmentDrawerOpen] = useState(false);
+  // D7: the row being edited, held in local state — nothing else reads it, so it is not
+  // react-query state. The edit drawer opens on a non-null value.
+  const [editingApartment, setEditingApartment] =
+    useState<ApartmentWithLocation | null>(null);
 
   const { data: apartments, isLoading: apartmentsIsLoading } = useApartmentsAll();
   const { data: locations, isLoading: locationsIsLoading } = useLocations();
@@ -102,6 +107,18 @@ export default function ApartmentsSection() {
         },
         className: "text-xs",
       },
+      {
+        header: t("apartments.columns.actions"),
+        accessorKey: (row) => (
+          <button
+            type="button"
+            onClick={() => setEditingApartment(row)}
+            className="text-xs font-medium text-gray-700 hover:text-gray-900 border border-gray-300 hover:border-gray-400 rounded-md px-2.5 py-1 transition-colors cursor-pointer"
+          >
+            {t("editApartmentForm.actions.edit")}
+          </button>
+        ),
+      },
     ],
     [t, i18n.language, locationMap, userMap],
   );
@@ -139,6 +156,20 @@ export default function ApartmentsSection() {
           ownerOptions={userOptions}
           locationOptions={locationOptions}
         />
+      </Drawer>
+
+      <Drawer
+        isOpen={editingApartment !== null}
+        onClose={() => setEditingApartment(null)}
+        title={t("apartmentsSection.editDrawerTitle")}
+      >
+        {editingApartment && (
+          <EditApartmentForm
+            apartment={editingApartment}
+            onSuccess={() => setEditingApartment(null)}
+            isOpen={editingApartment !== null}
+          />
+        )}
       </Drawer>
     </div>
   );

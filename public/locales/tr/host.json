@@ -115,7 +115,9 @@
       "address": "Sokak Adresi",
       "externalId": "Harici Referans Kimliği (İsteğe Bağlı)",
       "owner": "Atanan Sahip",
-      "location": "Konum"
+      "location": "Konum",
+      "checkInTime": "Giriş Saati",
+      "checkOutTime": "Çıkış Saati"
     },
     "placeholders": {
       "name": "Lüks Süit Şehir Merkezi",
@@ -568,6 +570,23 @@
     "invalidLink": {
       "title": "Bu bağlantı geçerli değil",
       "subtitle": "Süresi dolmuş veya iptal edilmiş olabilir. Ev sahibinden yeni bir bağlantı göndermesini isteyin."
+    }
+  },
+  "apartmentForm": {
+    "validation": {
+      "checkInTimeInvalid": "Geçerli bir giriş saati girin (SS:DD)",
+      "checkOutTimeInvalid": "Geçerli bir çıkış saati girin (SS:DD)"
+    }
+  },
+  "editApartmentForm": {
+    "title": "Daireyi Düzenle",
+    "button": {
+      "submit": "Değişiklikleri Kaydet",
+      "submitting": "Kaydediliyor..."
+    },
+    "toast": {
+      "success": "Daire başarıyla güncellendi!",
+      "error": "Daire güncellenirken bir hata oluştu."
     }
   }
 }

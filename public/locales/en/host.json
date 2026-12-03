@@ -298,7 +298,9 @@
       "address": "Street Address",
       "externalId": "External Reference ID (Optional)",
       "owner": "Assigned Owner",
-      "location": "Location"
+      "location": "Location",
+      "checkInTime": "Check-In Time",
+      "checkOutTime": "Check-Out Time"
     },
     "placeholders": {
       "name": "Luxury Suite Downtown",
@@ -312,6 +314,23 @@
     "toast": {
       "success": "Apartment created successfully!",
       "error": "An error occurred creating the apartment."
+    }
+  },
+  "apartmentForm": {
+    "validation": {
+      "checkInTimeInvalid": "Enter a valid check-in time (HH:MM)",
+      "checkOutTimeInvalid": "Enter a valid check-out time (HH:MM)"
+    }
+  },
+  "editApartmentForm": {
+    "title": "Edit Apartment",
+    "button": {
+      "submit": "Save Changes",
+      "submitting": "Saving..."
+    },
+    "toast": {
+      "success": "Apartment updated successfully!",
+      "error": "An error occurred updating the apartment."
     }
   },
   "createReservationForm": {

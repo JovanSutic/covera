@@ -12,6 +12,7 @@ import Button from "@/components/formItems/Button";
 import { withAuth } from "@/lib/api/api";
 import { postApartments } from "@/api/generated/requests/services.gen";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
+import { apartmentFieldsSchema } from "@/lib/validations/apartment";
 import type { SelectOption } from "@/types/component.types";
 
 const createApartmentSchema = z.object({
@@ -20,6 +21,8 @@ const createApartmentSchema = z.object({
   externalId: z.string().optional(),
   owner: z.uuid("createApartmentForm.validation.invalidOwner"),
   location: z.uuid("createApartmentForm.validation.invalidLocation"),
+  checkInTime: apartmentFieldsSchema.checkInTime,
+  checkOutTime: apartmentFieldsSchema.checkOutTime,
 });
 
 type CreateApartmentFormValues = z.infer<typeof createApartmentSchema>;
@@ -52,6 +55,8 @@ export default function CreateApartmentForm({
       externalId: "",
       owner: "",
       location: "",
+      checkInTime: "15:00",
+      checkOutTime: "11:00",
     },
   });
 
@@ -68,6 +73,8 @@ export default function CreateApartmentForm({
           externalId: formData.externalId || null,
           owner: formData.owner,
           location: formData.location,
+          checkInTime: formData.checkInTime,
+          checkOutTime: formData.checkOutTime,
         },
       });
       return response.data;
@@ -145,6 +152,28 @@ export default function CreateApartmentForm({
             errors.location?.message ? t(errors.location.message) : undefined
           }
           {...register("location")}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Input
+          label={t("createApartmentForm.labels.checkInTime")}
+          type="time"
+          error={
+            errors.checkInTime?.message ? t(errors.checkInTime.message) : undefined
+          }
+          {...register("checkInTime")}
+        />
+
+        <Input
+          label={t("createApartmentForm.labels.checkOutTime")}
+          type="time"
+          error={
+            errors.checkOutTime?.message
+              ? t(errors.checkOutTime.message)
+              : undefined
+          }
+          {...register("checkOutTime")}
         />
       </div>
 

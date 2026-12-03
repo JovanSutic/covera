@@ -115,7 +115,9 @@
       "address": "Adresa ulice",
       "externalId": "ID eksterne reference (opciono)",
       "owner": "Dodijeljeni vlasnik",
-      "location": "Lokacija"
+      "location": "Lokacija",
+      "checkInTime": "Vrijeme prijave",
+      "checkOutTime": "Vrijeme odjave"
     },
     "placeholders": {
       "name": "Lukuri Suite Dovntovn",
@@ -568,6 +570,23 @@
     "invalidLink": {
       "title": "Ovaj link nije važeći",
       "subtitle": "Možda je istekao ili je opozvan. Zamolite domaćina da pošalje novi."
+    }
+  },
+  "apartmentForm": {
+    "validation": {
+      "checkInTimeInvalid": "Unesite važeće vrijeme prijave (HH:MM)",
+      "checkOutTimeInvalid": "Unesite važeće vrijeme odjave (HH:MM)"
+    }
+  },
+  "editApartmentForm": {
+    "title": "Uredi stan",
+    "button": {
+      "submit": "Sačuvaj izmjene",
+      "submitting": "Čuvanje..."
+    },
+    "toast": {
+      "success": "Stan je uspješno ažuriran!",
+      "error": "Došlo je do greške pri ažuriranju stana."
     }
   }
 }

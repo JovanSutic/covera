@@ -114,7 +114,16 @@
       "location": "Lokacija",
       "hostOwner": "Host / Vlasnik",
       "externalId": "Eksterni ID",
-      "createdDate": "Datum kreiranja"
+      "createdDate": "Datum kreiranja",
+      "actions": "Radnje"
+    }
+  },
+  "apartmentsSection": {
+    "editDrawerTitle": "Uredi stan"
+  },
+  "editApartmentForm": {
+    "actions": {
+      "edit": "Uredi"
     }
   },
   "users": {

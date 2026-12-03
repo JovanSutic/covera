@@ -114,7 +114,16 @@
       "location": "Location",
       "hostOwner": "Host / Owner",
       "externalId": "External ID",
-      "createdDate": "Created Date"
+      "createdDate": "Created Date",
+      "actions": "Actions"
+    }
+  },
+  "apartmentsSection": {
+    "editDrawerTitle": "Edit Apartment"
+  },
+  "editApartmentForm": {
+    "actions": {
+      "edit": "Edit"
     }
   },
   "users": {

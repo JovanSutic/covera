@@ -114,7 +114,16 @@
       "location": "Standort",
       "hostOwner": "Gastgeber / Eigentümer",
       "externalId": "Externe ID",
-      "createdDate": "Erstellungsdatum"
+      "createdDate": "Erstellungsdatum",
+      "actions": "Aktionen"
+    }
+  },
+  "apartmentsSection": {
+    "editDrawerTitle": "Wohnung bearbeiten"
+  },
+  "editApartmentForm": {
+    "actions": {
+      "edit": "Bearbeiten"
     }
   },
   "users": {

@@ -114,7 +114,16 @@
       "location": "Konum",
       "hostOwner": "Ev Sahibi / Sahip",
       "externalId": "Harici Kimlik",
-      "createdDate": "Oluşturulma Tarihi"
+      "createdDate": "Oluşturulma Tarihi",
+      "actions": "İşlemler"
+    }
+  },
+  "apartmentsSection": {
+    "editDrawerTitle": "Daireyi Düzenle"
+  },
+  "editApartmentForm": {
+    "actions": {
+      "edit": "Düzenle"
     }
   },
   "users": {

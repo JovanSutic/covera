@@ -115,7 +115,9 @@
       "address": "Straßenadresse",
       "externalId": "Externe Referenz-ID (optional)",
       "owner": "Zugewiesener Eigentümer",
-      "location": "Standort"
+      "location": "Standort",
+      "checkInTime": "Check-in-Zeit",
+      "checkOutTime": "Check-out-Zeit"
     },
     "placeholders": {
       "name": "Luxussuite in der Innenstadt",
@@ -568,6 +570,23 @@
     "invalidLink": {
       "title": "Dieser Link ist nicht gültig",
       "subtitle": "Er ist möglicherweise abgelaufen oder wurde widerrufen. Bitten Sie den Gastgeber, einen neuen zu senden."
+    }
+  },
+  "apartmentForm": {
+    "validation": {
+      "checkInTimeInvalid": "Geben Sie eine gültige Check-in-Zeit ein (HH:MM)",
+      "checkOutTimeInvalid": "Geben Sie eine gültige Check-out-Zeit ein (HH:MM)"
+    }
+  },
+  "editApartmentForm": {
+    "title": "Wohnung bearbeiten",
+    "button": {
+      "submit": "Änderungen speichern",
+      "submitting": "Wird gespeichert..."
+    },
+    "toast": {
+      "success": "Wohnung erfolgreich aktualisiert!",
+      "error": "Beim Aktualisieren der Wohnung ist ein Fehler aufgetreten."
     }
   }
 }
