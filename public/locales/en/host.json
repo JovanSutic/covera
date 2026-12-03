@@ -23,7 +23,8 @@
     "copyButton": "Copy Message",
     "toastCopySuccess": "Guest message copied to clipboard!",
     "toastCopyError": "Failed to copy message",
-    "messageTemplate": "Hi {{guestName}}! We want your stay to be completely worry-free. Please take 2 minutes to look through the photos we took of the apartment before you arrived, and flag anything that looks wrong:\n\n{{guestInspectionUrl}}\n\nThank you, and enjoy your stay!"
+    "messageTemplate": "Hi {{guestName}}! We want your stay to be completely worry-free. Please take 2 minutes to look through the photos we took of the apartment before you arrived, and flag anything that looks wrong:\n\n{{guestInspectionUrl}}\n\nThank you, and enjoy your stay!",
+    "languageLabel": "Message language"
   },
   "inlineCamera": {
     "title": "Capture Verification Photo",
@@ -180,7 +181,8 @@
         "used": "Used",
         "revoked": "Revoked",
         "expired": "Expired"
-      }
+      },
+      "languageLabel": "Link language"
     },
     "incident": {
       "title": "Damage claim",

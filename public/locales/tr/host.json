@@ -23,7 +23,8 @@
     "copyButton": "Mesajı Kopyala",
     "toastCopySuccess": "Misafir mesajı panoya kopyalandı!",
     "toastCopyError": "Mesaj kopyalanamadı",
-    "messageTemplate": "Merhaba {{guestName}}! Konaklamanızın tamamen endişesiz olmasını istiyoruz. Siz gelmeden önce apartmanda çektiğimiz fotoğraflara bakmak ve sorun gördüğünüz yerleri bildirmek için lütfen 2 dakikanızı ayırın:\n\n{{guestInspectionUrl}}\n\nTeşekkür ederiz ve konaklamanızın tadını çıkarın!"
+    "messageTemplate": "Merhaba {{guestName}}! Konaklamanızın tamamen endişesiz olmasını istiyoruz. Siz gelmeden önce apartmanda çektiğimiz fotoğraflara bakmak ve sorun gördüğünüz yerleri bildirmek için lütfen 2 dakikanızı ayırın:\n\n{{guestInspectionUrl}}\n\nTeşekkür ederiz ve konaklamanızın tadını çıkarın!",
+    "languageLabel": "Mesaj dili"
   },
   "inlineCamera": {
     "title": "Doğrulama Fotoğrafı Çek",
@@ -260,7 +261,8 @@
         "used": "Kullanıldı",
         "revoked": "İptal edildi",
         "expired": "Süresi doldu"
-      }
+      },
+      "languageLabel": "Bağlantı dili"
     },
     "other": {
       "title": "Diğer",

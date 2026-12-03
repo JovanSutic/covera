@@ -6,16 +6,9 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "@/lib/supabase";
 import { useSession, useSessionStore } from "@/lib/router/AppContext";
 import { buildPath, appPaths } from "@/lib/router";
-import { SUPPORTED_LANGS, withLang } from "@/lib/router/lang";
+import { LANGUAGE_OPTIONS, SUPPORTED_LANGS, withLang } from "@/lib/router/lang";
 import { cn } from "@/lib/utils";
 import CustomSelect from "./formItems/Select";
-
-const LANGUAGES = [
-  { code: "en", label: "EN" },
-  { code: "de", label: "DE" },
-  { code: "tr", label: "TR" },
-  { code: "sr-Latn", label: "SR" },
-];
 
 export default function Header() {
   const navigate = useNavigate();
@@ -196,7 +189,7 @@ function ProfileDropdown({
           <CustomSelect
             value={currentLang}
             onChange={onLanguageChange}
-            options={LANGUAGES.map((lang) => ({
+            options={LANGUAGE_OPTIONS.map((lang) => ({
               value: lang.code,
               label: lang.label,
             }))}

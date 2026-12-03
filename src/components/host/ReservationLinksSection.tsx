@@ -6,6 +6,7 @@ import { Camera, Check, Copy, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { ActionButton } from "@/components/shared/ActionButton";
+import { LanguageSelect } from "@/components/shared/LanguageSelect";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { StatusChip } from "@/components/shared/StatusChip";
 import {
@@ -26,6 +27,7 @@ import {
   isRevocable,
   type GrantState,
 } from "@/lib/helpers/specialAccessState";
+import { SUPPORTED_LANGS, type AppLang } from "@/lib/router/lang";
 
 interface ReservationLinksSectionProps {
   /** The reservation the links are scoped to. */
@@ -93,9 +95,18 @@ export function ReservationLinksSection({
   now,
   specialAccessWindow,
 }: ReservationLinksSectionProps) {
-  const { t } = useTranslation("host");
+  const { t, i18n } = useTranslation("host");
   const queryClient = useQueryClient();
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  // D32: the link's language starts at the page's current language — resolved the way
+  // `Header` resolves it (`i18n.language` narrowed to `AppLang`, falling back to `en`) — so a
+  // host who never touches the control gets today's behaviour exactly. It is this section's
+  // own state (D31): the guest's link has its own, in `GuestInspectionSection`.
+  const currentLang: AppLang = SUPPORTED_LANGS.includes(i18n.language as AppLang)
+    ? (i18n.language as AppLang)
+    : "en";
+  const [linkLang, setLinkLang] = useState<AppLang>(currentLang);
 
   const listQuery = useSpecialAccessList(reservationId);
 
@@ -157,6 +168,7 @@ export function ReservationLinksSection({
           reservationId,
           accessId,
           origin: window.location.origin,
+          lang: linkLang,
         }),
       );
       setCopiedId(accessId);
@@ -211,6 +223,17 @@ export function ReservationLinksSection({
             {t("reservationPage.links.expiresHint")}
           </p>
 
+          {/* D29/D32: the cleaner's link is sent in the chosen language. One control, one
+              recipient (D31) — the guest's link has its own, elsewhere. */}
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <LanguageSelect
+              labelKey="reservationPage.links.languageLabel"
+              value={linkLang}
+              onChange={setLinkLang}
+              className="w-40"
+            />
+          </div>
+
           <ul className="mt-3 space-y-3">
             {grants.map((grant) => {
               const state = grantState(grant, now);
@@ -227,6 +250,7 @@ export function ReservationLinksSection({
                       reservationId,
                       accessId: grant.accessId,
                       origin: window.location.origin,
+                      lang: linkLang,
                     })}
                     aria-label={t("reservationPage.links.label")}
                     onFocus={(event) => event.currentTarget.select()}

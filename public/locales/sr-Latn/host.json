@@ -23,7 +23,8 @@
     "copyButton": "Kopiraj poruku",
     "toastCopySuccess": "Poruka gosta je kopirana u međuspremnik!",
     "toastCopyError": "Kopiranje poruke nije uspelo",
-    "messageTemplate": "Zdravo {{guestName}}! Želimo da vaš boravak bude potpuno bezbrižan. Odvojite 2 minuta da pogledate fotografije apartmana koje smo napravili pre vašeg dolaska i prijavite sve što izgleda pogrešno:\n\n{{guestInspectionUrl}}\n\nHvala vam i uživajte u boravku!"
+    "messageTemplate": "Zdravo {{guestName}}! Želimo da vaš boravak bude potpuno bezbrižan. Odvojite 2 minuta da pogledate fotografije apartmana koje smo napravili pre vašeg dolaska i prijavite sve što izgleda pogrešno:\n\n{{guestInspectionUrl}}\n\nHvala vam i uživajte u boravku!",
+    "languageLabel": "Jezik poruke"
   },
   "inlineCamera": {
     "title": "Snimite fotografiju za verifikaciju",
@@ -260,7 +261,8 @@
         "used": "Iskorišćen",
         "revoked": "Opozvan",
         "expired": "Istekao"
-      }
+      },
+      "languageLabel": "Jezik linka"
     },
     "other": {
       "title": "Ostalo",

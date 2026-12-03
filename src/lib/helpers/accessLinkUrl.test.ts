@@ -1,17 +1,19 @@
 import { describe, expect, it } from "vitest";
 
-import { accessLinkUrl } from "./accessLinkUrl";
+import { accessLinkUrl, type AccessLinkUrlInput } from "./accessLinkUrl";
 
 const APARTMENT_ID = "22222222-2222-2222-2222-222222222222";
 const RESERVATION_ID = "11111111-1111-1111-1111-111111111111";
 const ACCESS_ID = "0123456789abcdef0123456789abcdef";
+const DEFAULT_ORIGIN = "https://app.covera.test";
 
-function build(origin = "https://app.covera.test") {
+function build(overrides: Partial<AccessLinkUrlInput> = {}) {
   return accessLinkUrl({
     apartmentId: APARTMENT_ID,
     reservationId: RESERVATION_ID,
     accessId: ACCESS_ID,
-    origin,
+    origin: DEFAULT_ORIGIN,
+    ...overrides,
   });
 }
 
@@ -31,13 +33,21 @@ describe("accessLinkUrl", () => {
   });
 
   it("tolerates a trailing slash on the origin rather than doubling it", () => {
-    expect(build("https://app.covera.test/")).toBe(
+    expect(build({ origin: "https://app.covera.test/" })).toBe(
       `https://app.covera.test/inspection-guide/${APARTMENT_ID}/${RESERVATION_ID}?accessId=${ACCESS_ID}`,
     );
   });
 
   it("carries no lang parameter", () => {
     expect(build()).not.toContain("lang=");
+  });
+
+  it("D29: writes ?lang= when the host chose a language", () => {
+    expect(build({ lang: "de" })).toContain("lang=de");
+  });
+
+  it("D29: omits ?lang= for English, keeping the default URL clean", () => {
+    expect(build({ lang: "en" })).not.toContain("lang=");
   });
 
   it("keeps the two ids in their declared positions", () => {

@@ -23,7 +23,8 @@
     "copyButton": "Nachricht kopieren",
     "toastCopySuccess": "Gastnachricht in die Zwischenablage kopiert!",
     "toastCopyError": "Nachricht konnte nicht kopiert werden",
-    "messageTemplate": "Hallo {{guestName}}! Wir möchten, dass Ihr Aufenthalt völlig sorgenfrei verläuft. Nehmen Sie sich bitte 2 Minuten Zeit, um die Fotos anzusehen, die wir vor Ihrer Ankunft vom Apartment gemacht haben, und melden Sie, was nicht in Ordnung aussieht:\n\n{{guestInspectionUrl}}\n\nVielen Dank und genießen Sie Ihren Aufenthalt!"
+    "messageTemplate": "Hallo {{guestName}}! Wir möchten, dass Ihr Aufenthalt völlig sorgenfrei verläuft. Nehmen Sie sich bitte 2 Minuten Zeit, um die Fotos anzusehen, die wir vor Ihrer Ankunft vom Apartment gemacht haben, und melden Sie, was nicht in Ordnung aussieht:\n\n{{guestInspectionUrl}}\n\nVielen Dank und genießen Sie Ihren Aufenthalt!",
+    "languageLabel": "Sprache der Nachricht"
   },
   "inlineCamera": {
     "title": "Nehmen Sie ein Verifizierungsfoto auf",
@@ -260,7 +261,8 @@
         "used": "Verwendet",
         "revoked": "Widerrufen",
         "expired": "Abgelaufen"
-      }
+      },
+      "languageLabel": "Sprache des Links"
     },
     "other": {
       "title": "Andere",

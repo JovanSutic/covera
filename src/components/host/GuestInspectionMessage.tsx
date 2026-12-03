@@ -3,15 +3,34 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { LanguageSelect } from "@/components/shared/LanguageSelect";
+import type { AppLang } from "@/lib/router/lang";
+
 interface GuestInspectionMessageProps {
   guestName: string;
   guestInspectionUrl: string;
+  /** D31: owned by the popover's caller, so the URL and the text share one language. */
+  lang: AppLang;
+  onLangChange: (lang: AppLang) => void;
   onClose?: () => void;
 }
 
+/**
+ * The guest's message, as the reservations list's popover shows it.
+ *
+ * D11: the URL is handed in, built from the row's own inspection — this component does not
+ * fetch anything.
+ *
+ * D31/D34: `lang` is the popover's own state (owned by `ReservationActionsMenu`), passed in
+ * rather than held here so the URL the caller builds and the text rendered below use ONE
+ * value. The text goes through `t(…, { lng })` so the copied message is in the guest's
+ * language while the surrounding UI stays in the host's (D35).
+ */
 export function GuestInspectionMessage({
   guestName,
   guestInspectionUrl,
+  lang,
+  onLangChange,
   onClose,
 }: GuestInspectionMessageProps) {
   const { t } = useTranslation("host");
@@ -20,6 +39,7 @@ export function GuestInspectionMessage({
   const guestMessage = t("guestInspectionMessage.messageTemplate", {
     guestName,
     guestInspectionUrl,
+    lng: lang,
   });
 
   const handleCopyMessage = async () => {
@@ -51,6 +71,11 @@ export function GuestInspectionMessage({
           </button>
         )}
       </div>
+      <LanguageSelect
+        labelKey="guestInspectionMessage.languageLabel"
+        value={lang}
+        onChange={onLangChange}
+      />
       <textarea
         readOnly
         rows={4}
