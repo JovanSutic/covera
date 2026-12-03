@@ -7,6 +7,7 @@ import Typography from "@/components/Typography";
 import { DataTable } from "@/components/DataTable";
 import { AccessLink } from "@/components/router/AccessLink";
 import { useReservations } from "@/lib/api/queries/reservations";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import {
   formatShortDate,
   formatShortDateWithYear,
@@ -61,6 +62,10 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
 
+  // D1: the viewport, as a value rather than a class, because the column set is what varies
+  // (D4) — not only the styling.
+  const isMobile = useIsMobile();
+
   const {
     data: reservationsResponse,
     isLoading,
@@ -78,9 +83,14 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
   // D24: the locale is passed explicitly. It used to be `undefined`, which resolves to the
   // browser's locale rather than the page's — a host reading the German UI on an en-US
   // machine got `Nov 30, 2026` in a German table.
+  // D5: the same two helpers D23 introduced, selected by viewport. Mobile is `Nov 30`; desktop
+  // keeps the year, because its rows are scanned over a longer horizon and it has the room.
   const formatDate = useCallback(
-    (isoString: string) => formatShortDateWithYear(isoString, i18n.language),
-    [i18n.language],
+    (isoString: string) =>
+      isMobile
+        ? formatShortDate(isoString, i18n.language)
+        : formatShortDateWithYear(isoString, i18n.language),
+    [i18n.language, isMobile],
   );
 
   // D14: the row click. `AccessLink` in the guest cell is what gives the row a real
@@ -101,8 +111,10 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
     [apartmentId, i18n.language, navigate],
   );
 
-  const columns = useMemo<ColumnDef<ReservationRow>[]>(
-    () => [
+  // D4: the mobile set is the first three columns and nothing else — guest, check-in,
+  // check-out. The desktop set is today's six, unchanged (D7).
+  const columns = useMemo<ColumnDef<ReservationRow>[]>(() => {
+    const base: ColumnDef<ReservationRow>[] = [
       {
         header: t("apartmentReservationsManager.columns.guest"),
         accessorKey: (row) => (
@@ -130,6 +142,12 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
         header: t("apartmentReservationsManager.columns.checkOut"),
         accessorKey: (row) => formatDate(row.checkOutDatetime),
       },
+    ];
+
+    if (isMobile) return base;
+
+    return [
+      ...base,
       {
         header: t("apartmentReservationsManager.columns.platformId"),
         accessorKey: (row) => row.platformReservationId || "-",
@@ -161,15 +179,8 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
           <ReservationActionsMenu reservation={row} apartmentId={apartmentId} />
         ),
       },
-    ],
-    [t, formatDate, apartmentId],
-  );
-
-  // D22: the narrow-viewport list is a second rendering of the SAME `reservations` array —
-  // no second query and no second `useReservations` call (D15). It is only split once there
-  // is data, so loading and empty keep rendering through `DataTable` and cannot end up as an
-  // empty `<ul>` beside a spinner.
-  const hasRows = reservations.length > 0;
+    ];
+  }, [t, formatDate, apartmentId, isMobile]);
 
   return (
     <div className="space-y-6">
@@ -189,69 +200,40 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
       )}
 
       {!isError && (
-        <>
-          {hasRows && (
-            <ul className="md:hidden space-y-2">
-              {reservations.map((row) => (
-                <li key={row.id} className="rounded-lg overflow-hidden">
-                  <AccessLink
-                    to={appPaths.hostReservation}
-                    params={{ id: apartmentId, reservationId: row.id }}
-                    className={`flex items-center justify-between gap-3 px-4 py-3 text-sm border border-gray-200/80 dark:border-gray-800 ${
-                      STATUS_ROW_CLASSES[row.status] ?? ""
-                    }`}
-                  >
-                    <span className="font-medium text-gray-900 dark:text-gray-100 truncate">
-                      {row.guestName}
-                    </span>
-                    <span className="flex shrink-0 items-center gap-1.5 tabular-nums text-gray-600 dark:text-gray-300">
-                      <span>
-                        {formatShortDate(row.checkInDatetime, i18n.language)}
-                      </span>
-                      <span aria-hidden="true">→</span>
-                      <span>
-                        {formatShortDate(row.checkOutDatetime, i18n.language)}
-                      </span>
-                    </span>
-                  </AccessLink>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className={hasRows ? "hidden md:block" : undefined}>
-            <DataTable
-              data={reservations}
-              columns={columns}
-              isLoading={isLoading}
-              onRowClick={openReservation}
-              rowClassName={(row) => STATUS_ROW_CLASSES[row.status] ?? ""}
-              pagination={{
-                page,
-                limit,
-                total: reservationsResponse?.pagination.totalItems || 0,
-                onPageChange: setPage,
-                onLimitChange: (newLimit: number) => {
-                  setLimit(newLimit);
-                  setPage(1);
-                },
-              }}
-              emptyMessage={
-                <div className="flex flex-col items-center justify-center py-4">
-                  <Typography
-                    type="h4"
-                    className="text-gray-700 dark:text-gray-300 mb-2"
-                  >
-                    {t("apartmentReservationsManager.empty.title")}
-                  </Typography>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto">
-                    {t("apartmentReservationsManager.empty.description")}
-                  </p>
-                </div>
-              }
-            />
-          </div>
-        </>
+        <DataTable
+          data={reservations}
+          columns={columns}
+          isLoading={isLoading}
+          onRowClick={openReservation}
+          // D6: the status tint is a mobile affordance. Desktop rows stay untinted, as they
+          // were before phase 8.
+          rowClassName={(row) =>
+            isMobile ? (STATUS_ROW_CLASSES[row.status] ?? "") : ""
+          }
+          pagination={{
+            page,
+            limit,
+            total: reservationsResponse?.pagination.totalItems || 0,
+            onPageChange: setPage,
+            onLimitChange: (newLimit: number) => {
+              setLimit(newLimit);
+              setPage(1);
+            },
+          }}
+          emptyMessage={
+            <div className="flex flex-col items-center justify-center py-4">
+              <Typography
+                type="h4"
+                className="text-gray-700 dark:text-gray-300 mb-2"
+              >
+                {t("apartmentReservationsManager.empty.title")}
+              </Typography>
+              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+                {t("apartmentReservationsManager.empty.description")}
+              </p>
+            </div>
+          }
+        />
       )}
     </div>
   );
