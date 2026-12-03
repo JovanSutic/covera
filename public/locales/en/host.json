@@ -318,32 +318,21 @@
     "validation": {
       "guestNameRequired": "Guest name is required",
       "invalidEmail": "Please enter a valid email address",
-      "checkInRequired": "Check-in date & time is required",
-      "checkInFuture": "Check-in time must be in the future",
-      "checkOutRequired": "Check-out date & time is required",
-      "checkOutFuture": "Check-out time must be in the future",
-      "altCheckInFuture": "Alternative check-in time must be in the future",
-      "altCheckOutFuture": "Alternative check-out time must be in the future",
-      "checkOutAfterCheckIn": "Check-out date must be strictly after Check-in date",
-      "altCheckOutAfterAltCheckIn": "Alternative check-out date must be strictly after alternative check-in date"
+      "checkInRequired": "Check-in date is required",
+      "checkOutRequired": "Check-out date is required",
+      "apartmentTimesMissing": "This apartment has no check-in or check-out time set. Add them before creating a reservation."
     },
     "labels": {
       "guestName": "Guest Name",
       "guestEmail": "Guest Email (Optional)",
       "platformReservationId": "Platform Reservation ID (Optional)",
-      "checkInDatetime": "Check-In Date & Time",
-      "checkOutDatetime": "Check-Out Date & Time",
-      "alternativeCheckInDatetime": "Alternative Check-In (Optional)",
-      "alternativeCheckOutDatetime": "Alternative Check-Out (Optional)"
+      "checkInDate": "Check-In Date",
+      "checkOutDate": "Check-Out Date"
     },
     "placeholders": {
       "guestName": "John Doe...",
       "guestEmail": "john.doe@example.com",
       "platformReservationId": "HM12345678, AIRBNB-XYZ..."
-    },
-    "toggleAlternativeDates": {
-      "show": "+ Alternative arrival or departure?",
-      "hide": "- Remove alternative dates"
     },
     "button": {
       "submit": "Create Reservation",

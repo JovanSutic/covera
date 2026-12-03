@@ -14,85 +14,38 @@ import { postReservations } from "@/api/generated/requests/services.gen";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 import { appPaths, buildPath } from "@/lib/router";
 import { withLang } from "@/lib/router/lang";
+import { useApartment } from "@/lib/api/queries/apartment";
+import { composeStayRange } from "@/lib/helpers/stayTimes";
 
-// Formats current local date-time into 'YYYY-MM-THH:mm' required by datetime-local min attribute
-const getMinDatetimeLocal = () => {
+/** The composed pair, derived from the helper rather than restated, so the two cannot drift. */
+type StayRange = NonNullable<ReturnType<typeof composeStayRange>>;
+
+// Formats the current local date into 'YYYY-MM-DD' required by the date input's min attribute.
+const getMinDate = () => {
   const now = new Date();
   now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-  return now.toISOString().slice(0, 16);
+  return now.toISOString().slice(0, 10);
 };
 
-const isFutureDatetime = (val: string) => {
-  if (!val) return true;
-  return new Date(val).getTime() > Date.now();
-};
-
-const createReservationSchema = z
-  .object({
-    guestName: z
-      .string()
-      .min(1, "createReservationForm.validation.guestNameRequired"),
-    guestEmail: z
-      .string()
-      .optional()
-      .refine(
-        (val) => !val || z.string().email().safeParse(val).success,
-        "createReservationForm.validation.invalidEmail",
-      ),
-    platformReservationId: z.string().optional(),
-    checkInDatetime: z
-      .string()
-      .min(1, "createReservationForm.validation.checkInRequired")
-      .refine(
-        isFutureDatetime,
-        "createReservationForm.validation.checkInFuture",
-      ),
-    checkOutDatetime: z
-      .string()
-      .min(1, "createReservationForm.validation.checkOutRequired")
-      .refine(
-        isFutureDatetime,
-        "createReservationForm.validation.checkOutFuture",
-      ),
-    alternativeCheckInDatetime: z
-      .string()
-      .optional()
-      .refine(
-        (val) => !val || isFutureDatetime(val),
-        "createReservationForm.validation.altCheckInFuture",
-      ),
-    alternativeCheckOutDatetime: z
-      .string()
-      .optional()
-      .refine(
-        (val) => !val || isFutureDatetime(val),
-        "createReservationForm.validation.altCheckOutFuture",
-      ),
-  })
-  .refine(
-    (data) => {
-      if (!data.checkInDatetime || !data.checkOutDatetime) return true;
-      return new Date(data.checkOutDatetime) > new Date(data.checkInDatetime);
-    },
-    {
-      message: "createReservationForm.validation.checkOutAfterCheckIn",
-      path: ["checkOutDatetime"],
-    },
-  )
-  .refine(
-    (data) => {
-      if (!data.alternativeCheckInDatetime || !data.alternativeCheckOutDatetime)
-        return true;
-      return (
-        new Date(data.alternativeCheckOutDatetime) >
-        new Date(data.alternativeCheckInDatetime)
-      );
-    },
-    {
-      message: "createReservationForm.validation.altCheckOutAfterAltCheckIn",
-      path: ["alternativeCheckOutDatetime"],
-    },
-  );
+const createReservationSchema = z.object({
+  guestName: z
+    .string()
+    .min(1, "createReservationForm.validation.guestNameRequired"),
+  guestEmail: z
+    .string()
+    .optional()
+    .refine(
+      (val) => !val || z.string().email().safeParse(val).success,
+      "createReservationForm.validation.invalidEmail",
+    ),
+  platformReservationId: z.string().optional(),
+  checkInDate: z
+    .string()
+    .min(1, "createReservationForm.validation.checkInRequired"),
+  checkOutDate: z
+    .string()
+    .min(1, "createReservationForm.validation.checkOutRequired"),
+});
 
 type CreateReservationFormValues = z.infer<typeof createReservationSchema>;
 
@@ -106,10 +59,8 @@ const DEFAULT_FORM_VALUES: CreateReservationFormValues = {
   guestName: "",
   guestEmail: "",
   platformReservationId: "",
-  checkInDatetime: "",
-  checkOutDatetime: "",
-  alternativeCheckInDatetime: "",
-  alternativeCheckOutDatetime: "",
+  checkInDate: "",
+  checkOutDate: "",
 };
 
 export default function CreateReservationForm({
@@ -118,15 +69,20 @@ export default function CreateReservationForm({
   apartmentId,
 }: CreateReservationFormProps) {
   const { t, i18n } = useTranslation("host");
-  const [showAlternativeDates, setShowAlternativeDates] = useState(false);
-  const [minDatetime, setMinDatetime] = useState(getMinDatetimeLocal());
+  const [minDate, setMinDate] = useState(getMinDate());
+
+  // D3: the times belong to the APARTMENT, so they are read from the cache the route
+  // already prefetched rather than asked for here — no second request.
+  const { data: apartment } = useApartment(apartmentId);
+  const checkInTime = apartment?.checkInTime ?? "";
+  const checkOutTime = apartment?.checkOutTime ?? "";
 
   const {
     register,
     handleSubmit,
     reset,
-    setValue,
     watch,
+    setError,
     formState: { errors, isSubmitting, isValid },
   } = useForm<CreateReservationFormValues>({
     resolver: zodResolver(createReservationSchema),
@@ -134,21 +90,26 @@ export default function CreateReservationForm({
     mode: "onChange",
   });
 
-  const selectedCheckIn = watch("checkInDatetime");
-  const selectedAltCheckIn = watch("alternativeCheckInDatetime");
+  const selectedCheckIn = watch("checkInDate");
 
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async (formData: CreateReservationFormValues) => {
+    mutationFn: async ({
+      formData,
+      range,
+    }: {
+      formData: CreateReservationFormValues;
+      range: StayRange;
+    }) => {
       const config = await withAuth();
 
       const body: Record<string, any> = {
         apartmentId,
         guestName: formData.guestName,
-        checkInDatetime: new Date(formData.checkInDatetime).toISOString(),
-        checkOutDatetime: new Date(formData.checkOutDatetime).toISOString(),
+        checkInDatetime: range.checkInDatetime,
+        checkOutDatetime: range.checkOutDatetime,
       };
 
       if (formData.guestEmail?.trim()) {
@@ -157,19 +118,6 @@ export default function CreateReservationForm({
 
       if (formData.platformReservationId?.trim()) {
         body.platformReservationId = formData.platformReservationId.trim();
-      }
-
-      if (showAlternativeDates) {
-        if (formData.alternativeCheckInDatetime) {
-          body.alternativeCheckInDatetime = new Date(
-            formData.alternativeCheckInDatetime,
-          ).toISOString();
-        }
-        if (formData.alternativeCheckOutDatetime) {
-          body.alternativeCheckOutDatetime = new Date(
-            formData.alternativeCheckOutDatetime,
-          ).toISOString();
-        }
       }
 
       const response = await postReservations({
@@ -187,7 +135,6 @@ export default function CreateReservationForm({
       // reservation instead, which is a better confirmation than a snackbar and
       // saves the trip through the table.
       reset(DEFAULT_FORM_VALUES);
-      setShowAlternativeDates(false);
       onSuccess();
 
       // The drawer this form lives in is the composing page's state, so it is told
@@ -213,23 +160,37 @@ export default function CreateReservationForm({
   });
 
   const onSubmit = (formData: CreateReservationFormValues) => {
-    mutate(formData);
-  };
+    // D3/D5: the four inputs (two dates, two apartment times) become the two instants the
+    // API stores. `composeStayRange` owns the same-day rollover, so this form never sends
+    // a pair the API would reject with a range error the host cannot act on.
+    //
+    // Composed HERE rather than inside `mutationFn` so a `null` result can refuse to
+    // submit at all: returning early from the mutation would still resolve it, and
+    // `onSuccess` would close the drawer and navigate as though the stay was booked.
+    const range = composeStayRange({
+      checkInDate: formData.checkInDate,
+      checkInTime,
+      checkOutDate: formData.checkOutDate,
+      checkOutTime,
+    });
 
-  const toggleAlternativeDates = () => {
-    if (showAlternativeDates) {
-      setValue("alternativeCheckInDatetime", "");
-      setValue("alternativeCheckOutDatetime", "");
+    if (!range) {
+      // The apartment carries no usable time. The failure belongs on a field the host
+      // can see, and nothing is sent.
+      setError("checkInDate", {
+        message: "createReservationForm.validation.apartmentTimesMissing",
+      });
+      return;
     }
-    setShowAlternativeDates((prev) => !prev);
+
+    mutate({ formData, range });
   };
 
   useEffect(() => {
     if (isOpen) {
-      setMinDatetime(getMinDatetimeLocal());
+      setMinDate(getMinDate());
     } else {
       reset(DEFAULT_FORM_VALUES);
-      setShowAlternativeDates(false);
     }
   }, [isOpen, reset]);
 
@@ -272,78 +233,32 @@ export default function CreateReservationForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
-          label={t("createReservationForm.labels.checkInDatetime")}
-          type="datetime-local"
-          min={minDatetime}
+          label={t("createReservationForm.labels.checkInDate")}
+          type="date"
+          min={minDate}
           error={
-            errors.checkInDatetime?.message
-              ? t(errors.checkInDatetime.message)
-              : undefined
+            errors.checkInDate?.message ? t(errors.checkInDate.message) : undefined
           }
-          {...register("checkInDatetime")}
+          {...register("checkInDate")}
         />
 
         <Input
-          label={t("createReservationForm.labels.checkOutDatetime")}
-          type="datetime-local"
-          min={selectedCheckIn || minDatetime}
+          label={t("createReservationForm.labels.checkOutDate")}
+          type="date"
+          min={selectedCheckIn || minDate}
           error={
-            errors.checkOutDatetime?.message
-              ? t(errors.checkOutDatetime.message)
+            errors.checkOutDate?.message
+              ? t(errors.checkOutDate.message)
               : undefined
           }
-          {...register("checkOutDatetime")}
+          {...register("checkOutDate")}
         />
-      </div>
-
-      <div>
-        <button
-          type="button"
-          onClick={toggleAlternativeDates}
-          className="text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors cursor-pointer"
-        >
-          {showAlternativeDates
-            ? t("createReservationForm.toggleAlternativeDates.hide")
-            : t("createReservationForm.toggleAlternativeDates.show")}
-        </button>
-
-        {showAlternativeDates && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 animate-in fade-in duration-150">
-            <Input
-              label={t(
-                "createReservationForm.labels.alternativeCheckInDatetime",
-              )}
-              type="datetime-local"
-              min={minDatetime}
-              error={
-                errors.alternativeCheckInDatetime?.message
-                  ? t(errors.alternativeCheckInDatetime.message)
-                  : undefined
-              }
-              {...register("alternativeCheckInDatetime")}
-            />
-
-            <Input
-              label={t(
-                "createReservationForm.labels.alternativeCheckOutDatetime",
-              )}
-              type="datetime-local"
-              min={selectedAltCheckIn || minDatetime}
-              error={
-                errors.alternativeCheckOutDatetime?.message
-                  ? t(errors.alternativeCheckOutDatetime.message)
-                  : undefined
-              }
-              {...register("alternativeCheckOutDatetime")}
-            />
-          </div>
-        )}
       </div>
 
       <Button
         type="submit"
         className="w-full py-3 mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
-        disabled={isSubmitting || isPending || !isValid}
+        disabled={isSubmitting || isPending || !isValid || !apartment}
         isLoading={isPending}
       >
         {isSubmitting || isPending

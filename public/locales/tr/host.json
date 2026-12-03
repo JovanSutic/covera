@@ -135,32 +135,21 @@
     "validation": {
       "guestNameRequired": "Konuk adı gerekli",
       "invalidEmail": "Lütfen geçerli bir e-posta adresi girin",
-      "checkInRequired": "Giriş tarihi ve saati gerekli",
-      "checkInFuture": "Giriş zamanı gelecekte olmalıdır",
-      "checkOutRequired": "Çıkış tarihi ve saati gerekli",
-      "checkOutFuture": "Çıkış saati gelecekte olmalıdır",
-      "altCheckInFuture": "Alternatif check-in zamanı gelecekte olmalıdır",
-      "altCheckOutFuture": "Alternatif çıkış zamanı gelecekte olmalıdır",
-      "checkOutAfterCheckIn": "Çıkış tarihi kesinlikle Giriş tarihinden sonra olmalıdır",
-      "altCheckOutAfterAltCheckIn": "Alternatif çıkış tarihi kesinlikle alternatif giriş tarihinden sonra olmalıdır"
+      "checkInRequired": "Giriş tarihi gerekli",
+      "checkOutRequired": "Çıkış tarihi gerekli",
+      "apartmentTimesMissing": "Bu dairenin giriş veya çıkış saati ayarlanmamış. Rezervasyon oluşturmadan önce bunları ekleyin."
     },
     "labels": {
       "guestName": "Konuk Adı",
       "guestEmail": "Misafir E-postası (İsteğe bağlı)",
       "platformReservationId": "Platform Rezervasyon Kimliği (İsteğe Bağlı)",
-      "checkInDatetime": "Giriş Tarihi ve Saati",
-      "checkOutDatetime": "Çıkış Tarihi ve Saati",
-      "alternativeCheckInDatetime": "Alternatif Check-In (İsteğe Bağlı)",
-      "alternativeCheckOutDatetime": "Alternatif Çıkış (Opsiyonel)"
+      "checkInDate": "Giriş Tarihi",
+      "checkOutDate": "Çıkış Tarihi"
     },
     "placeholders": {
       "guestName": "John Doe...",
       "guestEmail": "john.doe@example.com",
       "platformReservationId": "HM12345678, AIRBNB-XYZ..."
-    },
-    "toggleAlternativeDates": {
-      "show": "+ Alternatif varış mı yoksa kalkış mı?",
-      "hide": "- Alternatif tarihleri kaldırın"
     },
     "button": {
       "submit": "Rezervasyon Oluştur",

@@ -135,32 +135,21 @@
     "validation": {
       "guestNameRequired": "Der Name des Gastes ist erforderlich",
       "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-      "checkInRequired": "Datum und Uhrzeit des Check-ins sind erforderlich",
-      "checkInFuture": "Die Check-in-Zeit muss in der Zukunft liegen",
-      "checkOutRequired": "Datum und Uhrzeit des Check-outs sind erforderlich",
-      "checkOutFuture": "Die Check-out-Zeit muss in der Zukunft liegen",
-      "altCheckInFuture": "Die alternative Check-in-Zeit muss in der Zukunft liegen",
-      "altCheckOutFuture": "Die alternative Check-out-Zeit muss in der Zukunft liegen",
-      "checkOutAfterCheckIn": "Das Check-out-Datum muss unbedingt nach dem Check-in-Datum liegen",
-      "altCheckOutAfterAltCheckIn": "Das alternative Check-out-Datum muss unbedingt nach dem alternativen Check-in-Datum liegen"
+      "checkInRequired": "Das Check-in-Datum ist erforderlich",
+      "checkOutRequired": "Das Check-out-Datum ist erforderlich",
+      "apartmentTimesMissing": "Für diese Unterkunft sind keine Check-in- und Check-out-Zeiten festgelegt. Bitte legen Sie sie fest, bevor Sie eine Reservierung erstellen."
     },
     "labels": {
       "guestName": "Gastname",
       "guestEmail": "Gast-E-Mail (optional)",
       "platformReservationId": "Plattformreservierungs-ID (optional)",
-      "checkInDatetime": "Check-in-Datum und -Uhrzeit",
-      "checkOutDatetime": "Datum und Uhrzeit des Check-outs",
-      "alternativeCheckInDatetime": "Alternativer Check-in (optional)",
-      "alternativeCheckOutDatetime": "Alternativer Check-out (optional)"
+      "checkInDate": "Check-in-Datum",
+      "checkOutDate": "Check-out-Datum"
     },
     "placeholders": {
       "guestName": "John Doe...",
       "guestEmail": "john.doe@example.com",
       "platformReservationId": "HM12345678, AIRBNB-XYZ..."
-    },
-    "toggleAlternativeDates": {
-      "show": "+ Alternative An- oder Abreise?",
-      "hide": "- Alternativtermine entfernen"
     },
     "button": {
       "submit": "Reservierung erstellen",

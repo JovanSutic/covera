@@ -135,32 +135,21 @@
     "validation": {
       "guestNameRequired": "Ime gosta je potrebno",
       "invalidEmail": "Unesite važeću adresu e-pošte",
-      "checkInRequired": "Datum i vreme prijavljivanja su potrebni",
-      "checkInFuture": "Vreme prijave mora biti u budućnosti",
-      "checkOutRequired": "Datum i vreme odjavljivanja je potrebno",
-      "checkOutFuture": "Vreme odjave mora biti u budućnosti",
-      "altCheckInFuture": "Alternativno vreme prijave mora biti u budućnosti",
-      "altCheckOutFuture": "Alternativno vreme odjavljivanja mora da bude u budućnosti",
-      "checkOutAfterCheckIn": "Datum odjavljivanja mora biti striktno posle datuma prijavljivanja",
-      "altCheckOutAfterAltCheckIn": "Alternativni datum odjavljivanja mora da bude striktno posle alternativnog datuma prijavljivanja"
+      "checkInRequired": "Datum prijavljivanja je potreban",
+      "checkOutRequired": "Datum odjavljivanja je potreban",
+      "apartmentTimesMissing": "Za ovaj apartman nije podešeno vreme prijave ili odjave. Podesite ih pre kreiranja rezervacije."
     },
     "labels": {
       "guestName": "Ime gosta",
       "guestEmail": "E-pošta gosta (opciono)",
       "platformReservationId": "ID rezervacije platforme (opciono)",
-      "checkInDatetime": "Datum dolaska",
-      "checkOutDatetime": "Datum polaska",
-      "alternativeCheckInDatetime": "Alternativni dolazak (opciono)",
-      "alternativeCheckOutDatetime": "Alternativni polazak (opciono)"
+      "checkInDate": "Datum prijave",
+      "checkOutDate": "Datum odjave"
     },
     "placeholders": {
       "guestName": "Ime gosta",
       "guestEmail": "+ Alternativni dolazak?",
       "platformReservationId": "HM12345678, AIRBNB-XYZ.."
-    },
-    "toggleAlternativeDates": {
-      "show": "+ Alternativni dolazak ili polazak?",
-      "hide": "- Skloni alternativne datume"
     },
     "button": {
       "submit": "Kreiranje rezervacije",
