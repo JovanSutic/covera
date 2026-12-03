@@ -10,11 +10,11 @@
     "PANTRY_LAUNDRY_ROOM": "Ostava / Praonica",
     "BEDROOM_PRIMARY": "Osnovna spavaća soba",
     "BEDROOM_2": "Spavaca soba",
-    "BEDROOM_3": "Spavaca soba <split/4 Spavaca soba <split/4spavaca soba 2",
+    "BEDROOM_3": "Spavaća soba 3",
     "BEDROOM_4": "Spavaća soba 5",
     "BEDROOM_5": "Potpuno kupatilo 1",
     "BATHROOM_FULL_1": "Potpuno kupatilo 2",
-    "BATHROOM_FULL_2": "Full Bathroom 2",
+    "BATHROOM_FULL_2": "Kompletno kupatilo 2",
     "BATHROOM_FULL_3": "Potpuno kupatilo 3",
     "BATHROOM_HALF_POWDER": "Polukupatilo / Sala sa puderom",
     "SAUNA_SPA_ROOM": "Sauna / Spa soba",
@@ -26,7 +26,7 @@
     "STORAGE_ROOM": "Ostava",
     "GARAGE_PARKING": "Ostava / Garaza",
     "UTILITY_BOILER_ROOM": "Ostava",
-    "OTHER": "Ostava <split/ Kotlarnica"
+    "OTHER": "Ostalo"
   },
   "categories": {
     "ELECTRONICS": "Ostalo",
@@ -52,7 +52,7 @@
   "apartmentAssetsManager": {
     "title": "Funkcionalna radnja",
     "description": "Upravljajte fizičkim sredstvima stana i poravnajte potrebne snimke za verifikaciju fotografija.",
-    "shotStudio": "Shot Studio",
+    "shotStudio": "Studio za snimanje",
     "addNewAsset": "+ Dodaj novo sredstvo",
     "emptyState": {
       "title": "Nema registrovanih sredstava",
@@ -77,7 +77,7 @@
       "emptyMessage": "Naziv stana",
       "columns": {
         "name": "Adresa",
-        "address": "Address",
+        "address": "Adresa",
         "location": "Lokacija",
         "externalId": "Spoljni ID",
         "createdDate": "Datum kreiranja"
@@ -126,7 +126,7 @@
       "categoryRequired": "Izaberite važeću kategoriju",
       "roomLocationRequired": "Izaberite lokaciju sobe",
       "invalidValue": "Vrednost mora biti važeći nenegativan broj",
-      "assetTypeRequired": "Please select an asset type"
+      "assetTypeRequired": "Izaberite tip sredstva"
     },
     "messages": {
       "createSuccess": "Uspešno kreirano sredstvo!",
@@ -192,7 +192,7 @@
       "confirmTitle": "Review"
     },
     "review": {
-      "title": "Sve fotografije ste sakupili za sve fotografije koje ste snimili <split__.",
+      "title": "Sve fotografije su prikupljene",
       "description": "Proverite gornju listu fotografija pre nego što pošaljete. Kada se predaju, dokazi se evidentiraju uz ovu rezervu i ne mogu se menjati.",
       "checklist": "Pošaljite fotografije",
       "submit": "Želite da napustite vodič?"
@@ -201,7 +201,7 @@
       "title": "Imate fotografije koje još uvek nisu poslate. Ako sada odete, oni će biti izgubljeni.",
       "description": "Napusti",
       "confirm": "Ostani",
-      "cancel": "Stay"
+      "cancel": "Ostani"
     }
   },
   "shotStudio": {
@@ -255,7 +255,7 @@
     "CABINET_STORAGE": "Ormar i ostava",
     "LAMP_LIGHTING": "Lampa i rasveta",
     "MIRROR": "Ogledalo",
-    "KITCHEN_COUNTERTOP": "Ogledalo> Kabina",
+    "KITCHEN_COUNTERTOP": "Kuhinjska radna ploča",
     "SHOWER_CABIN": "Bide",
     "BIDET": "Bidet",
     "TOILET": "Toalet",
@@ -268,11 +268,11 @@
     "CLOTHES_DRYER": "Sušilica za odeću",
     "DISHWASHER": "Mašina za pranje sudova",
     "STOVE_OVEN": "Šporet i pećnica za hlađenje",
-    "RANGE_HOOD": "Range Hood",
+    "RANGE_HOOD": "Napa",
     "WINE_COOLER": "Mašina za kafu",
     "MICROWAVE": "Robot Vacuum",
-    "COFFEE_MACHINE": "Coffee Machine",
-    "ROBOT_VACUUM": "Robot Vacuum",
+    "COFFEE_MACHINE": "Aparat za kafu",
+    "ROBOT_VACUUM": "Robotski usisivač",
     "AIR_PURIFIER_DEHUMIDIFIER": "Prečišćivač i odvlaživač vazduha",
     "MATTRESS": "Dušek",
     "ARMCHAIR": "Fotelja",
@@ -283,11 +283,11 @@
     "FLOORING": "Podovi",
     "WALL_SURFACE": "Zidna površina",
     "INTERIOR_DOOR": "Unutrašnja vrata",
-    "WINDOW_PANE": "Prozor/ Prozor> Bane> Glava za tuš",
+    "WINDOW_PANE": "Prozorsko okno",
     "BATHTUB": "Zavese i žaluzine",
     "FAUCET_SHOWERHEAD": "Plafonsko svetlo",
-    "CURTAINS_BLINDS": "Curtains & Blinds",
-    "CEILING_LIGHT": "Ceiling Light",
+    "CURTAINS_BLINDS": "Zavese i žaluzine",
+    "CEILING_LIGHT": "Plafonska svetiljka",
     "SMART_LOCK": "Smart Lock",
     "SECURITY_CAMERA": "Sigurnosna kamera",
     "SAFE_BOX": "Sef",
@@ -299,7 +299,7 @@
     "WATER_HEATER_BOILER": "Bojler i bojler",
     "OUTDOOR_FURNITURE_SET": "Garnitura spoljnog nameštaja",
     "BBQ_GRILL": "Patio BB",
-    "HOT_TUB": "Het BB>",
-    "PATIO_HEATER": "Patio Heater"
+    "HOT_TUB": "Topla kada",
+    "PATIO_HEATER": "Terenska grejalica"
   }
 }

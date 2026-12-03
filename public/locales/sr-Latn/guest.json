@@ -11,7 +11,7 @@
     "reasons": {
       "missing_asset": {
         "label": "Nedostaje sredstvo/stavka",
-        "subLabel": "Navedeno sredstvo nije prikazano <split/ stanje"
+        "subLabel": "Navedeno sredstvo nije vidljivo na fotografiji"
       },
       "damaged": {
         "label": "područje izgleda oštećeno ili slomljeno",
@@ -26,7 +26,7 @@
         "subLabel": "Drugi problem"
       },
       "other": {
-        "label": "Other issue",
+        "label": "Drugi problem",
         "subLabel": "Opišite situaciju u nastavku"
       }
     },
@@ -42,15 +42,15 @@
     "buttons": {
       "cancel": "Otkaži",
       "submit": "Pošalji izveštaj",
-      "submitting": "Slanje... to <split_VAR_> Got",
+      "submitting": "Slanje...",
       "gotIt": "Sada možete poslati domaćinu ažuriranu fotografiju koja prikazuje novi izgled ili trenutno stanje."
     },
     "toast": {
       "flaggedSuccess": "Označavanje stavke nije uspelo",
       "flaggedDescription": "Slanje izveštaja nije uspelo. Pokušajte ponovo.",
-      "failedTitle": "__VAR_0__ sredstva",
-      "failedDefaultMessage": "Failed to submit report. Please try again.",
-      "targetAssets": "{{count}} asset(s)",
+      "failedTitle": "Označavanje sredstva nije uspelo",
+      "failedDefaultMessage": "Prijava nije poslata. Pokušajte ponovo.",
+      "targetAssets": "{{count}} sredstava",
       "targetThisItem": "Ovaj artikal"
     }
   },
