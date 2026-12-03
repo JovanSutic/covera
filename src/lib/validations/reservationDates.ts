@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 /**
  * D12: the rules for the two alternative date fields, extracted from
  * `CreateReservationForm`'s schema so the reservation page's inline editor and the
@@ -69,85 +67,97 @@ export function latestAlternativeLocalValue(
 }
 
 /**
- * D13: the schema is built per-reservation, because the 8h cap (D14) is measured from the
- * BOOKED times and those only exist once the reservation is loaded. A module-level const
- * could not see them.
+ * D4 (pre-launch prep): the alternative check-in and check-out are entered as TIMES.
  *
- * The cap is applied per field, before the pairing refine, so a too-late check-out is
- * reported against the field the host typed in rather than against the pair.
+ * The stored value is unchanged — a full `timestamptz` (D2) — so this schema takes the
+ * two times plus the reservation's two BOOKED instants, and the caller composes the
+ * instants with `composeDateTime`. Validation therefore has to happen here rather than in
+ * a `refine` over a form value, because the values the rules are about do not exist until
+ * the composition runs.
+ *
+ * D6: the 8-hour cap keeps its meaning and is still measured from the BOOKED instant,
+ * because `latestAlternativeTime` bounds the composed instant exactly as it bounded the
+ * `datetime-local` value before. The `max` attribute the input renders still comes from
+ * `latestAlternativeLocalValue` — now reduced to its `HH:MM` part by the caller, which is
+ * why `latestAlternativeTime` is exported rather than only its local-value wrapper.
+ *
+ * A `null` return means the composition failed — an unusable date or time — which is the
+ * caller's field error, not a validation message.
  */
-export function createAlternativeDatesSchema({
-  checkInDatetime,
-  checkOutDatetime,
-}: {
-  checkInDatetime: string | null | undefined;
-  checkOutDatetime: string | null | undefined;
-}) {
-  const optionalBoundedDatetime = (
-    booked: string | null | undefined,
-    futureKey: string,
-    tooLateKey: string,
-  ) =>
-    z
-      .string()
-      .optional()
-      .refine((value) => !value || isFutureDatetime(value), futureKey)
-      .refine((value) => {
-        if (!value) return true;
-
-        const latest = latestAlternativeTime(booked);
-        // No usable baseline: the future rule above is the only bound available.
-        if (latest === null) return true;
-
-        const parsed = new Date(value).getTime();
-        // An unparseable date is the future rule's failure, not this one's.
-        if (!Number.isFinite(parsed)) return true;
-
-        return parsed <= latest;
-      }, tooLateKey);
-
-  return z
-    .object({
-      alternativeCheckInDatetime: optionalBoundedDatetime(
-        checkInDatetime,
-        ALTERNATIVE_DATE_MESSAGE_KEYS.altCheckInFuture,
-        ALTERNATIVE_DATE_MESSAGE_KEYS.altCheckInTooLate,
-      ),
-      alternativeCheckOutDatetime: optionalBoundedDatetime(
-        checkOutDatetime,
-        ALTERNATIVE_DATE_MESSAGE_KEYS.altCheckOutFuture,
-        ALTERNATIVE_DATE_MESSAGE_KEYS.altCheckOutTooLate,
-      ),
-    })
-    .refine(
-      (data) => {
-        // Only a COMPLETE pair can be ordered. One field alone is legal: a host may
-        // record a new check-in now and the check-out later.
-        if (
-          !data.alternativeCheckInDatetime ||
-          !data.alternativeCheckOutDatetime
-        ) {
-          return true;
-        }
-
-        return isAfterDatetime(
-          data.alternativeCheckOutDatetime,
-          data.alternativeCheckInDatetime,
-        );
-      },
-      {
-        message: ALTERNATIVE_DATE_MESSAGE_KEYS.altCheckOutAfterAltCheckIn,
-        path: ["alternativeCheckOutDatetime"],
-      },
-    );
+export interface AlternativeTimeValues {
+  alternativeCheckInTime: string;
+  alternativeCheckOutTime: string;
 }
 
-export type AlternativeDatesSchema = ReturnType<
-  typeof createAlternativeDatesSchema
->;
+export interface AlternativeTimeContext {
+  checkInDatetime: string | null | undefined;
+  checkOutDatetime: string | null | undefined;
+}
 
-/** Unchanged name and shape: the form is still typed off the schema's inferred output. */
-export type AlternativeDatesValues = z.infer<AlternativeDatesSchema>;
+export type AlternativeValidationFailure =
+  | "altCheckInFuture"
+  | "altCheckOutFuture"
+  | "altCheckInTooLate"
+  | "altCheckOutTooLate"
+  | "altCheckOutAfterAltCheckIn";
+
+/**
+ * Pure: no zod, because the rules cross-reference the booked instants and a zod schema
+ * built per-render re-runs the whole form on every keystroke (the reason the previous
+ * version memoised its resolver). Returns the FIRST failure, or `null` when valid.
+ *
+ * Only a COMPLETE pair can be ordered. One field alone is legal — a host may record a new
+ * check-in now and the check-out later — which is the behaviour the previous schema had.
+ */
+export function validateAlternativeTimes(
+  values: AlternativeTimeValues,
+  composed: {
+    alternativeCheckInDatetime: string | null;
+    alternativeCheckOutDatetime: string | null;
+  },
+  context: AlternativeTimeContext,
+  now = Date.now(),
+): AlternativeValidationFailure | null {
+  const { alternativeCheckInDatetime, alternativeCheckOutDatetime } = composed;
+
+  if (values.alternativeCheckInTime) {
+    if (alternativeCheckInDatetime === null) return "altCheckInFuture";
+    if (!isFutureDatetime(alternativeCheckInDatetime, now)) return "altCheckInFuture";
+
+    const cap = latestAlternativeTime(context.checkInDatetime);
+    if (cap !== null && new Date(alternativeCheckInDatetime).getTime() > cap) {
+      return "altCheckInTooLate";
+    }
+  }
+
+  if (values.alternativeCheckOutTime) {
+    if (alternativeCheckOutDatetime === null) return "altCheckOutFuture";
+    if (!isFutureDatetime(alternativeCheckOutDatetime, now)) return "altCheckOutFuture";
+
+    const cap = latestAlternativeTime(context.checkOutDatetime);
+    if (cap !== null && new Date(alternativeCheckOutDatetime).getTime() > cap) {
+      return "altCheckOutTooLate";
+    }
+  }
+
+  if (alternativeCheckInDatetime && alternativeCheckOutDatetime) {
+    if (
+      !isAfterDatetime(alternativeCheckOutDatetime, alternativeCheckInDatetime)
+    ) {
+      return "altCheckOutAfterAltCheckIn";
+    }
+  }
+
+  return null;
+}
+
+/** `HH:MM` of the latest permitted instant, for the input's `max` attribute. */
+export function latestAlternativeTimeOfDay(
+  bookedDatetime: string | null | undefined,
+): string | null {
+  const local = latestAlternativeLocalValue(bookedDatetime);
+  return local ? local.slice(11, 16) : null;
+}
 
 /** `datetime-local` needs `YYYY-MM-DDTHH:mm` in LOCAL time, not an ISO instant. */
 export function toDatetimeLocalValue(iso: string | null | undefined): string {

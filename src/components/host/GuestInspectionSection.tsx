@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link2 } from "lucide-react";
@@ -6,6 +7,7 @@ import { toast } from "sonner";
 
 import { ActionButton } from "@/components/shared/ActionButton";
 import { CopyMessageBody } from "@/components/shared/CopyMessageSection";
+import { LanguageSelect } from "@/components/shared/LanguageSelect";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { StatusChip } from "@/components/shared/StatusChip";
 import Typography from "@/components/Typography";
@@ -15,6 +17,7 @@ import { reservationQueryKey } from "@/lib/api/queries/reservation";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 import type { ActionWindow } from "@/lib/helpers/actionWindows";
 import { inspectionGuestUrl } from "@/lib/helpers/inspectionGuestUrl";
+import { SUPPORTED_LANGS, type AppLang } from "@/lib/router/lang";
 
 interface GuestInspectionSectionProps {
   /** The reservation the inspection belongs to. */
@@ -74,8 +77,16 @@ export function GuestInspectionSection({
   inspection,
   createWindow,
 }: GuestInspectionSectionProps) {
-  const { t } = useTranslation("host");
+  const { t, i18n } = useTranslation("host");
   const queryClient = useQueryClient();
+
+  // D31/D32: the GUEST's language, independent of the cleaner's link control. It starts at the
+  // page's language — resolved the way `Header` resolves it — and drives both the link and the
+  // copied message (D34).
+  const currentLang: AppLang = SUPPORTED_LANGS.includes(i18n.language as AppLang)
+    ? (i18n.language as AppLang)
+    : "en";
+  const [guestLang, setGuestLang] = useState<AppLang>(currentLang);
 
   // D10: the inspection is read from the RESERVATION, so the reservation is what this write
   // invalidates — and the apartment's list too, because the table renders the same fact on
@@ -160,13 +171,26 @@ export function GuestInspectionSection({
               guestInspectionUrl: inspectionGuestUrl({
                 inspectionId: inspection.id,
                 origin: window.location.origin,
+                lang: guestLang,
               }),
+              // D34: the template itself is rendered in the GUEST's language, so the copied text
+              // is readable to them even when the host's UI is in another one (D35). Trial-checked
+              // against react-i18next: an explicit `lng` wins over the instance default.
+              lng: guestLang,
             })}
             copyLabel={t("guestInspectionMessage.copyButton")}
             copySuccess={t("guestInspectionMessage.toastCopySuccess")}
             copyError={t("guestInspectionMessage.toastCopyError")}
             hint={t("reservationPage.guestMessage.hint")}
             rows={6}
+            action={
+              <LanguageSelect
+                labelKey="guestInspectionMessage.languageLabel"
+                value={guestLang}
+                onChange={setGuestLang}
+                className="w-40"
+              />
+            }
           />
         </div>
       )}

@@ -23,7 +23,8 @@
     "copyButton": "Mesajı Kopyala",
     "toastCopySuccess": "Misafir mesajı panoya kopyalandı!",
     "toastCopyError": "Mesaj kopyalanamadı",
-    "messageTemplate": "Merhaba {{guestName}}! Konaklamanızın tamamen endişesiz olmasını istiyoruz. Siz gelmeden önce apartmanda çektiğimiz fotoğraflara bakmak ve sorun gördüğünüz yerleri bildirmek için lütfen 2 dakikanızı ayırın:\n\n{{guestInspectionUrl}}\n\nTeşekkür ederiz ve konaklamanızın tadını çıkarın!"
+    "messageTemplate": "Merhaba {{guestName}}! Konaklamanızın tamamen endişesiz olmasını istiyoruz. Siz gelmeden önce apartmanda çektiğimiz fotoğraflara bakmak ve sorun gördüğünüz yerleri bildirmek için lütfen 2 dakikanızı ayırın:\n\n{{guestInspectionUrl}}\n\nTeşekkür ederiz ve konaklamanızın tadını çıkarın!",
+    "languageLabel": "Mesaj dili"
   },
   "inlineCamera": {
     "title": "Doğrulama Fotoğrafı Çek",
@@ -115,7 +116,9 @@
       "address": "Sokak Adresi",
       "externalId": "Harici Referans Kimliği (İsteğe Bağlı)",
       "owner": "Atanan Sahip",
-      "location": "Konum"
+      "location": "Konum",
+      "checkInTime": "Giriş Saati",
+      "checkOutTime": "Çıkış Saati"
     },
     "placeholders": {
       "name": "Lüks Süit Şehir Merkezi",
@@ -135,32 +138,21 @@
     "validation": {
       "guestNameRequired": "Konuk adı gerekli",
       "invalidEmail": "Lütfen geçerli bir e-posta adresi girin",
-      "checkInRequired": "Giriş tarihi ve saati gerekli",
-      "checkInFuture": "Giriş zamanı gelecekte olmalıdır",
-      "checkOutRequired": "Çıkış tarihi ve saati gerekli",
-      "checkOutFuture": "Çıkış saati gelecekte olmalıdır",
-      "altCheckInFuture": "Alternatif check-in zamanı gelecekte olmalıdır",
-      "altCheckOutFuture": "Alternatif çıkış zamanı gelecekte olmalıdır",
-      "checkOutAfterCheckIn": "Çıkış tarihi kesinlikle Giriş tarihinden sonra olmalıdır",
-      "altCheckOutAfterAltCheckIn": "Alternatif çıkış tarihi kesinlikle alternatif giriş tarihinden sonra olmalıdır"
+      "checkInRequired": "Giriş tarihi gerekli",
+      "checkOutRequired": "Çıkış tarihi gerekli",
+      "apartmentTimesMissing": "Bu dairenin giriş veya çıkış saati ayarlanmamış. Rezervasyon oluşturmadan önce bunları ekleyin."
     },
     "labels": {
       "guestName": "Konuk Adı",
       "guestEmail": "Misafir E-postası (İsteğe bağlı)",
       "platformReservationId": "Platform Rezervasyon Kimliği (İsteğe Bağlı)",
-      "checkInDatetime": "Giriş Tarihi ve Saati",
-      "checkOutDatetime": "Çıkış Tarihi ve Saati",
-      "alternativeCheckInDatetime": "Alternatif Check-In (İsteğe Bağlı)",
-      "alternativeCheckOutDatetime": "Alternatif Çıkış (Opsiyonel)"
+      "checkInDate": "Giriş Tarihi",
+      "checkOutDate": "Çıkış Tarihi"
     },
     "placeholders": {
       "guestName": "John Doe...",
       "guestEmail": "john.doe@example.com",
       "platformReservationId": "HM12345678, AIRBNB-XYZ..."
-    },
-    "toggleAlternativeDates": {
-      "show": "+ Alternatif varış mı yoksa kalkış mı?",
-      "hide": "- Alternatif tarihleri kaldırın"
     },
     "button": {
       "submit": "Rezervasyon Oluştur",
@@ -269,7 +261,8 @@
         "used": "Kullanıldı",
         "revoked": "İptal edildi",
         "expired": "Süresi doldu"
-      }
+      },
+      "languageLabel": "Bağlantı dili"
     },
     "other": {
       "title": "Diğer",
@@ -580,5 +573,31 @@
       "title": "Bu bağlantı geçerli değil",
       "subtitle": "Süresi dolmuş veya iptal edilmiş olabilir. Ev sahibinden yeni bir bağlantı göndermesini isteyin."
     }
+  },
+  "apartmentForm": {
+    "validation": {
+      "checkInTimeInvalid": "Geçerli bir giriş saati girin (SS:DD)",
+      "checkOutTimeInvalid": "Geçerli bir çıkış saati girin (SS:DD)"
+    }
+  },
+  "editApartmentForm": {
+    "title": "Daireyi Düzenle",
+    "button": {
+      "submit": "Değişiklikleri Kaydet",
+      "submitting": "Kaydediliyor..."
+    },
+    "toast": {
+      "success": "Daire başarıyla güncellendi!",
+      "error": "Daire güncellenirken bir hata oluştu."
+    }
+  },
+  "claimEvidenceExport": {
+    "button": "Kanıtları indir",
+    "preparing": "Arşiv hazırlanıyor...",
+    "needsPhotos": "Kanıtları indirmek için en az bir fotoğraf ekleyin.",
+    "toast": {
+      "success": "Kanıt arşivi indirildi."
+    },
+    "error": "Kanıtlar indirilemedi."
   }
 }

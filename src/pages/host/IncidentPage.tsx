@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Camera, FileWarning, Plus } from "lucide-react";
@@ -13,6 +13,7 @@ import { BackLink } from "@/components/shared/BackLink";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { StatusChip } from "@/components/shared/StatusChip";
 import { AddIncidentItemForm } from "@/components/host/incident/AddIncidentItemForm";
+import { ClaimEvidenceExport } from "@/components/host/incident/ClaimEvidenceExport";
 import { ClaimFilingPanel } from "@/components/host/incident/ClaimFilingPanel";
 import { ClaimGuideLink } from "@/components/host/incident/ClaimGuideLink";
 import { IncidentFieldLink } from "@/components/host/incident/IncidentFieldLink";
@@ -128,6 +129,22 @@ export default function IncidentPage() {
   const { data: detail } = useIncident(listed?.id);
 
   const claim = detail ?? listed ?? null;
+
+  // D20 (pre-launch prep): the claim's export is offered once ANY item carries an ACTIVE
+  // photo. Derived from the claim the page already holds — this adds no read of its own,
+  // and `soft_deleted` evidence is deliberately not evidence the host can still hand over.
+  // It must sit ABOVE the loading/not-found early returns: a hook below them is a
+  // conditional call and the lint rule fails the gate.
+  const hasEvidence = useMemo(
+    () =>
+      (claim?.items ?? []).some((item) =>
+        item.evidence.some(
+          (evidence) =>
+            evidence.kind === "photo" && evidence.status === "active",
+        ),
+      ),
+    [claim],
+  );
 
   const createMutation = useMutation({
     mutationFn: () => createIncident(reservationId),
@@ -283,7 +300,7 @@ export default function IncidentPage() {
                 )}
               />
 
-              <div className="mt-4">
+              <div className="mt-4 flex flex-wrap items-start gap-3">
                 <ActionButton
                   variant="neutral"
                   size="md"
@@ -302,6 +319,11 @@ export default function IncidentPage() {
                       ),
                     )
                   }
+                />
+
+                <ClaimEvidenceExport
+                  incidentId={claim.id}
+                  hasEvidence={hasEvidence}
                 />
               </div>
             </SectionCard>

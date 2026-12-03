@@ -7,6 +7,11 @@ import Typography from "@/components/Typography";
 import { DataTable } from "@/components/DataTable";
 import { AccessLink } from "@/components/router/AccessLink";
 import { useReservations } from "@/lib/api/queries/reservations";
+import { useIsMobile } from "@/hooks/useIsMobile";
+import {
+  formatShortDate,
+  formatShortDateWithYear,
+} from "@/lib/helpers/formatShortDate";
 import { appPaths, buildPath } from "@/lib/router";
 import { withLang } from "@/lib/router/lang";
 import type { ColumnDef, ReservationRow } from "@/types/component.types";
@@ -30,6 +35,19 @@ const STATUS_BADGE_CLASSES: Record<string, string> = {
 };
 
 /**
+ * D25: the per-row tint, keyed by the same five statuses the badge above uses and built
+ * from the same colour family, so one status reads as one colour. Light and dark both
+ * get a tinted surface — the row is a large area, so the opacity is low.
+ */
+const STATUS_ROW_CLASSES: Record<string, string> = {
+  PENDING_PROOF: "bg-amber-50/60 dark:bg-amber-950/20",
+  COVERED: "bg-emerald-50/60 dark:bg-emerald-950/20",
+  DISPUTED: "bg-rose-50/60 dark:bg-rose-950/20",
+  RESOLVED: "bg-blue-50/60 dark:bg-blue-950/20",
+  CLOSED: "bg-gray-50/60 dark:bg-gray-950/20",
+};
+
+/**
  * D7/D8: the reusable part only — the read, the columns, the rows, the paging, and the
  * loading / empty / error states. The heading, the description and the create button are
  * the composing page's (D8), which is what lets this table be dropped anywhere that wants
@@ -43,6 +61,10 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
   const navigate = useNavigate();
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
+
+  // D1: the viewport, as a value rather than a class, because the column set is what varies
+  // (D4) — not only the styling.
+  const isMobile = useIsMobile();
 
   const {
     data: reservationsResponse,
@@ -58,16 +80,18 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
       : (reservationsResponse as any)?.data || [];
   }, [reservationsResponse]);
 
-  const formatDate = useCallback((isoString: string) => {
-    if (!isoString) return "-";
-    return new Date(isoString).toLocaleDateString(undefined, {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  }, []);
+  // D24: the locale is passed explicitly. It used to be `undefined`, which resolves to the
+  // browser's locale rather than the page's — a host reading the German UI on an en-US
+  // machine got `Nov 30, 2026` in a German table.
+  // D5: the same two helpers D23 introduced, selected by viewport. Mobile is `Nov 30`; desktop
+  // keeps the year, because its rows are scanned over a longer horizon and it has the room.
+  const formatDate = useCallback(
+    (isoString: string) =>
+      isMobile
+        ? formatShortDate(isoString, i18n.language)
+        : formatShortDateWithYear(isoString, i18n.language),
+    [i18n.language, isMobile],
+  );
 
   // D14: the row click. `AccessLink` in the guest cell is what gives the row a real
   // <a> — keyboard, middle-click and the 100 ms hover preload — while this handler
@@ -87,8 +111,10 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
     [apartmentId, i18n.language, navigate],
   );
 
-  const columns = useMemo<ColumnDef<ReservationRow>[]>(
-    () => [
+  // D4: the mobile set is the first three columns and nothing else — guest, check-in,
+  // check-out. The desktop set is today's six, unchanged (D7).
+  const columns = useMemo<ColumnDef<ReservationRow>[]>(() => {
+    const base: ColumnDef<ReservationRow>[] = [
       {
         header: t("apartmentReservationsManager.columns.guest"),
         accessorKey: (row) => (
@@ -116,6 +142,12 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
         header: t("apartmentReservationsManager.columns.checkOut"),
         accessorKey: (row) => formatDate(row.checkOutDatetime),
       },
+    ];
+
+    if (isMobile) return base;
+
+    return [
+      ...base,
       {
         header: t("apartmentReservationsManager.columns.platformId"),
         accessorKey: (row) => row.platformReservationId || "-",
@@ -147,9 +179,8 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
           <ReservationActionsMenu reservation={row} apartmentId={apartmentId} />
         ),
       },
-    ],
-    [t, formatDate, apartmentId],
-  );
+    ];
+  }, [t, formatDate, apartmentId, isMobile]);
 
   return (
     <div className="space-y-6">
@@ -174,6 +205,11 @@ export function ReservationsTable({ apartmentId }: ReservationsTableProps) {
           columns={columns}
           isLoading={isLoading}
           onRowClick={openReservation}
+          // D6: the status tint is a mobile affordance. Desktop rows stay untinted, as they
+          // were before phase 8.
+          rowClassName={(row) =>
+            isMobile ? (STATUS_ROW_CLASSES[row.status] ?? "") : ""
+          }
           pagination={{
             page,
             limit,

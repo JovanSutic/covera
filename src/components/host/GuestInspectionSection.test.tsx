@@ -169,6 +169,8 @@ describe("with an inspection", () => {
     // D4: the message carries `/inspection/<inspectionId>` — the page where the guest sees the
     // photos and flags — built by `inspectionGuestUrl` and not assembled here. It is NOT the
     // grant's guide URL: a grant belongs to a cleaner.
+    // D29/D32: the URL now carries the guest's chosen language, which defaults to the page's
+    // (`i18n.language`, the "de" this suite's mock reports).
     expect(tMock).toHaveBeenCalledWith(
       "guestInspectionMessage.messageTemplate",
       expect.objectContaining({
@@ -176,8 +178,20 @@ describe("with an inspection", () => {
         guestInspectionUrl: inspectionGuestUrl({
           inspectionId: INSPECTION_ID,
           origin: window.location.origin,
+          lang: "de",
         }),
       }),
+    );
+  });
+
+  it("D34: renders the message template in the guest's language, not the UI's", () => {
+    renderSection({ inspection: inspection() });
+
+    // The same call above, asserted on the option that makes the COPIED text readable to the
+    // guest (D35): `lng` overrides the instance default, so the select changes the message.
+    expect(tMock).toHaveBeenCalledWith(
+      "guestInspectionMessage.messageTemplate",
+      expect.objectContaining({ lng: "de" }),
     );
   });
 

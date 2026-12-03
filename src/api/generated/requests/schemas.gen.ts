@@ -194,6 +194,12 @@ export const ApartmentWithLocationSchema = {
             type: 'string',
             nullable: true
         },
+        checkInTime: {
+            type: 'string'
+        },
+        checkOutTime: {
+            type: 'string'
+        },
         createdAt: {
             type: 'string',
             format: 'date-time'
@@ -207,6 +213,8 @@ export const ApartmentWithLocationSchema = {
         'address',
         'currency',
         'externalId',
+        'checkInTime',
+        'checkOutTime',
         'createdAt'
     ]
 } as const;
@@ -277,6 +285,12 @@ export const CreateApartmentSchema = {
         externalId: {
             type: 'string',
             nullable: true
+        },
+        checkInTime: {
+            type: 'string'
+        },
+        checkOutTime: {
+            type: 'string'
         }
     },
     required: [
@@ -285,6 +299,46 @@ export const CreateApartmentSchema = {
         'name',
         'address'
     ]
+} as const;
+
+export const UpdateApartmentSchema = {
+    type: 'object',
+    properties: {
+        name: {
+            type: 'string',
+            minLength: 1
+        },
+        address: {
+            type: 'string',
+            minLength: 1
+        },
+        externalId: {
+            type: 'string',
+            nullable: true
+        },
+        currency: {
+            type: 'string',
+            enum: [
+                'EUR',
+                'USD',
+                'GBP',
+                'RSD',
+                'CHF',
+                'CAD',
+                'AUD'
+            ]
+        },
+        checkInTime: {
+            type: 'string',
+            pattern: '^([01]\\d|2[0-3]):[0-5]\\d$',
+            example: '15:00'
+        },
+        checkOutTime: {
+            type: 'string',
+            pattern: '^([01]\\d|2[0-3]):[0-5]\\d$',
+            example: '15:00'
+        }
+    }
 } as const;
 
 export const PaginatedReservationsSchema = {

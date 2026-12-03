@@ -23,7 +23,8 @@
     "copyButton": "Copy Message",
     "toastCopySuccess": "Guest message copied to clipboard!",
     "toastCopyError": "Failed to copy message",
-    "messageTemplate": "Hi {{guestName}}! We want your stay to be completely worry-free. Please take 2 minutes to look through the photos we took of the apartment before you arrived, and flag anything that looks wrong:\n\n{{guestInspectionUrl}}\n\nThank you, and enjoy your stay!"
+    "messageTemplate": "Hi {{guestName}}! We want your stay to be completely worry-free. Please take 2 minutes to look through the photos we took of the apartment before you arrived, and flag anything that looks wrong:\n\n{{guestInspectionUrl}}\n\nThank you, and enjoy your stay!",
+    "languageLabel": "Message language"
   },
   "inlineCamera": {
     "title": "Capture Verification Photo",
@@ -180,7 +181,8 @@
         "used": "Used",
         "revoked": "Revoked",
         "expired": "Expired"
-      }
+      },
+      "languageLabel": "Link language"
     },
     "incident": {
       "title": "Damage claim",
@@ -298,7 +300,9 @@
       "address": "Street Address",
       "externalId": "External Reference ID (Optional)",
       "owner": "Assigned Owner",
-      "location": "Location"
+      "location": "Location",
+      "checkInTime": "Check-In Time",
+      "checkOutTime": "Check-Out Time"
     },
     "placeholders": {
       "name": "Luxury Suite Downtown",
@@ -314,36 +318,42 @@
       "error": "An error occurred creating the apartment."
     }
   },
+  "apartmentForm": {
+    "validation": {
+      "checkInTimeInvalid": "Enter a valid check-in time (HH:MM)",
+      "checkOutTimeInvalid": "Enter a valid check-out time (HH:MM)"
+    }
+  },
+  "editApartmentForm": {
+    "title": "Edit Apartment",
+    "button": {
+      "submit": "Save Changes",
+      "submitting": "Saving..."
+    },
+    "toast": {
+      "success": "Apartment updated successfully!",
+      "error": "An error occurred updating the apartment."
+    }
+  },
   "createReservationForm": {
     "validation": {
       "guestNameRequired": "Guest name is required",
       "invalidEmail": "Please enter a valid email address",
-      "checkInRequired": "Check-in date & time is required",
-      "checkInFuture": "Check-in time must be in the future",
-      "checkOutRequired": "Check-out date & time is required",
-      "checkOutFuture": "Check-out time must be in the future",
-      "altCheckInFuture": "Alternative check-in time must be in the future",
-      "altCheckOutFuture": "Alternative check-out time must be in the future",
-      "checkOutAfterCheckIn": "Check-out date must be strictly after Check-in date",
-      "altCheckOutAfterAltCheckIn": "Alternative check-out date must be strictly after alternative check-in date"
+      "checkInRequired": "Check-in date is required",
+      "checkOutRequired": "Check-out date is required",
+      "apartmentTimesMissing": "This apartment has no check-in or check-out time set. Add them before creating a reservation."
     },
     "labels": {
       "guestName": "Guest Name",
       "guestEmail": "Guest Email (Optional)",
       "platformReservationId": "Platform Reservation ID (Optional)",
-      "checkInDatetime": "Check-In Date & Time",
-      "checkOutDatetime": "Check-Out Date & Time",
-      "alternativeCheckInDatetime": "Alternative Check-In (Optional)",
-      "alternativeCheckOutDatetime": "Alternative Check-Out (Optional)"
+      "checkInDate": "Check-In Date",
+      "checkOutDate": "Check-Out Date"
     },
     "placeholders": {
       "guestName": "John Doe...",
       "guestEmail": "john.doe@example.com",
       "platformReservationId": "HM12345678, AIRBNB-XYZ..."
-    },
-    "toggleAlternativeDates": {
-      "show": "+ Alternative arrival or departure?",
-      "hide": "- Remove alternative dates"
     },
     "button": {
       "submit": "Create Reservation",
@@ -580,5 +590,14 @@
       "title": "This link is not valid",
       "subtitle": "It may have expired or been revoked. Ask the host to send a new one."
     }
+  },
+  "claimEvidenceExport": {
+    "button": "Download evidence",
+    "preparing": "Preparing archive...",
+    "needsPhotos": "Add at least one photo to download the evidence.",
+    "toast": {
+      "success": "Evidence archive downloaded."
+    },
+    "error": "Could not download the evidence."
   }
 }

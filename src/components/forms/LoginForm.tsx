@@ -4,9 +4,10 @@ import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import Input from "@/components/formItems/Input";
 import Button from "@/components/formItems/Button";
+import { AccessLink } from "@/components/router/AccessLink";
 import { supabase } from "@/lib/supabase";
 import { useSupabaseTask } from "@/hooks/supabase";
-import { dashboardPathForRole } from "@/lib/router";
+import { appPaths, dashboardPathForRole } from "@/lib/router";
 import { useSessionStore } from "@/lib/router/AppContext";
 import { useNavigate } from "react-router";
 
@@ -94,6 +95,13 @@ export default function LoginForm() {
           ? t("loginForm.buttons.loading")
           : t("loginForm.buttons.continue")}
       </Button>
+
+      <AccessLink
+        to={appPaths.forgotPassword}
+        className="text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400"
+      >
+        {t("loginForm.forgotPassword")}
+      </AccessLink>
     </form>
   );
 }

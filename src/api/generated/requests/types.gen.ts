@@ -55,6 +55,8 @@ export type ApartmentWithLocation = {
     address: string;
     currency: 'EUR' | 'USD' | 'GBP' | 'RSD' | 'CHF' | 'CAD' | 'AUD';
     externalId: string | null;
+    checkInTime: string;
+    checkOutTime: string;
     createdAt: string;
 };
 
@@ -73,6 +75,17 @@ export type CreateApartment = {
     address: string;
     currency?: 'EUR' | 'USD' | 'GBP' | 'RSD' | 'CHF' | 'CAD' | 'AUD';
     externalId?: string | null;
+    checkInTime?: string;
+    checkOutTime?: string;
+};
+
+export type UpdateApartment = {
+    name?: string;
+    address?: string;
+    externalId?: string | null;
+    currency?: 'EUR' | 'USD' | 'GBP' | 'RSD' | 'CHF' | 'CAD' | 'AUD';
+    checkInTime?: string;
+    checkOutTime?: string;
 };
 
 export type PaginatedReservations = {
@@ -961,6 +974,49 @@ export type GetApartmentsByIdResponses = {
 };
 
 export type GetApartmentsByIdResponse = GetApartmentsByIdResponses[keyof GetApartmentsByIdResponses];
+
+export type PatchApartmentsByIdData = {
+    body?: UpdateApartment;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/apartments/{id}';
+};
+
+export type PatchApartmentsByIdErrors = {
+    /**
+     * VALIDATION_ERROR: The request failed validation.
+     */
+    400: StandardError;
+    /**
+     * AUTH_TOKEN_MISSING: No authentication token was supplied. AUTH_TOKEN_INVALID: The authentication token is invalid.
+     */
+    401: StandardError;
+    /**
+     * FORBIDDEN_ROLE: The caller's role cannot access this endpoint.
+     */
+    403: StandardError;
+    /**
+     * APARTMENT_NOT_FOUND: Apartment does not exist.
+     */
+    404: StandardError;
+    /**
+     * INTERNAL_SERVER_ERROR: An unexpected error occurred.
+     */
+    500: StandardError;
+};
+
+export type PatchApartmentsByIdError = PatchApartmentsByIdErrors[keyof PatchApartmentsByIdErrors];
+
+export type PatchApartmentsByIdResponses = {
+    /**
+     * Apartment updated
+     */
+    200: ApartmentWithLocation;
+};
+
+export type PatchApartmentsByIdResponse = PatchApartmentsByIdResponses[keyof PatchApartmentsByIdResponses];
 
 export type PostApartmentsByIdPhotosUploadTokensData = {
     body?: {
@@ -2693,6 +2749,56 @@ export type PostIncidentsByIdConfirmAirbnbFilingResponses = {
 };
 
 export type PostIncidentsByIdConfirmAirbnbFilingResponse = PostIncidentsByIdConfirmAirbnbFilingResponses[keyof PostIncidentsByIdConfirmAirbnbFilingResponses];
+
+export type GetIncidentsByIdEvidenceArchiveData = {
+    body?: never;
+    path: {
+        /**
+         * Incident unique identifier (UUID)
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/incidents/{id}/evidence/archive';
+};
+
+export type GetIncidentsByIdEvidenceArchiveErrors = {
+    /**
+     * VALIDATION_ERROR: The request failed validation.
+     */
+    400: StandardError;
+    /**
+     * AUTH_TOKEN_MISSING: No authentication token was supplied. AUTH_TOKEN_INVALID: The authentication token is invalid.
+     */
+    401: StandardError;
+    /**
+     * FORBIDDEN_ROLE: The caller's role cannot access this endpoint. FORBIDDEN_APARTMENT_ACCESS: The caller does not own this apartment.
+     */
+    403: StandardError;
+    /**
+     * APARTMENT_NOT_FOUND: Apartment does not exist. INCIDENT_NOT_FOUND: Incident does not exist.
+     */
+    404: StandardError;
+    /**
+     * EVIDENCE_ARCHIVE_EMPTY: The claim has no evidence to archive.
+     */
+    409: StandardError;
+    /**
+     * INTERNAL_SERVER_ERROR: An unexpected error occurred.
+     */
+    500: StandardError;
+};
+
+export type GetIncidentsByIdEvidenceArchiveError = GetIncidentsByIdEvidenceArchiveErrors[keyof GetIncidentsByIdEvidenceArchiveErrors];
+
+export type GetIncidentsByIdEvidenceArchiveResponses = {
+    /**
+     * A zip of the claim's evidence, original bytes
+     */
+    200: Blob | File;
+};
+
+export type GetIncidentsByIdEvidenceArchiveResponse = GetIncidentsByIdEvidenceArchiveResponses[keyof GetIncidentsByIdEvidenceArchiveResponses];
 
 export type GetFieldIngestByTokenData = {
     body?: never;

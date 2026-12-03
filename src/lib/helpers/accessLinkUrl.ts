@@ -1,5 +1,6 @@
 import { absoluteUrl } from "./absoluteUrl";
 import { appPaths, buildPath } from "@/lib/router";
+import { withLang, type AppLang } from "@/lib/router/lang";
 
 /**
  * D5: the ONE builder for a special-access grant's link — the link a CLEANER or a photographer
@@ -22,9 +23,6 @@ import { appPaths, buildPath } from "@/lib/router";
  * `origin` is a parameter rather than a `window.location.origin` read, matching `absoluteUrl`: the
  * value is PASTED into a chat or an email, so it must be absolute, and keeping the read at the call
  * site keeps this function pure and testable.
- *
- * D9: no `?lang=`. The recipient has no account; `i18next-browser-languagedetector` picks their
- * language on load, and `withLang` exists for in-app `<Link>`s, not for a copied message.
  */
 export interface AccessLinkUrlInput {
   apartmentId: string;
@@ -33,6 +31,23 @@ export interface AccessLinkUrlInput {
   accessId: string;
   /** `window.location.origin`, read once by the caller. */
   origin: string;
+  /**
+   * D29 (pre-launch prep): the language the RECIPIENT should land in.
+   *
+   * This REVERSES the D9 note that used to sit here. That note argued the recipient has
+   * no account so `i18next-browser-languagedetector` could pick for them — which is true
+   * only when the host does not know better, and the host is the one who knows what
+   * language the cleaner reads. The parameter is optional, so the browser still decides
+   * when the host does not choose.
+   *
+   * It works because the guide route renders inside the app shell, and `Header` — the only
+   * reader of `?lang=` — is rendered by `Shell`. Had this pointed at an `outsideRoutes`
+   * page, the parameter would have been inert on precisely the page it targets.
+   *
+   * `en` is omitted by `withLang`, so the default URL stays clean and an unsupported code
+   * cannot be written into a link.
+   */
+  lang?: AppLang;
 }
 
 export function accessLinkUrl({
@@ -40,8 +55,10 @@ export function accessLinkUrl({
   reservationId,
   accessId,
   origin,
+  lang,
 }: AccessLinkUrlInput): string {
   const path = buildPath(appPaths.inspectionGuide, { apartmentId, reservationId });
+  const url = `${absoluteUrl(path, origin)}?accessId=${accessId}`;
 
-  return `${absoluteUrl(path, origin)}?accessId=${accessId}`;
+  return lang ? withLang(url, lang) : url;
 }

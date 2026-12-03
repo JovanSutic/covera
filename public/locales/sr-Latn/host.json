@@ -23,7 +23,8 @@
     "copyButton": "Kopiraj poruku",
     "toastCopySuccess": "Poruka gosta je kopirana u međuspremnik!",
     "toastCopyError": "Kopiranje poruke nije uspelo",
-    "messageTemplate": "Zdravo {{guestName}}! Želimo da vaš boravak bude potpuno bezbrižan. Odvojite 2 minuta da pogledate fotografije apartmana koje smo napravili pre vašeg dolaska i prijavite sve što izgleda pogrešno:\n\n{{guestInspectionUrl}}\n\nHvala vam i uživajte u boravku!"
+    "messageTemplate": "Zdravo {{guestName}}! Želimo da vaš boravak bude potpuno bezbrižan. Odvojite 2 minuta da pogledate fotografije apartmana koje smo napravili pre vašeg dolaska i prijavite sve što izgleda pogrešno:\n\n{{guestInspectionUrl}}\n\nHvala vam i uživajte u boravku!",
+    "languageLabel": "Jezik poruke"
   },
   "inlineCamera": {
     "title": "Snimite fotografiju za verifikaciju",
@@ -115,7 +116,9 @@
       "address": "Adresa ulice",
       "externalId": "ID eksterne reference (opciono)",
       "owner": "Dodijeljeni vlasnik",
-      "location": "Lokacija"
+      "location": "Lokacija",
+      "checkInTime": "Vrijeme prijave",
+      "checkOutTime": "Vrijeme odjave"
     },
     "placeholders": {
       "name": "Lukuri Suite Dovntovn",
@@ -135,32 +138,21 @@
     "validation": {
       "guestNameRequired": "Ime gosta je potrebno",
       "invalidEmail": "Unesite važeću adresu e-pošte",
-      "checkInRequired": "Datum i vreme prijavljivanja su potrebni",
-      "checkInFuture": "Vreme prijave mora biti u budućnosti",
-      "checkOutRequired": "Datum i vreme odjavljivanja je potrebno",
-      "checkOutFuture": "Vreme odjave mora biti u budućnosti",
-      "altCheckInFuture": "Alternativno vreme prijave mora biti u budućnosti",
-      "altCheckOutFuture": "Alternativno vreme odjavljivanja mora da bude u budućnosti",
-      "checkOutAfterCheckIn": "Datum odjavljivanja mora biti striktno posle datuma prijavljivanja",
-      "altCheckOutAfterAltCheckIn": "Alternativni datum odjavljivanja mora da bude striktno posle alternativnog datuma prijavljivanja"
+      "checkInRequired": "Datum prijavljivanja je potreban",
+      "checkOutRequired": "Datum odjavljivanja je potreban",
+      "apartmentTimesMissing": "Za ovaj apartman nije podešeno vreme prijave ili odjave. Podesite ih pre kreiranja rezervacije."
     },
     "labels": {
       "guestName": "Ime gosta",
       "guestEmail": "E-pošta gosta (opciono)",
       "platformReservationId": "ID rezervacije platforme (opciono)",
-      "checkInDatetime": "Datum dolaska",
-      "checkOutDatetime": "Datum polaska",
-      "alternativeCheckInDatetime": "Alternativni dolazak (opciono)",
-      "alternativeCheckOutDatetime": "Alternativni polazak (opciono)"
+      "checkInDate": "Datum prijave",
+      "checkOutDate": "Datum odjave"
     },
     "placeholders": {
       "guestName": "Ime gosta",
       "guestEmail": "+ Alternativni dolazak?",
       "platformReservationId": "HM12345678, AIRBNB-XYZ.."
-    },
-    "toggleAlternativeDates": {
-      "show": "+ Alternativni dolazak ili polazak?",
-      "hide": "- Skloni alternativne datume"
     },
     "button": {
       "submit": "Kreiranje rezervacije",
@@ -203,10 +195,10 @@
       "checkIn": "Prijava",
       "checkOut": "Odjava",
       "alternativeCheckIn": "Alternativno prijavljivanje",
-      "alternativeCheckOut": "Alternativa <lit/odjavljivanje> Alternativno <lit/odjavljivanje> datumi",
+      "alternativeCheckOut": "Alternativna odjava",
       "noAlternative": "Sačuvaj",
-      "editAlternatives": "Edit alternative dates",
-      "save": "Save",
+      "editAlternatives": "Izmeni alternativne datume",
+      "save": "Sačuvaj",
       "saving": "Čuvanje…",
       "cancel": "Otkaži",
       "toast": {
@@ -269,7 +261,8 @@
         "used": "Iskorišćen",
         "revoked": "Opozvan",
         "expired": "Istekao"
-      }
+      },
+      "languageLabel": "Jezik linka"
     },
     "other": {
       "title": "Ostalo",
@@ -284,7 +277,7 @@
     },
     "actions": {
       "confirmCancel": "Otkaži",
-      "copyGuestMessage": "Kopiraj poruku za goste <split inspection/>",
+      "copyGuestMessage": "Kopiraj poruku za gosta",
       "createInspection": "Rezervacije koje su već započete ne mogu se izbrisati.",
       "delete": "Ovaj boravak je završen, tako da se više ne može izbrisati.",
       "tooltip": {
@@ -293,8 +286,8 @@
         "copyGuestMessage": "Pravi vezu za slanje gostu kako bi oni sami mogli da verifikuju stanje dolaska u apartman.",
         "copyMessagePast": "Briše ovu rezervaciju. Od vas će se tražiti da potvrdite.",
         "createInspection": "Veza za inspekciju gostiju je već kreirana za ovu rezervaciju.",
-        "delete": "Deletes this reservation. You will be asked to confirm.",
-        "hasInspection": "The guest inspection link has already been created for this reservation.",
+        "delete": "Briše ovu rezervaciju. Bićete upitani za potvrdu.",
+        "hasInspection": "Link za pregled gosta je već kreiran za ovu rezervaciju.",
         "hasInspectionPast": "Ovaj boravak je završen, tako da se ne može kreirati nova veza za inspekciju gostiju.",
         "actionPast": "Ovaj boravak je već počeo, tako da ova akcija više nije dostupna.",
         "copyNotCovered": "Poruka gosta se može kopirati samo kada je rezervacija pokrivena.",
@@ -392,12 +385,12 @@
     "evidence": {
       "damagePhotoWide": "Široki snimak oštećenja",
       "damagePhotoCloseup": "Krupni plan oštećenja",
-      "theftEmptySpacePhoto": "Fotografija mesta gde je ponovljena <kupovina/> maloprodajna ponuda",
+      "theftEmptySpacePhoto": "Fotografija mesta gde se predmet nalazio",
       "originalPurchaseReceipt": "Račun majstora",
       "replacementRetailQuote": "Policijski izveštaj",
-      "handymanInvoice": "Dodaj __VAR_0__",
-      "policeReport": "Police report",
-      "captureFor": "Add {{view}}",
+      "handymanInvoice": "Račun majstora",
+      "policeReport": "Policijski izveštaj",
+      "captureFor": "Dodaj {{view}}",
       "retakeFor": "Ponovo snimi {{view}}",
       "remove": "Ukloni ovu fotografiju",
       "zoom": "Pogledaj ovu fotografiju",
@@ -580,5 +573,31 @@
       "title": "Ovaj link nije važeći",
       "subtitle": "Možda je istekao ili je opozvan. Zamolite domaćina da pošalje novi."
     }
+  },
+  "apartmentForm": {
+    "validation": {
+      "checkInTimeInvalid": "Unesite važeće vrijeme prijave (HH:MM)",
+      "checkOutTimeInvalid": "Unesite važeće vrijeme odjave (HH:MM)"
+    }
+  },
+  "editApartmentForm": {
+    "title": "Uredi stan",
+    "button": {
+      "submit": "Sačuvaj izmjene",
+      "submitting": "Čuvanje..."
+    },
+    "toast": {
+      "success": "Stan je uspješno ažuriran!",
+      "error": "Došlo je do greške pri ažuriranju stana."
+    }
+  },
+  "claimEvidenceExport": {
+    "button": "Preuzmi dokaze",
+    "preparing": "Arhiva se priprema...",
+    "needsPhotos": "Dodajte najmanje jednu fotografiju da biste preuzeli dokaze.",
+    "toast": {
+      "success": "Arhiva sa dokazima je preuzeta."
+    },
+    "error": "Dokazi nisu mogli biti preuzeti."
   }
 }

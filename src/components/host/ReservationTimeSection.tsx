@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
@@ -13,12 +12,16 @@ import { patchReservationsById } from "@/api/generated/requests/services.gen";
 import { withAuth } from "@/lib/api/api";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 import {
-  createAlternativeDatesSchema,
-  fromDatetimeLocalValue,
-  latestAlternativeLocalValue,
-  toDatetimeLocalValue,
+  composeDateTime,
+  localDateFrom,
+  timeOfDayFrom,
+} from "@/lib/helpers/stayTimes";
+import {
+  ALTERNATIVE_DATE_MESSAGE_KEYS,
+  latestAlternativeTimeOfDay,
+  validateAlternativeTimes,
 } from "@/lib/validations/reservationDates";
-import type { AlternativeDatesValues } from "@/lib/validations/reservationDates";
+import type { AlternativeTimeValues } from "@/lib/validations/reservationDates";
 
 interface ReservationTimeSectionProps {
   reservationId: string;
@@ -65,37 +68,26 @@ export function ReservationTimeSection({
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
 
-  const emptyValues: AlternativeDatesValues = {
-    alternativeCheckInDatetime: toDatetimeLocalValue(alternativeCheckInDatetime),
-    alternativeCheckOutDatetime: toDatetimeLocalValue(
-      alternativeCheckOutDatetime,
-    ),
+  const emptyValues: AlternativeTimeValues = {
+    alternativeCheckInTime: timeOfDayFrom(alternativeCheckInDatetime),
+    alternativeCheckOutTime: timeOfDayFrom(alternativeCheckOutDatetime),
   };
-
-  // D13: the schema is per-reservation because the 8h cap is measured from the booked
-  // times. Memoised on those two values so the resolver identity is stable — a fresh
-  // schema each render is a fresh resolver, and `mode: "onChange"` would re-run the whole
-  // form validation on every keystroke of an unrelated field.
-  const schema = useMemo(
-    () => createAlternativeDatesSchema({ checkInDatetime, checkOutDatetime }),
-    [checkInDatetime, checkOutDatetime],
-  );
 
   const {
     register,
     handleSubmit,
     reset,
+    setError,
+    clearErrors,
     formState: { errors },
-  } = useForm<AlternativeDatesValues>({
-    resolver: zodResolver(schema),
+  } = useForm<AlternativeTimeValues>({
     defaultValues: emptyValues,
-    mode: "onChange",
   });
 
   // Prep §8: "the values in the date input should also permit this as well" — `max` stops
-  // the picker offering a date the schema would reject.
-  const maxAlternativeCheckIn = latestAlternativeLocalValue(checkInDatetime);
-  const maxAlternativeCheckOut = latestAlternativeLocalValue(checkOutDatetime);
+  // the picker offering a time the rules would reject.
+  const maxAlternativeCheckIn = latestAlternativeTimeOfDay(checkInDatetime);
+  const maxAlternativeCheckOut = latestAlternativeTimeOfDay(checkOutDatetime);
 
   // The reservation is the source of truth for the fields, so a refetch must not
   // leave stale text behind. `isEditing` is deliberately NOT a dependency:
@@ -103,18 +95,17 @@ export function ReservationTimeSection({
   // opened the editor, discarding what they had typed.
   useEffect(() => {
     reset({
-      alternativeCheckInDatetime: toDatetimeLocalValue(
-        alternativeCheckInDatetime,
-      ),
-      alternativeCheckOutDatetime: toDatetimeLocalValue(
-        alternativeCheckOutDatetime,
-      ),
+      alternativeCheckInTime: timeOfDayFrom(alternativeCheckInDatetime),
+      alternativeCheckOutTime: timeOfDayFrom(alternativeCheckOutDatetime),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [alternativeCheckInDatetime, alternativeCheckOutDatetime, reset]);
 
   const saveMutation = useMutation({
-    mutationFn: async (values: AlternativeDatesValues) => {
+    mutationFn: async (composed: {
+      alternativeCheckInDatetime: string | null;
+      alternativeCheckOutDatetime: string | null;
+    }) => {
       const config = await withAuth();
 
       // No cast: `UpdateReservation` makes every field optional, so a two-field
@@ -125,12 +116,8 @@ export function ReservationTimeSection({
         ...config,
         path: { id: reservationId },
         body: {
-          alternativeCheckInDatetime: fromDatetimeLocalValue(
-            values.alternativeCheckInDatetime,
-          ),
-          alternativeCheckOutDatetime: fromDatetimeLocalValue(
-            values.alternativeCheckOutDatetime,
-          ),
+          alternativeCheckInDatetime: composed.alternativeCheckInDatetime,
+          alternativeCheckOutDatetime: composed.alternativeCheckOutDatetime,
         },
       });
       return response.data;
@@ -154,8 +141,46 @@ export function ReservationTimeSection({
     },
   });
 
-  const onSubmit = (values: AlternativeDatesValues) => {
-    saveMutation.mutate(values);
+  const onSubmit = (values: AlternativeTimeValues) => {
+    // D4: the booked DATE anchors each alternative — the stored value stays a full
+    // instant, so the time is composed against the date the reservation already has.
+    const composed = {
+      alternativeCheckInDatetime: values.alternativeCheckInTime
+        ? composeDateTime(
+            localDateFrom(checkInDatetime),
+            values.alternativeCheckInTime,
+          )
+        : null,
+      alternativeCheckOutDatetime: values.alternativeCheckOutTime
+        ? composeDateTime(
+            localDateFrom(checkOutDatetime),
+            values.alternativeCheckOutTime,
+          )
+        : null,
+    };
+
+    clearErrors();
+
+    const failure = validateAlternativeTimes(values, composed, {
+      checkInDatetime,
+      checkOutDatetime,
+    });
+
+    if (failure) {
+      // The pair rule is reported against the check-out, the field the host can act on.
+      const field =
+        failure === "altCheckInFuture" || failure === "altCheckInTooLate"
+          ? "alternativeCheckInTime"
+          : "alternativeCheckOutTime";
+
+      setError(field, {
+        type: "validate",
+        message: ALTERNATIVE_DATE_MESSAGE_KEYS[failure],
+      });
+      return;
+    }
+
+    saveMutation.mutate(composed);
   };
 
   const fieldRow = (
@@ -209,25 +234,25 @@ export function ReservationTimeSection({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label={t("reservationPage.time.alternativeCheckIn")}
-              type="datetime-local"
+              type="time"
               error={
-                errors.alternativeCheckInDatetime?.message
-                  ? t(errors.alternativeCheckInDatetime.message)
+                errors.alternativeCheckInTime?.message
+                  ? t(errors.alternativeCheckInTime.message)
                   : undefined
               }
-              {...register("alternativeCheckInDatetime")}
+              {...register("alternativeCheckInTime")}
               max={maxAlternativeCheckIn ?? undefined}
             />
 
             <Input
               label={t("reservationPage.time.alternativeCheckOut")}
-              type="datetime-local"
+              type="time"
               error={
-                errors.alternativeCheckOutDatetime?.message
-                  ? t(errors.alternativeCheckOutDatetime.message)
+                errors.alternativeCheckOutTime?.message
+                  ? t(errors.alternativeCheckOutTime.message)
                   : undefined
               }
-              {...register("alternativeCheckOutDatetime")}
+              {...register("alternativeCheckOutTime")}
               max={maxAlternativeCheckOut ?? undefined}
             />
           </div>

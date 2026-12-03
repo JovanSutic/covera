@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { inspectionGuestUrl } from "./inspectionGuestUrl";
+import { inspectionGuestUrl, type InspectionGuestUrlInput } from "./inspectionGuestUrl";
 
 const INSPECTION_ID = "33333333-3333-3333-3333-333333333333";
+const DEFAULT_ORIGIN = "https://app.covera.test";
 
-function build(origin = "https://app.covera.test") {
-  return inspectionGuestUrl({ inspectionId: INSPECTION_ID, origin });
+function build(overrides: Partial<InspectionGuestUrlInput> = {}) {
+  return inspectionGuestUrl({
+    inspectionId: INSPECTION_ID,
+    origin: DEFAULT_ORIGIN,
+    ...overrides,
+  });
 }
 
 describe("inspectionGuestUrl", () => {
@@ -26,12 +31,20 @@ describe("inspectionGuestUrl", () => {
   });
 
   it("tolerates a trailing slash on the origin rather than doubling it", () => {
-    expect(build("https://app.covera.test/")).toBe(
+    expect(build({ origin: "https://app.covera.test/" })).toBe(
       `https://app.covera.test/inspection/${INSPECTION_ID}`,
     );
   });
 
   it("carries no lang parameter", () => {
     expect(build()).not.toContain("lang=");
+  });
+
+  it("D29: writes ?lang= when the host chose a language", () => {
+    expect(build({ lang: "de" })).toContain("lang=de");
+  });
+
+  it("D29: omits ?lang= for English, keeping the default URL clean", () => {
+    expect(build({ lang: "en" })).not.toContain("lang=");
   });
 });

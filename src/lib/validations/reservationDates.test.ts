@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  ALTERNATIVE_DATE_MESSAGE_KEYS,
-  createAlternativeDatesSchema,
+  latestAlternativeTimeOfDay,
+  validateAlternativeTimes,
   fromDatetimeLocalValue,
   isAfterDatetime,
   isFutureDatetime,
@@ -11,97 +11,98 @@ import {
 
 const FUTURE = "2099-01-01T10:00";
 const FUTURE_LATER = "2099-01-05T10:00";
-const PAST = "2020-01-01T10:00";
 
-/** Booked times chosen so the pre-existing fixtures stay legal: FUTURE is 6h after
- *  BOOKED_IN, inside the 8h cap D14 adds. */
+/** Booked time chosen so the pre-existing fixtures stay legal. */
 const BOOKED_IN = "2099-01-01T04:00";
-const BOOKED_OUT = "2099-01-05T04:00";
 
-const schema = () =>
-  createAlternativeDatesSchema({
-    checkInDatetime: BOOKED_IN,
-    checkOutDatetime: BOOKED_OUT,
+// A fixed "now" so the future rule is deterministic. The booked stay is 30 Nov 2026.
+const NOW = new Date("2026-11-29T10:00:00").getTime();
+const BOOKED = {
+  checkInDatetime: new Date("2026-11-30T15:00:00").toISOString(),
+  checkOutDatetime: new Date("2026-12-02T11:00:00").toISOString(),
+};
+
+const compose = (date: string, time: string) =>
+  time ? new Date(`${date}T${time}:00`).toISOString() : null;
+
+const check = (
+  times: { alternativeCheckInTime: string; alternativeCheckOutTime: string },
+  dates = { in: "2026-11-30", out: "2026-12-02" },
+) =>
+  validateAlternativeTimes(
+    times,
+    {
+      alternativeCheckInDatetime: compose(dates.in, times.alternativeCheckInTime),
+      alternativeCheckOutDatetime: compose(dates.out, times.alternativeCheckOutTime),
+    },
+    BOOKED,
+    NOW,
+  );
+
+describe("validateAlternativeTimes", () => {
+  it("accepts both fields empty — recording no alternative is legal", () => {
+    expect(check({ alternativeCheckInTime: "", alternativeCheckOutTime: "" })).toBeNull();
   });
 
-/** The first issue's message, which is the i18n key the form renders. */
-function firstMessage(
-  result: ReturnType<ReturnType<typeof createAlternativeDatesSchema>["safeParse"]>,
-) {
-  return result.success ? null : result.error.issues[0].message;
-}
-
-describe("the alternative-date rules", () => {
-  it("accepts a complete, future-dated, correctly ordered pair", () => {
-    const result = schema().safeParse({
-      alternativeCheckInDatetime: FUTURE,
-      alternativeCheckOutDatetime: FUTURE_LATER,
-    });
-
-    expect(result.success).toBe(true);
+  it("accepts a lone check-in and a lone check-out", () => {
+    expect(check({ alternativeCheckInTime: "16:00", alternativeCheckOutTime: "" })).toBeNull();
+    expect(check({ alternativeCheckInTime: "", alternativeCheckOutTime: "12:00" })).toBeNull();
   });
 
-  it("accepts the empty case, because clearing the fields is how an alternative is removed", () => {
-    const result = schema().safeParse({
-      alternativeCheckInDatetime: "",
-      alternativeCheckOutDatetime: "",
-    });
-
-    expect(result.success).toBe(true);
+  it("accepts a complete, ordered, in-window pair", () => {
+    expect(check({ alternativeCheckInTime: "16:00", alternativeCheckOutTime: "12:00" })).toBeNull();
   });
 
-  it("rejects a past check-in with the future rule's key", () => {
-    const result = schema().safeParse({
-      alternativeCheckInDatetime: PAST,
-      alternativeCheckOutDatetime: FUTURE_LATER,
-    });
-
-    expect(result.success).toBe(false);
-    expect(firstMessage(result)).toBe(
-      ALTERNATIVE_DATE_MESSAGE_KEYS.altCheckInFuture,
+  it("D6: refuses a check-in more than 8 hours after the booked check-in", () => {
+    // Booked 15:00 on the 30th, so the cap is 23:00 the same day. Composing with the
+    // 30th keeps the instant inside the day — 23:59 is past the cap.
+    expect(check({ alternativeCheckInTime: "23:59", alternativeCheckOutTime: "" })).toBe(
+      "altCheckInTooLate",
     );
   });
 
-  it("rejects a past check-out with the future rule's key", () => {
-    const result = schema().safeParse({
-      alternativeCheckInDatetime: FUTURE,
-      alternativeCheckOutDatetime: PAST,
-    });
-
-    expect(result.success).toBe(false);
-    expect(firstMessage(result)).toBe(
-      ALTERNATIVE_DATE_MESSAGE_KEYS.altCheckOutFuture,
+  it("D6: refuses a check-out more than 8 hours after the booked check-out", () => {
+    // Booked 11:00 on the 2nd, so the cap is 19:00. 20:00 is past it.
+    expect(check({ alternativeCheckInTime: "", alternativeCheckOutTime: "20:00" })).toBe(
+      "altCheckOutTooLate",
     );
   });
 
-  it("rejects a check-out at or before the check-in, pinned to the check-out field", () => {
-    for (const checkOut of [FUTURE, "2098-12-31T10:00"]) {
-      const result = schema().safeParse({
-        alternativeCheckInDatetime: FUTURE,
-        alternativeCheckOutDatetime: checkOut,
-      });
-
-      expect(result.success, checkOut).toBe(false);
-      expect(result.success ? [] : result.error.issues.map((i) => i.path.join("."))).toEqual([
-        "alternativeCheckOutDatetime",
-      ]);
-    }
+  it("refuses a pair whose composed instants invert", () => {
+    // Both instants sit inside their own 8h cap, so the ordering rule is the first one
+    // that can fire: the check-in moves to 14:00 and the check-out to 12:00 on the SAME
+    // booked day, which is backwards.
+    expect(
+      check({ alternativeCheckInTime: "14:00", alternativeCheckOutTime: "12:00" }, { in: "2026-11-30", out: "2026-11-30" }),
+    ).toBe("altCheckOutAfterAltCheckIn");
   });
 
-  it("accepts a lone field, because an incomplete pair cannot be ordered", () => {
+  it("treats an uncomposable time as a field failure, not a pass", () => {
+    // An unparseable date is not "future": it must fail, the same rule isFutureDatetime
+    // enforces for the helpers this module already had.
     expect(
-      schema().safeParse({
-        alternativeCheckInDatetime: FUTURE,
-        alternativeCheckOutDatetime: "",
-      }).success,
-    ).toBe(true);
+      validateAlternativeTimes(
+        { alternativeCheckInTime: "16:00", alternativeCheckOutTime: "" },
+        { alternativeCheckInDatetime: null, alternativeCheckOutDatetime: null },
+        BOOKED,
+        NOW,
+      ),
+    ).toBe("altCheckInFuture");
+  });
+});
 
-    expect(
-      schema().safeParse({
-        alternativeCheckInDatetime: "",
-        alternativeCheckOutDatetime: FUTURE_LATER,
-      }).success,
-    ).toBe(true);
+describe("latestAlternativeTimeOfDay", () => {
+  it("returns the HH:MM of the cap, for the input's max attribute", () => {
+    const max = latestAlternativeTimeOfDay(BOOKED.checkInDatetime);
+
+    expect(max).toMatch(/^\d{2}:\d{2}$/);
+    // 15:00 booked + 8h = 23:00 local, whatever the machine's zone.
+    expect(max).toBe("23:00");
+  });
+
+  it("returns null when there is no usable baseline", () => {
+    expect(latestAlternativeTimeOfDay(null)).toBeNull();
+    expect(latestAlternativeTimeOfDay("not-a-date")).toBeNull();
   });
 });
 
@@ -148,75 +149,6 @@ describe("the datetime-local conversion round-trips the instant", () => {
     expect(fromDatetimeLocalValue("")).toBeNull();
     expect(fromDatetimeLocalValue(undefined)).toBeNull();
     expect(fromDatetimeLocalValue("not-a-date")).toBeNull();
-  });
-});
-
-describe("the 8h lateness cap (prep §8)", () => {
-  it("accepts an alternative exactly 8h after the booked time", () => {
-    const result = schema().safeParse({
-      alternativeCheckInDatetime: "2099-01-01T12:00",
-      alternativeCheckOutDatetime: "2099-01-05T12:00",
-    });
-
-    expect(result.success).toBe(true);
-  });
-
-  it("rejects a check-in more than 8h late, pinned to the check-in field", () => {
-    const result = schema().safeParse({
-      alternativeCheckInDatetime: "2099-01-01T12:01",
-      alternativeCheckOutDatetime: "",
-    });
-
-    expect(result.success).toBe(false);
-    expect(result.success ? [] : result.error.issues.map((i) => i.path.join("."))).toEqual([
-      "alternativeCheckInDatetime",
-    ]);
-    expect(firstMessage(result)).toBe(
-      ALTERNATIVE_DATE_MESSAGE_KEYS.altCheckInTooLate,
-    );
-  });
-
-  it("rejects a check-out more than 8h late, pinned to the check-out field", () => {
-    const result = schema().safeParse({
-      alternativeCheckInDatetime: "",
-      alternativeCheckOutDatetime: "2099-01-05T12:01",
-    });
-
-    expect(result.success).toBe(false);
-    expect(firstMessage(result)).toBe(
-      ALTERNATIVE_DATE_MESSAGE_KEYS.altCheckOutTooLate,
-    );
-  });
-
-  it("bounds each field against its OWN booked time, not the other's", () => {
-    // 2099-01-03T12:00 is far past the check-in's cap and well inside the check-out's.
-    expect(
-      schema().safeParse({
-        alternativeCheckInDatetime: "",
-        alternativeCheckOutDatetime: "2099-01-03T12:00",
-      }).success,
-    ).toBe(true);
-  });
-
-  it("imposes no cap when the booked time is missing or corrupt", () => {
-    const unbounded = createAlternativeDatesSchema({
-      checkInDatetime: null,
-      checkOutDatetime: "not-a-date",
-    });
-
-    expect(
-      unbounded.safeParse({
-        alternativeCheckInDatetime: "2099-06-01T10:00",
-        alternativeCheckOutDatetime: "",
-      }).success,
-    ).toBe(true);
-  });
-
-  it("reports the future rule, not the cap, for a date that is merely in the past", () => {
-    expect(firstMessage(schema().safeParse({
-      alternativeCheckInDatetime: PAST,
-      alternativeCheckOutDatetime: "",
-    }))).toBe(ALTERNATIVE_DATE_MESSAGE_KEYS.altCheckInFuture);
   });
 });
 

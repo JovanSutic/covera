@@ -25,6 +25,12 @@ export interface DataTableProps<T> {
    * callers pass nothing and are untouched.
    */
   onRowClick?: (row: T) => void;
+  /**
+   * D25/D26: optional and additive. When given, the returned class is appended to the
+   * row's own transition classes. The three existing callers pass nothing and are
+   * untouched — the same additive shape `onRowClick` above already uses.
+   */
+  rowClassName?: (row: T) => string;
 }
 export interface TabItem {
   id: string;

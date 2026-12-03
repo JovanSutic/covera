@@ -23,7 +23,8 @@
     "copyButton": "Nachricht kopieren",
     "toastCopySuccess": "Gastnachricht in die Zwischenablage kopiert!",
     "toastCopyError": "Nachricht konnte nicht kopiert werden",
-    "messageTemplate": "Hallo {{guestName}}! Wir möchten, dass Ihr Aufenthalt völlig sorgenfrei verläuft. Nehmen Sie sich bitte 2 Minuten Zeit, um die Fotos anzusehen, die wir vor Ihrer Ankunft vom Apartment gemacht haben, und melden Sie, was nicht in Ordnung aussieht:\n\n{{guestInspectionUrl}}\n\nVielen Dank und genießen Sie Ihren Aufenthalt!"
+    "messageTemplate": "Hallo {{guestName}}! Wir möchten, dass Ihr Aufenthalt völlig sorgenfrei verläuft. Nehmen Sie sich bitte 2 Minuten Zeit, um die Fotos anzusehen, die wir vor Ihrer Ankunft vom Apartment gemacht haben, und melden Sie, was nicht in Ordnung aussieht:\n\n{{guestInspectionUrl}}\n\nVielen Dank und genießen Sie Ihren Aufenthalt!",
+    "languageLabel": "Sprache der Nachricht"
   },
   "inlineCamera": {
     "title": "Nehmen Sie ein Verifizierungsfoto auf",
@@ -115,7 +116,9 @@
       "address": "Straßenadresse",
       "externalId": "Externe Referenz-ID (optional)",
       "owner": "Zugewiesener Eigentümer",
-      "location": "Standort"
+      "location": "Standort",
+      "checkInTime": "Check-in-Zeit",
+      "checkOutTime": "Check-out-Zeit"
     },
     "placeholders": {
       "name": "Luxussuite in der Innenstadt",
@@ -135,32 +138,21 @@
     "validation": {
       "guestNameRequired": "Der Name des Gastes ist erforderlich",
       "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-      "checkInRequired": "Datum und Uhrzeit des Check-ins sind erforderlich",
-      "checkInFuture": "Die Check-in-Zeit muss in der Zukunft liegen",
-      "checkOutRequired": "Datum und Uhrzeit des Check-outs sind erforderlich",
-      "checkOutFuture": "Die Check-out-Zeit muss in der Zukunft liegen",
-      "altCheckInFuture": "Die alternative Check-in-Zeit muss in der Zukunft liegen",
-      "altCheckOutFuture": "Die alternative Check-out-Zeit muss in der Zukunft liegen",
-      "checkOutAfterCheckIn": "Das Check-out-Datum muss unbedingt nach dem Check-in-Datum liegen",
-      "altCheckOutAfterAltCheckIn": "Das alternative Check-out-Datum muss unbedingt nach dem alternativen Check-in-Datum liegen"
+      "checkInRequired": "Das Check-in-Datum ist erforderlich",
+      "checkOutRequired": "Das Check-out-Datum ist erforderlich",
+      "apartmentTimesMissing": "Für diese Unterkunft sind keine Check-in- und Check-out-Zeiten festgelegt. Bitte legen Sie sie fest, bevor Sie eine Reservierung erstellen."
     },
     "labels": {
       "guestName": "Gastname",
       "guestEmail": "Gast-E-Mail (optional)",
       "platformReservationId": "Plattformreservierungs-ID (optional)",
-      "checkInDatetime": "Check-in-Datum und -Uhrzeit",
-      "checkOutDatetime": "Datum und Uhrzeit des Check-outs",
-      "alternativeCheckInDatetime": "Alternativer Check-in (optional)",
-      "alternativeCheckOutDatetime": "Alternativer Check-out (optional)"
+      "checkInDate": "Check-in-Datum",
+      "checkOutDate": "Check-out-Datum"
     },
     "placeholders": {
       "guestName": "John Doe...",
       "guestEmail": "john.doe@example.com",
       "platformReservationId": "HM12345678, AIRBNB-XYZ..."
-    },
-    "toggleAlternativeDates": {
-      "show": "+ Alternative An- oder Abreise?",
-      "hide": "- Alternativtermine entfernen"
     },
     "button": {
       "submit": "Reservierung erstellen",
@@ -269,7 +261,8 @@
         "used": "Verwendet",
         "revoked": "Widerrufen",
         "expired": "Abgelaufen"
-      }
+      },
+      "languageLabel": "Sprache des Links"
     },
     "other": {
       "title": "Andere",
@@ -580,5 +573,31 @@
       "title": "Dieser Link ist nicht gültig",
       "subtitle": "Er ist möglicherweise abgelaufen oder wurde widerrufen. Bitten Sie den Gastgeber, einen neuen zu senden."
     }
+  },
+  "apartmentForm": {
+    "validation": {
+      "checkInTimeInvalid": "Geben Sie eine gültige Check-in-Zeit ein (HH:MM)",
+      "checkOutTimeInvalid": "Geben Sie eine gültige Check-out-Zeit ein (HH:MM)"
+    }
+  },
+  "editApartmentForm": {
+    "title": "Wohnung bearbeiten",
+    "button": {
+      "submit": "Änderungen speichern",
+      "submitting": "Wird gespeichert..."
+    },
+    "toast": {
+      "success": "Wohnung erfolgreich aktualisiert!",
+      "error": "Beim Aktualisieren der Wohnung ist ein Fehler aufgetreten."
+    }
+  },
+  "claimEvidenceExport": {
+    "button": "Nachweise herunterladen",
+    "preparing": "Archiv wird vorbereitet...",
+    "needsPhotos": "Fügen Sie mindestens ein Foto hinzu, um die Nachweise herunterzuladen.",
+    "toast": {
+      "success": "Archiv mit Nachweisen heruntergeladen."
+    },
+    "error": "Die Nachweise konnten nicht heruntergeladen werden."
   }
 }

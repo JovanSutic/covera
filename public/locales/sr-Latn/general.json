@@ -10,6 +10,9 @@
       "invalidLinkError": "Veza za poziv je nevažeća ili nedostaje.",
       "goToLogin": "Idite na Prijava",
       "verifyingDetails": "Provera detalja pozivnice..."
+    },
+    "forgot": {
+      "title": "Resetujte lozinku"
     }
   },
   "errorPage": {
@@ -79,7 +82,7 @@
     "pagination": {
       "showing": "Prikazuje se od",
       "to": "do",
-      "of": "of",
+      "of": "od",
       "results": "rezultati",
       "perPage": "{{size}} / stranica",
       "previous": "Prethodni",
@@ -100,21 +103,30 @@
   },
   "common": {
     "noReferencePhoto": "Još nije otpremljena referentna fotografija",
-    "loadingImage": "Učitavanje slike... Tap zo/ split>",
-    "tapToZoom": "Kreiraj stan",
-    "closeZoom": "Kreiraj novi stan"
+    "loadingImage": "Učitavanje slike...",
+    "tapToZoom": "Dodirnite da uvećate",
+    "closeZoom": "Zatvorite uvećanje"
   },
   "apartments": {
     "createButton": "Nijedan stan nije pronađen u bazi podataka sistema.",
-    "createDrawerTitle": "Create New Apartment",
-    "emptyMessage": "No apartments found in the system database.",
+    "createDrawerTitle": "Kreiraj novi stan",
+    "emptyMessage": "Nijedan stan nije pronađen u bazi podataka sistema.",
     "columns": {
       "name": "Naziv stana",
       "address": "Adresa",
       "location": "Lokacija",
       "hostOwner": "Host / Vlasnik",
       "externalId": "Eksterni ID",
-      "createdDate": "Datum kreiranja"
+      "createdDate": "Datum kreiranja",
+      "actions": "Radnje"
+    }
+  },
+  "apartmentsSection": {
+    "editDrawerTitle": "Uredi stan"
+  },
+  "editApartmentForm": {
+    "actions": {
+      "edit": "Uredi"
     }
   },
   "users": {
@@ -149,12 +161,12 @@
       "firstNameRequired": "Ime je potrebno",
       "lastNameRequired": "Prezime je potrebno",
       "invalidEmail": "Prezime je potrebno",
-      "emailRequired": "Nevažeća adresa e-pošte/potrebna je valjana adresa e-pošte>",
+      "emailRequired": "Adresa e-pošte je obavezna",
       "invalidRole": "Ime"
     },
     "labels": {
       "firstName": "Prezime",
-      "lastName": "Last Name",
+      "lastName": "Prezime",
       "email": "Adresa e-pošte",
       "role": "Uloga pristupa sistemu"
     },
@@ -165,7 +177,7 @@
     },
     "roles": {
       "guest": "Gost",
-      "host": "Host",
+      "host": "Domaćin",
       "admin": "Administrator"
     },
     "button": {
@@ -198,7 +210,8 @@
     },
     "messages": {
       "welcomeBack": "Dobrodošli nazad!"
-    }
+    },
+    "forgotPassword": "Zaboravili ste lozinku?"
   },
   "passUpdateForm": {
     "validation": {
@@ -222,6 +235,27 @@
     "toast": {
       "success": "Lozinka je uspešno ažurirana!",
       "error": "Došlo je do greške pri ažuriranju lozinke."
+    }
+  },
+  "forgotPasswordForm": {
+    "title": "Resetujte lozinku",
+    "description": "Unesite e-adresu sa kojom ste se registrovali i poslaćemo vam vezu za izbor nove lozinke.",
+    "labels": {
+      "email": "E-adresa"
+    },
+    "button": {
+      "submit": "Pošalji vezu za resetovanje",
+      "submitting": "Slanje..."
+    },
+    "sent": {
+      "title": "Proverite svoju e-poštu",
+      "description": "Ako nalog postoji za tu adresu, veza za resetovanje lozinke je na putu."
+    },
+    "error": "Nismo mogli da pošaljemo vezu za resetovanje. Pokušajte ponovo za koji trenutak.",
+    "backToLogin": "Nazad na prijavu",
+    "validation": {
+      "emailRequired": "E-adresa je potrebna",
+      "emailInvalid": "Nevažeća e-adresa"
     }
   }
 }

@@ -68,6 +68,14 @@ export const appPaths = definePaths({
   root: { pattern: "/", requires: ["public"], params: {} },
   login: { pattern: "/login", requires: ["isAnonymous"], params: {} },
   updatePassword: { pattern: "/update-password", requires: ["public"], params: {} },
+  // D10 (pre-launch prep): the recovery request. `isAnonymous` for the same reason /login
+  // carries it — a signed-in visitor has no password to recover, and offering the form
+  // would be a second way to reach a session they already have.
+  forgotPassword: {
+    pattern: "/forgot-password",
+    requires: ["isAnonymous"],
+    params: {},
+  },
   inspection: {
     pattern: "/inspection/:id",
     requires: ["public"],

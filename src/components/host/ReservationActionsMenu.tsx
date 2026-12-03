@@ -1,10 +1,12 @@
 import { Link as LinkIcon, MoreVertical, Trash2 } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/Popover";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { GuestInspectionMessage } from "./GuestInspectionMessage";
 import { inspectionGuestUrl } from "@/lib/helpers/inspectionGuestUrl";
+import { SUPPORTED_LANGS, type AppLang } from "@/lib/router/lang";
 import { useReservationActions } from "@/hooks/useReservationActions";
 import type { ReservationRow } from "@/types/component.types";
 
@@ -43,7 +45,15 @@ export function ReservationActionsMenu({
   reservation,
   apartmentId,
 }: ReservationActionsMenuProps) {
-  const { t } = useTranslation("host");
+  const { t, i18n } = useTranslation("host");
+
+  // D31/D32: this popover's OWN guest-language state, independent of the cleaner link's control
+  // and of `GuestInspectionSection`'s. It starts at the page's language, resolved the way
+  // `Header` resolves it.
+  const currentLang: AppLang = SUPPORTED_LANGS.includes(i18n.language as AppLang)
+    ? (i18n.language as AppLang)
+    : "en";
+  const [guestLang, setGuestLang] = useState<AppLang>(currentLang);
 
   const { rules, deleteMutation } = useReservationActions({
     reservation,
@@ -96,12 +106,18 @@ export function ReservationActionsMenu({
                     message, or the fact that this stay has no inspection to point at. */}
                 <PopoverContent align="left">
                   {inspection ? (
+                    // D29/D31/D34: the guest's language is this popover's own state; the
+                    // message text and the link are both rendered in it, while the rest of the
+                    // menu stays in the host's UI language.
                     <GuestInspectionMessage
                       guestName={reservation.guestName}
                       guestInspectionUrl={inspectionGuestUrl({
                         inspectionId: inspection.id,
                         origin: window.location.origin,
+                        lang: guestLang,
                       })}
+                      lang={guestLang}
+                      onLangChange={setGuestLang}
                     />
                   ) : (
                     <p className="w-64 text-xs text-gray-500 dark:text-gray-400">

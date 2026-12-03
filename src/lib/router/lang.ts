@@ -14,6 +14,22 @@ export const SUPPORTED_LANGS = ["en", "de", "tr", "sr-Latn"] as const;
 
 export type AppLang = (typeof SUPPORTED_LANGS)[number];
 
+/**
+ * D33 (pre-launch prep): the switcher's options, in ONE place.
+ *
+ * The list of codes already lived here as `SUPPORTED_LANGS`; the LABELS lived in
+ * `Header.tsx`, which is how a third copy was about to appear when the share surfaces
+ * needed the same control. Labels are part of the language list, not part of the header.
+ *
+ * `AppLang` and `SUPPORTED_LANGS` are unchanged, so nothing that already imports them moves.
+ */
+export const LANGUAGE_OPTIONS: readonly { code: AppLang; label: string }[] = [
+  { code: "en", label: "EN" },
+  { code: "de", label: "DE" },
+  { code: "tr", label: "TR" },
+  { code: "sr-Latn", label: "SR" },
+];
+
 export function withLang(path: string, lang: string): string {
   if (lang === "en" || !SUPPORTED_LANGS.includes(lang as AppLang)) return path;
 

@@ -42,7 +42,9 @@ export function ExpandableImage({
         {/* Loading Skeleton */}
         {isLoading && (
           <div className="absolute inset-0 z-10 bg-gray-200/80 dark:bg-gray-700/80 animate-pulse flex items-center justify-center">
-            <span className="sr-only">{t("common.loadingImage")}</span>
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
+              {t("common.loadingImage")}
+            </span>
           </div>
         )}
 
