@@ -588,5 +588,14 @@
       "title": "This link is not valid",
       "subtitle": "It may have expired or been revoked. Ask the host to send a new one."
     }
+  },
+  "claimEvidenceExport": {
+    "button": "Download evidence",
+    "preparing": "Preparing archive...",
+    "needsPhotos": "Add at least one photo to download the evidence.",
+    "toast": {
+      "success": "Evidence archive downloaded."
+    },
+    "error": "Could not download the evidence."
   }
 }

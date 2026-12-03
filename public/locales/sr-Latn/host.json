@@ -588,5 +588,14 @@
       "success": "Stan je uspješno ažuriran!",
       "error": "Došlo je do greške pri ažuriranju stana."
     }
+  },
+  "claimEvidenceExport": {
+    "button": "Preuzmi dokaze",
+    "preparing": "Arhiva se priprema...",
+    "needsPhotos": "Dodajte najmanje jednu fotografiju da biste preuzeli dokaze.",
+    "toast": {
+      "success": "Arhiva sa dokazima je preuzeta."
+    },
+    "error": "Dokazi nisu mogli biti preuzeti."
   }
 }

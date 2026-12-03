@@ -588,5 +588,14 @@
       "success": "Wohnung erfolgreich aktualisiert!",
       "error": "Beim Aktualisieren der Wohnung ist ein Fehler aufgetreten."
     }
+  },
+  "claimEvidenceExport": {
+    "button": "Nachweise herunterladen",
+    "preparing": "Archiv wird vorbereitet...",
+    "needsPhotos": "Fügen Sie mindestens ein Foto hinzu, um die Nachweise herunterzuladen.",
+    "toast": {
+      "success": "Archiv mit Nachweisen heruntergeladen."
+    },
+    "error": "Die Nachweise konnten nicht heruntergeladen werden."
   }
 }

@@ -588,5 +588,14 @@
       "success": "Daire başarıyla güncellendi!",
       "error": "Daire güncellenirken bir hata oluştu."
     }
+  },
+  "claimEvidenceExport": {
+    "button": "Kanıtları indir",
+    "preparing": "Arşiv hazırlanıyor...",
+    "needsPhotos": "Kanıtları indirmek için en az bir fotoğraf ekleyin.",
+    "toast": {
+      "success": "Kanıt arşivi indirildi."
+    },
+    "error": "Kanıtlar indirilemedi."
   }
 }
