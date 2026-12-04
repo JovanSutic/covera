@@ -176,6 +176,7 @@
       "revokeError": "Could not revoke the link",
       "expiresHint": "This link expires automatically. Send it only to the person who needs it.",
       "listError": "Could not load the access links for this reservation.",
+      "olderLinks": "Older links ({{count}})",
       "state": {
         "active": "Active",
         "used": "Used",
@@ -407,6 +408,8 @@
       "replacementRetailQuote": "Replacement retail quote",
       "handymanInvoice": "Handyman invoice",
       "policeReport": "Police report",
+      "additionalSlot": "Additional photo {{index}}",
+      "optionalBadge": "Optional",
       "captureFor": "Add {{view}}",
       "retakeFor": "Retake {{view}}",
       "remove": "Remove this photo",

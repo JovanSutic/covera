@@ -8,8 +8,17 @@ interface LanguageSelectProps {
   value: AppLang;
   /** The caller re-derives the link/message it owns. */
   onChange: (lang: AppLang) => void;
-  /** The `t()` key for the control's label, so each surface names it its own way. */
+  /**
+   * The `t()` key that NAMES the control. With `inline` it is the control's title
+   * and accessible name; without, it is the floating label rendered in the field.
+   */
   labelKey: string;
+  /**
+   * D4 (this plan): drop the in-field label so the control is 38px like the
+   * buttons beside it, and render the label outside instead. The share cards on
+   * the reservation page use this; form fields do not.
+   */
+  inline?: boolean;
   className?: string;
 }
 
@@ -28,6 +37,7 @@ export function LanguageSelect({
   value,
   onChange,
   labelKey,
+  inline = false,
   className,
 }: LanguageSelectProps) {
   const { t } = useTranslation("host");
@@ -35,6 +45,7 @@ export function LanguageSelect({
   return (
     <CustomSelect
       label={t(labelKey)}
+      inline={inline}
       value={value}
       onChange={(event) => onChange(event.target.value as AppLang)}
       options={LANGUAGE_OPTIONS.map((lang) => ({

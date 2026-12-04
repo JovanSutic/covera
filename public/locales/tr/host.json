@@ -256,6 +256,7 @@
       "revokeError": "Bağlantı iptal edilemedi",
       "expiresHint": "Bu bağlantının süresi otomatik olarak dolar. Yalnızca ihtiyacı olan kişiye gönderin.",
       "listError": "Bu rezervasyonun erişim bağlantıları yüklenemedi.",
+      "olderLinks": "Eski bağlantılar ({{count}})",
       "state": {
         "active": "Aktif",
         "used": "Kullanıldı",
@@ -390,6 +391,8 @@
       "replacementRetailQuote": "Yedek perakende fiyat teklifi",
       "handymanInvoice": "Tamirci faturası",
       "policeReport": "Polis raporu",
+      "additionalSlot": "Ek fotoğraf {{index}}",
+      "optionalBadge": "İsteğe bağlı",
       "captureFor": "Ekle {{view}}",
       "retakeFor": "Tekrar çek {{view}}",
       "remove": "Bu fotoğrafı kaldır",

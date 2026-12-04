@@ -9,6 +9,7 @@ import { ActionButton } from "@/components/shared/ActionButton";
 import { LanguageSelect } from "@/components/shared/LanguageSelect";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { StatusChip } from "@/components/shared/StatusChip";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import {
   specialAccessListQueryKey,
   useSpecialAccessList,
@@ -25,6 +26,7 @@ import {
   grantState,
   grantStateLabelKey,
   isRevocable,
+  latestGrant,
   type GrantState,
 } from "@/lib/helpers/specialAccessState";
 import { SUPPORTED_LANGS, type AppLang } from "@/lib/router/lang";
@@ -99,6 +101,10 @@ export function ReservationLinksSection({
   const queryClient = useQueryClient();
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  // Refinement item 1 (this plan): the caption is desktop-only. `useIsMobile` is
+  // false under jsdom (no `matchMedia`), so every existing test keeps the caption.
+  const isMobile = useIsMobile();
+
   // D32: the link's language starts at the page's current language — resolved the way
   // `Header` resolves it (`i18n.language` narrowed to `AppLang`, falling back to `en`) — so a
   // host who never touches the control gets today's behaviour exactly. It is this section's
@@ -111,6 +117,11 @@ export function ReservationLinksSection({
   const listQuery = useSpecialAccessList(reservationId);
 
   const grants = listQuery.data ?? [];
+
+  // D14 (this plan): the card shows ONE link — the newest — at every width. The API lists
+  // grants `createdAt DESC`, but the choice is made here rather than trusted: see the
+  // helper's own note on why one comparison beats depending on the service's ordering.
+  const latest = latestGrant(grants);
 
   const invalidateList = () => {
     // D6: the new grant appears because this read is refetched, not because the
@@ -179,6 +190,13 @@ export function ReservationLinksSection({
 
   const specialAccessLabel = t("reservationPage.links.grantSpecialAccess");
 
+  // D15/D17 (this plan): the newest link's own state and its in-flight revoke. Both are
+  // null-safe because `latest` is undefined exactly when the list is empty — the branch
+  // below renders nothing then, and the newest row reads neither.
+  const state = latest ? grantState(latest, now) : null;
+  const revokingLatest =
+    revokeMutation.isPending && revokeMutation.variables === latest?.accessId;
+
   return (
     <SectionCard title={t("reservationPage.links.title")}>
       {/* Button 4 (D18). The cleaner collects the PRE-reservation state, so its window is
@@ -217,90 +235,167 @@ export function ReservationLinksSection({
         </div>
       )}
 
-      {!listQuery.isLoading && !listQuery.isError && grants.length > 0 && (
+      {!listQuery.isLoading && !listQuery.isError && latest && state && (
         <>
           <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
             {t("reservationPage.links.expiresHint")}
           </p>
 
-          {/* D29/D32: the cleaner's link is sent in the chosen language. One control, one
-              recipient (D31) — the guest's link has its own, elsewhere. */}
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <LanguageSelect
-              labelKey="reservationPage.links.languageLabel"
-              value={linkLang}
-              onChange={setLinkLang}
-              className="w-40"
-            />
+          {/* D16 (this plan): the link is the FIRST thing in the row and takes the
+              whole width below `md`; the controls wrap to the next line there and
+              share the row above it. The break is pure CSS — `w-full` on the first
+              child of a `flex-wrap` row IS the line break, so no breakpoint hook is
+              needed and jsdom's missing `matchMedia` stays out of this file. */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="w-full min-w-0 md:flex-1">
+              <input
+                readOnly
+                value={accessLinkUrl({
+                  apartmentId,
+                  reservationId,
+                  accessId: latest.accessId,
+                  origin: window.location.origin,
+                  lang: linkLang,
+                })}
+                aria-label={t("reservationPage.links.label")}
+                onFocus={(event) => event.currentTarget.select()}
+                className="w-full rounded-lg border border-gray-200 bg-gray-50 px-2 py-1 text-xs text-gray-600 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-400"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {/* D17 (this plan): the state is stated only when it is NOT active. An
+                  active link is the expected case and its chip is noise; expired (and
+                  revoked/used, which are equally final) is the case the host must see. */}
+              {state !== "active" && (
+                <StatusChip tone={GRANT_TONES[state]} label={t(grantStateLabelKey(state))} />
+              )}
+
+              <ActionButton
+                variant={copiedId === latest.accessId ? "neutral" : "info"}
+                size="sm"
+                icon={
+                  copiedId === latest.accessId ? (
+                    <Check className="h-3.5 w-3.5 shrink-0" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5 shrink-0" />
+                  )
+                }
+                label={
+                  copiedId === latest.accessId
+                    ? t("reservationPage.links.copied")
+                    : t("reservationPage.links.copy")
+                }
+                onClick={() => copyLink(latest.accessId)}
+              />
+
+              {/* D6: only an active grant is worth revoking — the rest are already
+                  dead, and a revoke button on them would promise nothing. */}
+              {isRevocable(state) && (
+                <ActionButton
+                  variant="danger"
+                  size="sm"
+                  icon={<Trash2 className="h-3.5 w-3.5 shrink-0" />}
+                  label={
+                    revokingLatest
+                      ? t("reservationPage.links.revoking")
+                      : t("reservationPage.links.revoke")
+                  }
+                  loading={revokingLatest}
+                  disabled={revokeMutation.isPending}
+                  onClick={() => revokeMutation.mutate(latest.accessId)}
+                />
+              )}
+
+              {!isMobile && (
+                <span className="text-xs text-gray-500 dark:text-gray-400">
+                  {t("reservationPage.links.languageLabel")}
+                </span>
+              )}
+              <LanguageSelect
+                inline
+                labelKey="reservationPage.links.languageLabel"
+                value={linkLang}
+                onChange={setLinkLang}
+                className="w-24"
+              />
+            </div>
           </div>
 
-          <ul className="mt-3 space-y-3">
-            {grants.map((grant) => {
-              const state = grantState(grant, now);
-              const revoking =
-                revokeMutation.isPending &&
-                revokeMutation.variables === grant.accessId;
+          {grants.length > 1 && (
+            <details className="mt-3">
+              <summary className="cursor-pointer text-xs text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                {t("reservationPage.links.olderLinks", { count: grants.length - 1 })}
+              </summary>
+              <ul className="mt-3 space-y-3">
+                {(latest ? grants.filter((grant) => grant.id !== latest.id) : []).map((grant) => {
+                  const state = grantState(grant, now);
+                  const revoking =
+                    revokeMutation.isPending &&
+                    revokeMutation.variables === grant.accessId;
 
-              return (
-                <li key={grant.id} className="flex flex-wrap items-center gap-2">
-                  <input
-                    readOnly
-                    value={accessLinkUrl({
-                      apartmentId,
-                      reservationId,
-                      accessId: grant.accessId,
-                      origin: window.location.origin,
-                      lang: linkLang,
-                    })}
-                    aria-label={t("reservationPage.links.label")}
-                    onFocus={(event) => event.currentTarget.select()}
-                    className="min-w-0 flex-1 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1 text-xs text-gray-600 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-400"
-                  />
+                  return (
+                    <li key={grant.id} className="flex flex-wrap items-center gap-2">
+                      <input
+                        readOnly
+                        value={accessLinkUrl({
+                          apartmentId,
+                          reservationId,
+                          accessId: grant.accessId,
+                          origin: window.location.origin,
+                          lang: linkLang,
+                        })}
+                        aria-label={t("reservationPage.links.label")}
+                        onFocus={(event) => event.currentTarget.select()}
+                        className="min-w-0 flex-1 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1 text-xs text-gray-600 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-400"
+                      />
 
-                  <StatusChip
-                    tone={GRANT_TONES[state]}
-                    label={t(grantStateLabelKey(state))}
-                  />
+                      <StatusChip
+                        tone={GRANT_TONES[state]}
+                        label={t(grantStateLabelKey(state))}
+                      />
 
-                  <ActionButton
-                    variant={copiedId === grant.accessId ? "neutral" : "info"}
-                    size="sm"
-                    icon={
-                      copiedId === grant.accessId ? (
-                        <Check className="h-3.5 w-3.5 shrink-0" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5 shrink-0" />
-                      )
-                    }
-                    label={
-                      copiedId === grant.accessId
-                        ? t("reservationPage.links.copied")
-                        : t("reservationPage.links.copy")
-                    }
-                    onClick={() => copyLink(grant.accessId)}
-                  />
+                      <ActionButton
+                        variant={copiedId === grant.accessId ? "neutral" : "info"}
+                        size="sm"
+                        icon={
+                          copiedId === grant.accessId ? (
+                            <Check className="h-3.5 w-3.5 shrink-0" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5 shrink-0" />
+                          )
+                        }
+                        label={
+                          copiedId === grant.accessId
+                            ? t("reservationPage.links.copied")
+                            : t("reservationPage.links.copy")
+                        }
+                        onClick={() => copyLink(grant.accessId)}
+                      />
 
-                  {/* D6: only an active grant is worth revoking — the rest are already
-                      dead, and a revoke button on them would promise nothing. */}
-                  {isRevocable(state) && (
-                    <ActionButton
-                      variant="danger"
-                      size="sm"
-                      icon={<Trash2 className="h-3.5 w-3.5 shrink-0" />}
-                      label={
-                        revoking
-                          ? t("reservationPage.links.revoking")
-                          : t("reservationPage.links.revoke")
-                      }
-                      loading={revoking}
-                      disabled={revokeMutation.isPending}
-                      onClick={() => revokeMutation.mutate(grant.accessId)}
-                    />
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+                      {/* D6: only an active grant is worth revoking — the rest are already
+                          dead, and a revoke button on them would promise nothing. */}
+                      {isRevocable(state) && (
+                        <ActionButton
+                          variant="danger"
+                          size="sm"
+                          icon={<Trash2 className="h-3.5 w-3.5 shrink-0" />}
+                          label={
+                            revoking
+                              ? t("reservationPage.links.revoking")
+                              : t("reservationPage.links.revoke")
+                          }
+                          loading={revoking}
+                          disabled={revokeMutation.isPending}
+                          onClick={() => revokeMutation.mutate(grant.accessId)}
+                        />
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          )}
         </>
       )}
     </SectionCard>

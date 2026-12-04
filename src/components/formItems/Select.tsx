@@ -25,6 +25,15 @@ export interface CustomSelectProps extends Omit<
   containerClassName?: string;
   value?: string;
   defaultValue?: string; // Add explicit defaultValue definition
+  /**
+   * D4 (this plan): render the label as a caller-owned label OUTSIDE the field,
+   * instead of the floating one inside it. The title attribute still names the
+   * control, so dropping the visible label never costs the accessible name.
+   *
+   * Defaults to `false`, so the form fields that rely on the floating label are
+   * unchanged.
+   */
+  inline?: boolean;
 }
 
 const CustomSelect = forwardRef<HTMLSelectElement, CustomSelectProps>(
@@ -35,6 +44,7 @@ const CustomSelect = forwardRef<HTMLSelectElement, CustomSelectProps>(
       error,
       className,
       containerClassName,
+      inline = false,
       onChange,
       value,
       defaultValue,
@@ -194,11 +204,12 @@ const CustomSelect = forwardRef<HTMLSelectElement, CustomSelectProps>(
             aria-haspopup="listbox"
             aria-expanded={isOpen}
             aria-controls={`${activeId}-listbox`}
+            title={props.title ?? label}
             disabled={disabled}
             onKeyDown={handleKeyDown}
             className={cn(
               "flex w-full flex-col justify-center border-0 bg-transparent px-3 text-left text-base text-black outline-none pr-10 select-none cursor-pointer",
-              label ? "min-h-[56px] pb-2 pt-6" : "min-h-[38px] py-2",
+              label && !inline ? "min-h-[56px] pb-2 pt-6" : "min-h-[38px] py-2",
               className,
             )}
           >
@@ -211,7 +222,7 @@ const CustomSelect = forwardRef<HTMLSelectElement, CustomSelectProps>(
             )}
           </button>
 
-          {label && (
+          {label && !inline && (
             <label
               htmlFor={activeId}
               className={cn(

@@ -37,3 +37,35 @@ export function grantStateLabelKey(state: GrantState): string {
 export function isRevocable(state: GrantState): boolean {
   return state === "active";
 }
+
+/**
+ * D14 (this plan): the most recently created grant, or `undefined` for none.
+ *
+ * The API's list arrives ordered `createdAt DESC` (`specialAccessService.listByReservation`),
+ * but the order is the SERVICE's detail and the card's correctness must not hang
+ * on it: one comparison is cheaper than a silent behaviour change the day the
+ * ordering moves.
+ *
+ * An unparseable `createdAt` never wins — it compares as oldest rather than as
+ * `NaN`, which would make every comparison false and the answer depend on the
+ * array's order. Same direction as `grantState`'s expiry check: a corrupt
+ * timestamp must not be able to promote a link.
+ *
+ * A TIE keeps the earlier array element, which for the API's own ordering is the
+ * newer row.
+ */
+export function latestGrant(
+  grants: readonly SpecialAccess[],
+): SpecialAccess | undefined {
+  return grants.reduce<SpecialAccess | undefined>((latest, grant) => {
+    if (!latest) return grant;
+
+    return createdAtMs(grant) > createdAtMs(latest) ? grant : latest;
+  }, undefined);
+}
+
+function createdAtMs(grant: SpecialAccess): number {
+  const parsed = Date.parse(grant.createdAt);
+
+  return Number.isFinite(parsed) ? parsed : Number.NEGATIVE_INFINITY;
+}
