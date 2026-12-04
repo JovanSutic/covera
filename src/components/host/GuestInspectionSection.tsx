@@ -12,6 +12,7 @@ import { SectionCard } from "@/components/shared/SectionCard";
 import { StatusChip } from "@/components/shared/StatusChip";
 import Typography from "@/components/Typography";
 import { useLoadedLanguage } from "@/hooks/useLoadedLanguage";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import type { Inspection } from "@/api/generated/requests/types.gen";
 import { createInspection } from "@/lib/api/inspections";
 import { reservationQueryKey } from "@/lib/api/queries/reservation";
@@ -88,6 +89,9 @@ export function GuestInspectionSection({
     ? (i18n.language as AppLang)
     : "en";
   const [guestLang, setGuestLang] = useState<AppLang>(currentLang);
+
+  // Refinement item 1 (this plan): the caption is desktop-only (D1/D2).
+  const isMobile = useIsMobile();
 
   // D1 (this plan): `lng` alone does not translate — the chosen language's bundle has to be
   // fetched first, or `t` resolves the template through `fallbackLng` and the textarea stays in
@@ -197,9 +201,11 @@ export function GuestInspectionSection({
               // the label is rendered here, beside it (D4). No new translation key: this is the
               // same sentence the field label carried.
               <div className="flex items-center gap-2">
-                <span className="text-xs text-gray-500 dark:text-gray-400">
-                  {t("guestInspectionMessage.languageLabel")}
-                </span>
+                {!isMobile && (
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                    {t("guestInspectionMessage.languageLabel")}
+                  </span>
+                )}
                 <LanguageSelect
                   inline
                   labelKey="guestInspectionMessage.languageLabel"

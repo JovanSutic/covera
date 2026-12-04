@@ -9,6 +9,7 @@ import { ActionButton } from "@/components/shared/ActionButton";
 import { LanguageSelect } from "@/components/shared/LanguageSelect";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { StatusChip } from "@/components/shared/StatusChip";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import {
   specialAccessListQueryKey,
   useSpecialAccessList,
@@ -99,6 +100,10 @@ export function ReservationLinksSection({
   const { t, i18n } = useTranslation("host");
   const queryClient = useQueryClient();
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  // Refinement item 1 (this plan): the caption is desktop-only. `useIsMobile` is
+  // false under jsdom (no `matchMedia`), so every existing test keeps the caption.
+  const isMobile = useIsMobile();
 
   // D32: the link's language starts at the page's current language — resolved the way
   // `Header` resolves it (`i18n.language` narrowed to `AppLang`, falling back to `en`) — so a
@@ -302,9 +307,11 @@ export function ReservationLinksSection({
                 />
               )}
 
-              <span className="text-xs text-gray-500 dark:text-gray-400">
-                {t("reservationPage.links.languageLabel")}
-              </span>
+              {!isMobile && (
+                <span className="text-xs text-gray-500 dark:text-gray-400">
+                  {t("reservationPage.links.languageLabel")}
+                </span>
+              )}
               <LanguageSelect
                 inline
                 labelKey="reservationPage.links.languageLabel"
