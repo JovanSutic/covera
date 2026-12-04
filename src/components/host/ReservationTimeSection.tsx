@@ -18,6 +18,7 @@ import {
 } from "@/lib/helpers/stayTimes";
 import {
   ALTERNATIVE_DATE_MESSAGE_KEYS,
+  ALTERNATIVE_FAILURE_FIELD,
   latestAlternativeTimeOfDay,
   validateAlternativeTimes,
 } from "@/lib/validations/reservationDates";
@@ -167,11 +168,7 @@ export function ReservationTimeSection({
     });
 
     if (failure) {
-      // The pair rule is reported against the check-out, the field the host can act on.
-      const field =
-        failure === "altCheckInFuture" || failure === "altCheckInTooLate"
-          ? "alternativeCheckInTime"
-          : "alternativeCheckOutTime";
+      const field = ALTERNATIVE_FAILURE_FIELD[failure];
 
       setError(field, {
         type: "validate",

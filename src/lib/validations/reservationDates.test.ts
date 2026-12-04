@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  ALTERNATIVE_FAILURE_FIELD,
+  earliestAlternativeTimeOfDay,
   latestAlternativeTimeOfDay,
   validateAlternativeTimes,
   fromDatetimeLocalValue,
   isAfterDatetime,
-  isFutureDatetime,
   latestAlternativeLocalValue,
   toDatetimeLocalValue,
 } from "./reservationDates";
@@ -15,8 +16,11 @@ const FUTURE_LATER = "2099-01-05T10:00";
 /** Booked time chosen so the pre-existing fixtures stay legal. */
 const BOOKED_IN = "2099-01-01T04:00";
 
-// A fixed "now" so the future rule is deterministic. The booked stay is 30 Nov 2026.
-const NOW = new Date("2026-11-29T10:00:00").getTime();
+/**
+ * A booked stay, written in LOCAL wall-clock time: in 30 Nov 2026 15:00, out 2 Dec 2026
+ * 11:00. `toISOString()` fixes the instant, and every bound below is measured in local time
+ * through `toDatetimeLocalValue`, so these expectations hold in any zone.
+ */
 const BOOKED = {
   checkInDatetime: new Date("2026-11-30T15:00:00").toISOString(),
   checkOutDatetime: new Date("2026-12-02T11:00:00").toISOString(),
@@ -36,7 +40,6 @@ const check = (
       alternativeCheckOutDatetime: compose(dates.out, times.alternativeCheckOutTime),
     },
     BOOKED,
-    NOW,
   );
 
 describe("validateAlternativeTimes", () => {
@@ -53,51 +56,92 @@ describe("validateAlternativeTimes", () => {
     expect(check({ alternativeCheckInTime: "16:00", alternativeCheckOutTime: "12:00" })).toBeNull();
   });
 
-  it("D6: refuses a check-in more than 8 hours after the booked check-in", () => {
-    // Booked 15:00 on the 30th, so the cap is 23:00 the same day. Composing with the
-    // 30th keeps the instant inside the day — 23:59 is past the cap.
-    expect(check({ alternativeCheckInTime: "23:59", alternativeCheckOutTime: "" })).toBe(
+  it("D1: accepts a check-in at the booked minute — the arrival already happened", () => {
+    // The late-arrival case this feature exists for: booked 15:00, the guest walked in at
+    // 15:00 and the host records exactly that. The floor is inclusive.
+    expect(check({ alternativeCheckInTime: "15:00", alternativeCheckOutTime: "" })).toBeNull();
+  });
+
+  it("D1: no longer refuses a check-in that is already in the past", () => {
+    // The rule this feature DELETES. 30 Nov 2026 is long past the machine's own clock, and
+    // the value is still accepted, because the floor and not the clock is the rule.
+    expect(check({ alternativeCheckInTime: "15:30", alternativeCheckOutTime: "" })).toBeNull();
+  });
+
+  it("D2: refuses a check-in before the booked check-in", () => {
+    expect(check({ alternativeCheckInTime: "14:59", alternativeCheckOutTime: "" })).toBe(
+      "altCheckInTooEarly",
+    );
+  });
+
+  it("D2: refuses a check-in more than 8 hours after the booked check-in", () => {
+    // Booked 15:00 on the 30th, so the ceiling is 23:00 the same day.
+    expect(check({ alternativeCheckInTime: "23:01", alternativeCheckOutTime: "" })).toBe(
       "altCheckInTooLate",
     );
   });
 
-  it("D6: refuses a check-out more than 8 hours after the booked check-out", () => {
-    // Booked 11:00 on the 2nd, so the cap is 19:00. 20:00 is past it.
-    expect(check({ alternativeCheckInTime: "", alternativeCheckOutTime: "20:00" })).toBe(
+  it("D2: accepts a check-in exactly at the 8-hour ceiling", () => {
+    expect(check({ alternativeCheckInTime: "23:00", alternativeCheckOutTime: "" })).toBeNull();
+  });
+
+  it("D2: refuses a check-out more than 2 hours after the booked check-out", () => {
+    // Booked 11:00 on the 2nd, so the ceiling is 13:00 — and the old 8-hour bound would
+    // have allowed 13:01, which is the whole point of the narrower one.
+    expect(check({ alternativeCheckInTime: "", alternativeCheckOutTime: "13:01" })).toBe(
       "altCheckOutTooLate",
     );
   });
 
+  it("D2: accepts a check-out exactly at the 2-hour ceiling", () => {
+    expect(check({ alternativeCheckInTime: "", alternativeCheckOutTime: "13:00" })).toBeNull();
+  });
+
   it("refuses a pair whose composed instants invert", () => {
-    // Both instants sit inside their own 8h cap, so the ordering rule is the first one
-    // that can fire: the check-in moves to 14:00 and the check-out to 12:00 on the SAME
-    // booked day, which is backwards.
+    // Both instants sit inside their own ceiling, so the ordering rule is the first that can
+    // fire: on the same booked day the check-in moves to 16:00 and the check-out to 15:30.
     expect(
-      check({ alternativeCheckInTime: "14:00", alternativeCheckOutTime: "12:00" }, { in: "2026-11-30", out: "2026-11-30" }),
+      check(
+        { alternativeCheckInTime: "16:00", alternativeCheckOutTime: "15:30" },
+        { in: "2026-11-30", out: "2026-11-30" },
+      ),
     ).toBe("altCheckOutAfterAltCheckIn");
   });
 
   it("treats an uncomposable time as a field failure, not a pass", () => {
-    // An unparseable date is not "future": it must fail, the same rule isFutureDatetime
-    // enforces for the helpers this module already had.
     expect(
       validateAlternativeTimes(
         { alternativeCheckInTime: "16:00", alternativeCheckOutTime: "" },
         { alternativeCheckInDatetime: null, alternativeCheckOutDatetime: null },
         BOOKED,
-        NOW,
       ),
-    ).toBe("altCheckInFuture");
+    ).toBe("altCheckInInvalid");
+  });
+});
+
+describe("ALTERNATIVE_FAILURE_FIELD", () => {
+  it("routes every failure to the field the host can act on", () => {
+    expect(ALTERNATIVE_FAILURE_FIELD.altCheckInInvalid).toBe("alternativeCheckInTime");
+    expect(ALTERNATIVE_FAILURE_FIELD.altCheckInTooEarly).toBe("alternativeCheckInTime");
+    expect(ALTERNATIVE_FAILURE_FIELD.altCheckInTooLate).toBe("alternativeCheckInTime");
+    expect(ALTERNATIVE_FAILURE_FIELD.altCheckOutInvalid).toBe("alternativeCheckOutTime");
+    expect(ALTERNATIVE_FAILURE_FIELD.altCheckOutTooLate).toBe("alternativeCheckOutTime");
+    expect(ALTERNATIVE_FAILURE_FIELD.altCheckOutAfterAltCheckIn).toBe("alternativeCheckOutTime");
   });
 });
 
 describe("latestAlternativeTimeOfDay", () => {
-  it("returns the HH:MM of the cap, for the input's max attribute", () => {
+  it("returns the HH:MM of the 8-hour check-in ceiling by default", () => {
     const max = latestAlternativeTimeOfDay(BOOKED.checkInDatetime);
 
     expect(max).toMatch(/^\d{2}:\d{2}$/);
     // 15:00 booked + 8h = 23:00 local, whatever the machine's zone.
     expect(max).toBe("23:00");
+  });
+
+  it("takes a narrower ceiling for the check-out", () => {
+    // 11:00 booked + 2h = 13:00 local.
+    expect(latestAlternativeTimeOfDay(BOOKED.checkOutDatetime, 2)).toBe("13:00");
   });
 
   it("returns null when there is no usable baseline", () => {
@@ -106,17 +150,20 @@ describe("latestAlternativeTimeOfDay", () => {
   });
 });
 
-describe("the two datetime predicates", () => {
-  it("isFutureDatetime rejects an unparseable value rather than passing it", () => {
-    const now = Date.now();
-
-    expect(isFutureDatetime("2099-01-01T10:00", now)).toBe(true);
-    expect(isFutureDatetime("2020-01-01T10:00", now)).toBe(false);
-    expect(isFutureDatetime("not-a-date", now)).toBe(false);
-    expect(isFutureDatetime("", now)).toBe(false);
+describe("earliestAlternativeTimeOfDay", () => {
+  it("returns the HH:MM of the booked instant, for the input's min attribute", () => {
+    expect(earliestAlternativeTimeOfDay(BOOKED.checkInDatetime)).toBe("15:00");
   });
 
-  it("isAfterDatetime is strict, and false for anything unparseable", () => {
+  it("returns null when there is no usable baseline", () => {
+    expect(earliestAlternativeTimeOfDay(null)).toBeNull();
+    expect(earliestAlternativeTimeOfDay(undefined)).toBeNull();
+    expect(earliestAlternativeTimeOfDay("not-a-date")).toBeNull();
+  });
+});
+
+describe("isAfterDatetime", () => {
+  it("is strict, and false for anything unparseable", () => {
     expect(isAfterDatetime(FUTURE_LATER, FUTURE)).toBe(true);
     expect(isAfterDatetime(FUTURE, FUTURE)).toBe(false);
     expect(isAfterDatetime(FUTURE, FUTURE_LATER)).toBe(false);
