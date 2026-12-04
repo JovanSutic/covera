@@ -1,28 +1,38 @@
 /**
  * D12: the rules for the two alternative date fields, extracted from
- * `CreateReservationForm`'s schema so the reservation page's inline editor and the
- * create form cannot disagree. The strings are i18n KEYS, resolved by the caller's
- * `t()` — the same convention `CreateReservationForm` already uses (its messages
- * are `"createReservationForm.validation.*"` literals).
+ * `CreateReservationForm`'s schema so the reservation page's editor and the
+ * create form cannot disagree. The strings are i18n KEYS, resolved by the
+ * caller's `t()` — the same convention `CreateReservationForm` already uses (its
+ * messages are `"createReservationForm.validation.*"` literals).
  *
  * Keys live under `reservationPage.validation.*` because the reservation page is
  * the surface that renders them.
+ *
+ * D1 (pre-homepage-prep): the bounds ARE the rule, and there are exactly three — the
+ * check-in sits between the booked check-in and eight hours later, the check-out ends no
+ * more than two hours after the booked check-out, and a complete pair must be ordered. The
+ * "both alternatives must be in the future" rule this module used to carry is GONE: it made
+ * the case the feature exists for unrepresentable, because the host who needs to record a
+ * late arrival is by definition past the booked check-in. What keeps the value meaningful is
+ * the floor and the ceilings; what keeps the editor timely is `canEdit` in the page (D7).
  */
 export const ALTERNATIVE_DATE_MESSAGE_KEYS = {
-  altCheckInFuture: "reservationPage.validation.altCheckInFuture",
-  altCheckOutFuture: "reservationPage.validation.altCheckOutFuture",
-  altCheckOutAfterAltCheckIn:
-    "reservationPage.validation.altCheckOutAfterAltCheckIn",
-  checkInFuture: "reservationPage.validation.checkInFuture",
+  altCheckInInvalid: "reservationPage.validation.altCheckInInvalid",
+  altCheckOutInvalid: "reservationPage.validation.altCheckOutInvalid",
+  altCheckInTooEarly: "reservationPage.validation.altCheckInTooEarly",
   altCheckInTooLate: "reservationPage.validation.altCheckInTooLate",
   altCheckOutTooLate: "reservationPage.validation.altCheckOutTooLate",
+  altCheckOutAfterAltCheckIn:
+    "reservationPage.validation.altCheckOutAfterAltCheckIn",
 } as const;
 
-export function isFutureDatetime(value: string, now = Date.now()): boolean {
-  const parsed = new Date(value).getTime();
-  // An unparseable date is NOT "future": it must fail, not pass silently.
-  return Number.isFinite(parsed) && parsed > now;
-}
+/** D2: how far PAST the booked check-in an alternative check-in may move the arrival. */
+export const ALTERNATIVE_MAX_LATENESS_HOURS = 8;
+
+/** D2: how far past the booked check-out an alternative check-out may move the departure. */
+export const ALTERNATIVE_MAX_OVERRUN_HOURS = 2;
+
+const HOUR_MS = 60 * 60 * 1000;
 
 export function isAfterDatetime(later: string, earlier: string): boolean {
   const laterMs = new Date(later).getTime();
@@ -33,23 +43,25 @@ export function isAfterDatetime(later: string, earlier: string): boolean {
   return laterMs > earlierMs;
 }
 
-/** D14: how far past the booked time an alternative may move a stay. */
-export const ALTERNATIVE_MAX_LATENESS_HOURS = 8;
-
 /**
- * D14: the cap, as an epoch-ms instant. Returns `null` when the booked value is missing or
+ * D2: the ceiling, as an epoch-ms instant. Returns `null` when the booked value is missing or
  * unparseable — an unknown baseline cannot produce a bound, and inventing one would either
  * block every alternative or permit every one.
+ *
+ * `maxHours` is a parameter because the two fields have different ceilings: eight hours for
+ * the arrival, two for the departure. Its default is the arrival's, so callers that only ever
+ * wanted the arrival's bound still read the same.
  */
 export function latestAlternativeTime(
   bookedDatetime: string | null | undefined,
+  maxHours = ALTERNATIVE_MAX_LATENESS_HOURS,
 ): number | null {
   if (!bookedDatetime) return null;
 
   const booked = new Date(bookedDatetime).getTime();
   if (!Number.isFinite(booked)) return null;
 
-  return booked + ALTERNATIVE_MAX_LATENESS_HOURS * 60 * 60 * 1000;
+  return booked + maxHours * HOUR_MS;
 }
 
 /**
@@ -59,11 +71,29 @@ export function latestAlternativeTime(
  */
 export function latestAlternativeLocalValue(
   bookedDatetime: string | null | undefined,
+  maxHours = ALTERNATIVE_MAX_LATENESS_HOURS,
 ): string | null {
-  const latest = latestAlternativeTime(bookedDatetime);
+  const latest = latestAlternativeTime(bookedDatetime, maxHours);
   if (latest === null) return null;
 
   return toDatetimeLocalValue(new Date(latest).toISOString());
+}
+
+/** `HH:MM` of the latest permitted instant, for the input's `max` attribute. */
+export function latestAlternativeTimeOfDay(
+  bookedDatetime: string | null | undefined,
+  maxHours = ALTERNATIVE_MAX_LATENESS_HOURS,
+): string | null {
+  const local = latestAlternativeLocalValue(bookedDatetime, maxHours);
+  return local ? local.slice(11, 16) : null;
+}
+
+/** `HH:MM` of the booked instant, for the input's `min` attribute (D11). */
+export function earliestAlternativeTimeOfDay(
+  bookedDatetime: string | null | undefined,
+): string | null {
+  const local = toDatetimeLocalValue(bookedDatetime);
+  return local ? local.slice(11, 16) : null;
 }
 
 /**
@@ -95,11 +125,30 @@ export interface AlternativeTimeContext {
 }
 
 export type AlternativeValidationFailure =
-  | "altCheckInFuture"
-  | "altCheckOutFuture"
+  | "altCheckInInvalid"
+  | "altCheckOutInvalid"
+  | "altCheckInTooEarly"
   | "altCheckInTooLate"
   | "altCheckOutTooLate"
   | "altCheckOutAfterAltCheckIn";
+
+/**
+ * D5: which input a failure belongs to. It lives here rather than as a ternary in the
+ * component because it is part of the rule — the check-in's failures are reported on the
+ * check-in field, and the pair rule is reported on the check-out, the field the host can act
+ * on once the arrival is fixed.
+ */
+export const ALTERNATIVE_FAILURE_FIELD: Record<
+  AlternativeValidationFailure,
+  "alternativeCheckInTime" | "alternativeCheckOutTime"
+> = {
+  altCheckInInvalid: "alternativeCheckInTime",
+  altCheckInTooEarly: "alternativeCheckInTime",
+  altCheckInTooLate: "alternativeCheckInTime",
+  altCheckOutInvalid: "alternativeCheckOutTime",
+  altCheckOutTooLate: "alternativeCheckOutTime",
+  altCheckOutAfterAltCheckIn: "alternativeCheckOutTime",
+};
 
 /**
  * Pure: no zod, because the rules cross-reference the booked instants and a zod schema
@@ -107,7 +156,10 @@ export type AlternativeValidationFailure =
  * version memoised its resolver). Returns the FIRST failure, or `null` when valid.
  *
  * Only a COMPLETE pair can be ordered. One field alone is legal — a host may record a new
- * check-in now and the check-out later — which is the behaviour the previous schema had.
+ * check-in now and the check-out later — which is the behaviour the previous version had.
+ *
+ * D4: there is no `now` parameter. The clock is not part of any rule here any more; the
+ * caller decides when the editor is available at all (`canEdit`).
  */
 export function validateAlternativeTimes(
   values: AlternativeTimeValues,
@@ -116,26 +168,34 @@ export function validateAlternativeTimes(
     alternativeCheckOutDatetime: string | null;
   },
   context: AlternativeTimeContext,
-  now = Date.now(),
 ): AlternativeValidationFailure | null {
   const { alternativeCheckInDatetime, alternativeCheckOutDatetime } = composed;
 
   if (values.alternativeCheckInTime) {
-    if (alternativeCheckInDatetime === null) return "altCheckInFuture";
-    if (!isFutureDatetime(alternativeCheckInDatetime, now)) return "altCheckInFuture";
+    if (alternativeCheckInDatetime === null) return "altCheckInInvalid";
 
-    const cap = latestAlternativeTime(context.checkInDatetime);
-    if (cap !== null && new Date(alternativeCheckInDatetime).getTime() > cap) {
+    const booked = epochOrNull(context.checkInDatetime);
+    // An unparseable BOOKED instant cannot produce a bound, and a composed instant with no
+    // bound to check is not evidence of anything — report it rather than pass it.
+    if (booked === null) return "altCheckInInvalid";
+
+    const composedMs = new Date(alternativeCheckInDatetime).getTime();
+
+    if (composedMs < booked) return "altCheckInTooEarly";
+    if (composedMs > booked + ALTERNATIVE_MAX_LATENESS_HOURS * HOUR_MS) {
       return "altCheckInTooLate";
     }
   }
 
   if (values.alternativeCheckOutTime) {
-    if (alternativeCheckOutDatetime === null) return "altCheckOutFuture";
-    if (!isFutureDatetime(alternativeCheckOutDatetime, now)) return "altCheckOutFuture";
+    if (alternativeCheckOutDatetime === null) return "altCheckOutInvalid";
 
-    const cap = latestAlternativeTime(context.checkOutDatetime);
-    if (cap !== null && new Date(alternativeCheckOutDatetime).getTime() > cap) {
+    const booked = epochOrNull(context.checkOutDatetime);
+    if (booked === null) return "altCheckOutInvalid";
+
+    const composedMs = new Date(alternativeCheckOutDatetime).getTime();
+
+    if (composedMs > booked + ALTERNATIVE_MAX_OVERRUN_HOURS * HOUR_MS) {
       return "altCheckOutTooLate";
     }
   }
@@ -151,12 +211,13 @@ export function validateAlternativeTimes(
   return null;
 }
 
-/** `HH:MM` of the latest permitted instant, for the input's `max` attribute. */
-export function latestAlternativeTimeOfDay(
-  bookedDatetime: string | null | undefined,
-): string | null {
-  const local = latestAlternativeLocalValue(bookedDatetime);
-  return local ? local.slice(11, 16) : null;
+/** The epoch ms of a possibly-missing, possibly-corrupt instant; `null` when unusable. */
+function epochOrNull(value: string | null | undefined): number | null {
+  if (!value) return null;
+
+  const parsed = new Date(value).getTime();
+
+  return Number.isFinite(parsed) ? parsed : null;
 }
 
 /** `datetime-local` needs `YYYY-MM-DDTHH:mm` in LOCAL time, not an ISO instant. */

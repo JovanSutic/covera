@@ -1,0 +1,7 @@
+# Purpose
+This file is used to create execution plan that will solve the issues named below.
+
+# Issues
+1. There isn't anyway how the host can add alternative times for the reservation. So on the t/apartments/:id/reservations/:id page there is a Time section and there there are alternative times. This should give me an option to edit this. So add a button there which will say, something like add different times. host clicks that, a dialog opens, with selection of times for the check in and check out. The times shouldn't be before the check in for the alternative check in, and only 2 hours after checkout for the checkout. And user can only choose times. They will then align as date times when sent to the api. Also these alternative time change can then open few of the buttons, mainly the take photos one, because now the alternative time of checkin should count. The use case for this is on the late check in host can still board the guest and still gather the photo proofs.
+2. When you are trying to access some host or admin pages without the proper auth, you are now presented to the now allowed page and a button that is saying go home. But what I need is, when we are getting 401 then we need to provide the link to login page.
+3. On the login page we should provide some way the user can change the language, something very subtle.

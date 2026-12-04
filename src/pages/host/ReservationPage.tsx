@@ -201,9 +201,13 @@ export default function ReservationPage() {
           checkOutDatetime={reservation.checkOutDatetime}
           alternativeCheckInDatetime={reservation.alternativeCheckInDatetime}
           alternativeCheckOutDatetime={reservation.alternativeCheckOutDatetime}
-          // Editing is refused once the effective check-in has passed — the
-          // helper's own value, not a second derivation.
-          canEdit={proofWindow.checkInTime !== null && proofWindow.checkInTime > now}
+          // D7 (pre-homepage-prep): editing is refused once the STAY has ended, not once the
+          // effective check-in has passed. The case this feature exists for — a guest who
+          // arrived late, whose photo proofs still have to be collected — is exactly the
+          // moment after check-in, so the old bound locked the host out precisely when they
+          // needed it. `isPast` is the helper's own answer for the effective check-out, so
+          // the page still derives nothing itself.
+          canEdit={!proofWindow.isPast}
         />
 
         <SectionCard title={t("reservationPage.other.title")}>
