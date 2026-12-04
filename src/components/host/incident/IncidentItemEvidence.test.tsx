@@ -111,40 +111,48 @@ function renderPanel(
   );
 }
 
-describe("what the panel asks for", () => {
-  it("offers both damage views for a damage item", () => {
+describe("the slots", () => {
+  it("offers four slots for a damage item — its two views and two extras", () => {
     renderPanel(item({ type: "damage" }));
 
-    // The COUNT is the assertion, not the button's text. The label is
-    // `t("incidentPage.evidence.captureFor", { view: t(evidenceLabelKey(type)) })`, and
-    // `test-setup.ts`'s `t: (key) => key` takes one parameter — so under the mock BOTH
-    // buttons read exactly "incidentPage.evidence.captureFor" and the view's own name
-    // never reaches the DOM. A `getByText(/damagePhotoWide/)` here would fail against
-    // correct code. Two buttons for a damage item, one for a theft item, is the
-    // requirement this can actually see, and it is the requirement that matters.
-    expect(screen.getAllByRole("button", { name: "incidentPage.evidence.captureFor" })).toHaveLength(2);
+    // Four, and the number is the API's: `photoAllowance.max`. A fifth control
+    // would be a guaranteed `MAX_ITEM_PHOTOS_EXCEEDED`.
+    expect(
+      screen.getAllByRole("button", { name: "incidentPage.evidence.captureFor" }),
+    ).toHaveLength(4);
+    expect(
+      screen.getAllByText("incidentPage.evidence.additionalSlot"),
+    ).toHaveLength(2);
   });
 
-  it("offers exactly one view for a theft item", () => {
-    renderPanel(item({ type: "theft" }));
+  it("offers four slots for a theft item — its one view and three extras", () => {
+    renderPanel(item({ type: "theft", photoAllowance: { max: 4, required: 1, attached: 0, remaining: 4 } }));
 
-    expect(screen.getAllByRole("button", { name: "incidentPage.evidence.captureFor" })).toHaveLength(1);
+    expect(
+      screen.getAllByRole("button", { name: "incidentPage.evidence.captureFor" }),
+    ).toHaveLength(4);
+    expect(
+      screen.getAllByText("incidentPage.evidence.additionalSlot"),
+    ).toHaveLength(3);
   });
 
-  it("changes the label to a retake once a view has an active photo", () => {
+  it("fills a slot instead of offering a control for it", () => {
     renderPanel(
       item({
         type: "theft",
+        photoAllowance: { max: 4, required: 1, attached: 1, remaining: 3 },
         evidence: [photo("theft_empty_space_photo")],
       }),
     );
 
+    // The required view's slot holds the photo, so three slots remain empty.
     expect(
-      screen.getAllByRole("button", { name: "incidentPage.evidence.retakeFor" }),
-    ).toHaveLength(1);
+      screen.getAllByRole("button", { name: "incidentPage.evidence.captureFor" }),
+    ).toHaveLength(3);
+    // And the required slot is no longer labelled as an extra.
     expect(
-      screen.queryByRole("button", { name: "incidentPage.evidence.captureFor" }),
-    ).not.toBeInTheDocument();
+      screen.getAllByText("incidentPage.evidence.additionalSlot"),
+    ).toHaveLength(3);
   });
 
   it("does not treat a soft-deleted photo as collected", () => {
@@ -161,8 +169,8 @@ describe("what the panel asks for", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "incidentPage.evidence.captureFor" }),
-    ).toBeInTheDocument();
+      screen.getAllByRole("button", { name: "incidentPage.evidence.captureFor" }),
+    ).toHaveLength(4);
     expect(
       screen.queryByRole("button", { name: "incidentPage.evidence.retakeFor" }),
     ).not.toBeInTheDocument();
@@ -176,7 +184,7 @@ describe("what the panel asks for", () => {
     renderPanel(item({ type: "theft" }));
 
     expect(screen.getAllByRole("button", { name: /captureFor|retakeFor/ })).toHaveLength(
-      requiredPhotoTypes("theft").length,
+      item({ type: "theft" }).photoAllowance.max,
     );
     expect(requiredPhotoTypes("theft")).toEqual(["theft_empty_space_photo"]);
   });
@@ -226,6 +234,22 @@ describe("the captured photos", () => {
       );
     });
   });
+
+  it("labels every slot, the extras numbered within their own group", () => {
+    renderPanel(item({ evidence: [photo("damage_photo_wide")] }));
+
+    // The required slots carry their view's own name; the extras carry the
+    // numbered key. Under `test-setup.ts`'s one-argument `t`, both render as keys.
+    expect(
+      screen.getAllByText("incidentPage.evidence.damagePhotoWide"),
+    ).toHaveLength(1);
+    expect(
+      screen.getAllByText("incidentPage.evidence.damagePhotoCloseup"),
+    ).toHaveLength(1);
+    expect(
+      screen.getAllByText("incidentPage.evidence.optionalBadge"),
+    ).toHaveLength(2);
+  });
 });
 
 describe("the capture seam", () => {
@@ -247,7 +271,14 @@ describe("the capture seam", () => {
 
     renderPanel(item({ type: "theft" }), renderCapture);
 
-    await userEvent.click(screen.getByRole("button", { name: "capture-theft_empty_space_photo" }));
+    // D6: an extra is filed under an EXISTING type, so the optional slots offer the
+    // same type as the required one. That is the decision, not an oversight.
+    // Asserted on the RENDER, before the click's re-render calls the seam again.
+    expect(renderCapture).toHaveBeenCalledTimes(4);
+
+    await userEvent.click(
+      screen.getAllByRole("button", { name: "capture-theft_empty_space_photo" })[0],
+    );
 
     await waitFor(() => {
       expect(uploadIncidentEvidence).toHaveBeenCalledTimes(1);

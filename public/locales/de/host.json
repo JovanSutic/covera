@@ -256,6 +256,7 @@
       "revokeError": "Link konnte nicht widerrufen werden",
       "expiresHint": "Dieser Link läuft automatisch ab. Senden Sie ihn nur an die Person, die ihn braucht.",
       "listError": "Die Zugriffslinks für diese Reservierung konnten nicht geladen werden.",
+      "olderLinks": "Ältere Links ({{count}})",
       "state": {
         "active": "Aktiv",
         "used": "Verwendet",
@@ -390,6 +391,8 @@
       "replacementRetailQuote": "Ersatzangebot für den Einzelhandel",
       "handymanInvoice": "Handwerkerrechnung",
       "policeReport": "Polizeibericht",
+      "additionalSlot": "Zusätzliches Foto {{index}}",
+      "optionalBadge": "Freiwillig",
       "captureFor": "Hinzufügen {{view}}",
       "retakeFor": "Erneut aufnehmen {{view}}",
       "remove": "Dieses Foto entfernen",

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { grantState, grantStateLabelKey, isRevocable } from "./specialAccessState";
+import {
+  grantState,
+  grantStateLabelKey,
+  isRevocable,
+  latestGrant,
+} from "./specialAccessState";
 import type { SpecialAccess } from "@/api/generated/requests/types.gen";
 
 const NOW = Date.parse("2026-06-15T12:00:00.000Z");
@@ -76,5 +81,36 @@ describe("isRevocable", () => {
     expect(isRevocable("used")).toBe(false);
     expect(isRevocable("revoked")).toBe(false);
     expect(isRevocable("expired")).toBe(false);
+  });
+});
+
+describe("latestGrant", () => {
+  it("is undefined with no grants", () => {
+    expect(latestGrant([])).toBeUndefined();
+  });
+
+  it("picks the newest by createdAt, whatever order the list arrives in", () => {
+    const older = grant({ id: "older", createdAt: "2026-06-15T09:00:00.000Z" });
+    const newer = grant({ id: "newer", createdAt: "2026-06-15T11:00:00.000Z" });
+
+    // Asserted in BOTH orders: the answer must not depend on the API's sorting.
+    expect(latestGrant([older, newer])?.id).toBe("newer");
+    expect(latestGrant([newer, older])?.id).toBe("newer");
+  });
+
+  it("never promotes a grant whose createdAt cannot be parsed", () => {
+    const good = grant({ id: "good", createdAt: "2026-06-15T09:00:00.000Z" });
+    const corrupt = grant({ id: "corrupt", createdAt: "not-a-date" });
+
+    expect(latestGrant([corrupt, good])?.id).toBe("good");
+    // Corrupt FIRST as well, so the result cannot be explained by array order.
+    expect(latestGrant([good, corrupt])?.id).toBe("good");
+  });
+
+  it("keeps the earlier element on a tie", () => {
+    const first = grant({ id: "first", createdAt: "2026-06-15T09:00:00.000Z" });
+    const second = grant({ id: "second", createdAt: "2026-06-15T09:00:00.000Z" });
+
+    expect(latestGrant([first, second])?.id).toBe("first");
   });
 });

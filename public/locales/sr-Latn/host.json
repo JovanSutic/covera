@@ -256,6 +256,7 @@
       "revokeError": "Link nije mogao da se opozove",
       "expiresHint": "Ovaj link automatski ističe. Pošaljite ga samo osobi kojoj je potreban.",
       "listError": "Linkovi za pristup za ovu rezervaciju nisu mogli da se učitaju.",
+      "olderLinks": "Stariji linkovi ({{count}})",
       "state": {
         "active": "Aktivan",
         "used": "Iskorišćen",
@@ -390,6 +391,8 @@
       "replacementRetailQuote": "Policijski izveštaj",
       "handymanInvoice": "Račun majstora",
       "policeReport": "Policijski izveštaj",
+      "additionalSlot": "Dodatna fotografija {{index}}",
+      "optionalBadge": "Opciono",
       "captureFor": "Dodaj {{view}}",
       "retakeFor": "Ponovo snimi {{view}}",
       "remove": "Ukloni ovu fotografiju",
