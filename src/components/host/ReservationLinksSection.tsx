@@ -224,13 +224,19 @@ export function ReservationLinksSection({
           </p>
 
           {/* D29/D32: the cleaner's link is sent in the chosen language. One control, one
-              recipient (D31) — the guest's link has its own, elsewhere. */}
+              recipient (D31) — the guest's link has its own, elsewhere.
+              Prep item 2 (this plan): the label sits outside and the control is the compact
+              height, so it matches the copy/revoke buttons it shares a row with (D4). */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-xs text-gray-500 dark:text-gray-400">
+              {t("reservationPage.links.languageLabel")}
+            </span>
             <LanguageSelect
+              inline
               labelKey="reservationPage.links.languageLabel"
               value={linkLang}
               onChange={setLinkLang}
-              className="w-40"
+              className="w-24"
             />
           </div>
 

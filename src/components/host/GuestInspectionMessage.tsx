@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { LanguageSelect } from "@/components/shared/LanguageSelect";
+import { useLoadedLanguage } from "@/hooks/useLoadedLanguage";
 import type { AppLang } from "@/lib/router/lang";
 
 interface GuestInspectionMessageProps {
@@ -36,10 +37,15 @@ export function GuestInspectionMessage({
   const { t } = useTranslation("host");
   const [isCopying, setIsCopying] = useState(false);
 
+  // D1 (this plan): the popover has the same defect the section had — `lng` is honoured, but the
+  // chosen language's bundle was never fetched, so the textarea stayed English while the URL
+  // gained `?lang=`. One hook, so the popover and the page's section cannot disagree (D3).
+  const messageLang = useLoadedLanguage(lang);
+
   const guestMessage = t("guestInspectionMessage.messageTemplate", {
     guestName,
     guestInspectionUrl,
-    lng: lang,
+    lng: messageLang,
   });
 
   const handleCopyMessage = async () => {

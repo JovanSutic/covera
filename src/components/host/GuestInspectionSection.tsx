@@ -11,6 +11,7 @@ import { LanguageSelect } from "@/components/shared/LanguageSelect";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { StatusChip } from "@/components/shared/StatusChip";
 import Typography from "@/components/Typography";
+import { useLoadedLanguage } from "@/hooks/useLoadedLanguage";
 import type { Inspection } from "@/api/generated/requests/types.gen";
 import { createInspection } from "@/lib/api/inspections";
 import { reservationQueryKey } from "@/lib/api/queries/reservation";
@@ -87,6 +88,12 @@ export function GuestInspectionSection({
     ? (i18n.language as AppLang)
     : "en";
   const [guestLang, setGuestLang] = useState<AppLang>(currentLang);
+
+  // D1 (this plan): `lng` alone does not translate — the chosen language's bundle has to be
+  // fetched first, or `t` resolves the template through `fallbackLng` and the textarea stays in
+  // the UI's language while the link still gets `?lang=`. `undefined` until it is there, which is
+  // the fallback text for that frame and the correct thing to show.
+  const messageLang = useLoadedLanguage(guestLang);
 
   // D10: the inspection is read from the RESERVATION, so the reservation is what this write
   // invalidates — and the apartment's list too, because the table renders the same fact on
@@ -174,9 +181,10 @@ export function GuestInspectionSection({
                 lang: guestLang,
               }),
               // D34: the template itself is rendered in the GUEST's language, so the copied text
-              // is readable to them even when the host's UI is in another one (D35). Trial-checked
-              // against react-i18next: an explicit `lng` wins over the instance default.
-              lng: guestLang,
+              // is readable to them even when the host's UI is in another one (D35). The URL
+              // above keeps `guestLang` — the link is language-correct the moment it is minted,
+              // and waiting for a bundle to name the guest's language in a URL would be wrong.
+              lng: messageLang,
             })}
             copyLabel={t("guestInspectionMessage.copyButton")}
             copySuccess={t("guestInspectionMessage.toastCopySuccess")}
@@ -184,12 +192,22 @@ export function GuestInspectionSection({
             hint={t("reservationPage.guestMessage.hint")}
             rows={6}
             action={
-              <LanguageSelect
-                labelKey="guestInspectionMessage.languageLabel"
-                value={guestLang}
-                onChange={setGuestLang}
-                className="w-40"
-              />
+              // Prep item 2 (this plan): the control reads as one more control in the row
+              // rather than a 56px form field. `inline` drops the in-field floating label, so
+              // the label is rendered here, beside it (D4). No new translation key: this is the
+              // same sentence the field label carried.
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-gray-500 dark:text-gray-400">
+                  {t("guestInspectionMessage.languageLabel")}
+                </span>
+                <LanguageSelect
+                  inline
+                  labelKey="guestInspectionMessage.languageLabel"
+                  value={guestLang}
+                  onChange={setGuestLang}
+                  className="w-24"
+                />
+              </div>
             }
           />
         </div>

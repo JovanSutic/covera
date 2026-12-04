@@ -9,6 +9,15 @@ Repos: `C:\Users\Jovan\Desktop\bets\covera` (phases 2–7) and
 **Plan budget:** ≤ 150K characters and ≤ 4,000 lines in total · ≤ 400 lines per phase file (hard stop
 1,000) · ≤ 130 lines of verbatim code in a logic phase · ≤ 250 lines in any one block.
 
+**Accepted as written, 2026-12-04.** The operator reviewed the plan and approved two things a future
+reader might otherwise try to "fix":
+
+1. **p1, p2, p5 and p7 exceed the 130-line verbatim-code guideline** (202 / 180 / 246 / 245) because
+   each carries its test file verbatim, which the skill's test rule requires. Directory total and
+   largest block are both inside their limits. **Do not split them to satisfy the guideline.**
+2. **Phase 6 removes the "Retake" affordance** (D9) — a filled slot is replaced by removing it.
+   Approved, including `incidentPage.evidence.retakeFor` becoming an unused key.
+
 **Gate:** `npm run gate` (= `tsc -b && eslint . --quiet && vitest run`) in whichever repo a phase
 touches. `covera-hono` runs its own `npm run gate`.
 
