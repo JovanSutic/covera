@@ -7,6 +7,7 @@ import { toast } from "sonner";
 
 import Input from "@/components/formItems/Input";
 import Button from "@/components/formItems/Button";
+import { Modal } from "@/components/Modal";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { patchReservationsById } from "@/api/generated/requests/services.gen";
 import { withAuth } from "@/lib/api/api";
@@ -19,6 +20,8 @@ import {
 import {
   ALTERNATIVE_DATE_MESSAGE_KEYS,
   ALTERNATIVE_FAILURE_FIELD,
+  ALTERNATIVE_MAX_OVERRUN_HOURS,
+  earliestAlternativeTimeOfDay,
   latestAlternativeTimeOfDay,
   validateAlternativeTimes,
 } from "@/lib/validations/reservationDates";
@@ -31,7 +34,7 @@ interface ReservationTimeSectionProps {
   checkOutDatetime: string;
   alternativeCheckInDatetime: string | null;
   alternativeCheckOutDatetime: string | null;
-  /** The page's answer: alternative dates are editable only before the effective check-in. */
+  /** The page's answer: the alternatives are editable until the stay ends (D7). */
   canEdit: boolean;
 }
 
@@ -51,10 +54,10 @@ function formatInstant(
 }
 
 /**
- * The Time section, with the alternative dates editable in place (D12). The page
+ * The Time section, with the alternative times edited in a dialog (D8). The page
  * passes `canEdit`; this component does not re-derive it — the effective check-in
  * is `getProofWindowState`'s business, and the page already has that answer
- * (invariant 9).
+ * (invariant 9). Nothing here computes a time window either: `canEdit` is a prop.
  */
 export function ReservationTimeSection({
   reservationId,
@@ -67,7 +70,7 @@ export function ReservationTimeSection({
 }: ReservationTimeSectionProps) {
   const { t } = useTranslation("host");
   const queryClient = useQueryClient();
-  const [isEditing, setIsEditing] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const emptyValues: AlternativeTimeValues = {
     alternativeCheckInTime: timeOfDayFrom(alternativeCheckInDatetime),
@@ -85,15 +88,10 @@ export function ReservationTimeSection({
     defaultValues: emptyValues,
   });
 
-  // Prep §8: "the values in the date input should also permit this as well" — `max` stops
-  // the picker offering a time the rules would reject.
-  const maxAlternativeCheckIn = latestAlternativeTimeOfDay(checkInDatetime);
-  const maxAlternativeCheckOut = latestAlternativeTimeOfDay(checkOutDatetime);
-
   // The reservation is the source of truth for the fields, so a refetch must not
-  // leave stale text behind. `isEditing` is deliberately NOT a dependency:
+  // leave stale text behind. The open flag is deliberately NOT a dependency:
   // including it would reset the form to the server values the moment the host
-  // opened the editor, discarding what they had typed.
+  // opened the dialog, discarding what they had typed.
   useEffect(() => {
     reset({
       alternativeCheckInTime: timeOfDayFrom(alternativeCheckInDatetime),
@@ -125,7 +123,8 @@ export function ReservationTimeSection({
     },
     onSuccess: () => {
       // Both keys: the list's row shows the effect of the effective dates, and the
-      // detail entry is what this page renders.
+      // detail entry is what this page renders. The second is what makes the
+      // take-photos control follow the new effective check-in.
       queryClient.invalidateQueries({
         queryKey: [...QUERY_ACTIONS.RESERVATIONS_GET_BY_APARTMENT, apartmentId],
       });
@@ -133,7 +132,7 @@ export function ReservationTimeSection({
         queryKey: [...QUERY_ACTIONS.RESERVATIONS_GET_ID, reservationId],
       });
       toast.success(t("reservationPage.time.toast.saveSuccess"));
-      setIsEditing(false);
+      setIsOpen(false);
     },
     onError: (error: any) => {
       toast.error(
@@ -168,9 +167,7 @@ export function ReservationTimeSection({
     });
 
     if (failure) {
-      const field = ALTERNATIVE_FAILURE_FIELD[failure];
-
-      setError(field, {
+      setError(ALTERNATIVE_FAILURE_FIELD[failure], {
         type: "validate",
         message: ALTERNATIVE_DATE_MESSAGE_KEYS[failure],
       });
@@ -179,6 +176,19 @@ export function ReservationTimeSection({
 
     saveMutation.mutate(composed);
   };
+
+  // D9: Escape and the backdrop both route through `onClose`, so both are CANCELS —
+  // closing never submits, and the server values are restored.
+  const closeDialog = () => {
+    if (saveMutation.isPending) return;
+
+    reset(emptyValues);
+    setIsOpen(false);
+  };
+
+  const hasAlternatives = Boolean(
+    alternativeCheckInDatetime || alternativeCheckOutDatetime,
+  );
 
   const fieldRow = (
     labelKey: string,
@@ -199,13 +209,17 @@ export function ReservationTimeSection({
     <SectionCard
       title={t("reservationPage.time.title")}
       action={
-        canEdit && !isEditing ? (
+        canEdit ? (
           <button
             type="button"
-            onClick={() => setIsEditing(true)}
+            onClick={() => setIsOpen(true)}
             className="text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 cursor-pointer"
           >
-            {t("reservationPage.time.editAlternatives")}
+            {t(
+              hasAlternatives
+                ? "reservationPage.time.editAlternatives"
+                : "reservationPage.time.addAlternatives",
+            )}
           </button>
         ) : undefined
       }
@@ -223,34 +237,63 @@ export function ReservationTimeSection({
         )}
       </dl>
 
-      {isEditing ? (
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="mt-5 pt-5 border-t border-gray-100 dark:border-gray-800 space-y-4"
-        >
+      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 pt-5 border-t border-gray-100 dark:border-gray-800">
+        {fieldRow(
+          "reservationPage.time.alternativeCheckIn",
+          alternativeCheckInDatetime,
+          "reservationPage.time.noAlternative",
+        )}
+        {fieldRow(
+          "reservationPage.time.alternativeCheckOut",
+          alternativeCheckOutDatetime,
+          "reservationPage.time.noAlternative",
+        )}
+      </dl>
+
+      <Modal
+        isOpen={isOpen}
+        onClose={closeDialog}
+        title={t("reservationPage.time.dialogTitle")}
+        size="md"
+        bodyClassName="p-6"
+      >
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          {t("reservationPage.time.dialogHint")}
+        </p>
+
+        <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label={t("reservationPage.time.alternativeCheckIn")}
               type="time"
+              min={earliestAlternativeTimeOfDay(checkInDatetime) ?? undefined}
+              max={latestAlternativeTimeOfDay(checkInDatetime) ?? undefined}
               error={
                 errors.alternativeCheckInTime?.message
                   ? t(errors.alternativeCheckInTime.message)
                   : undefined
               }
               {...register("alternativeCheckInTime")}
-              max={maxAlternativeCheckIn ?? undefined}
             />
 
+            {/* No `min`: the check-out is composed on the BOOKED check-out's date, a
+                different day from the check-in, so an `HH:MM` floor would be
+                meaningless — the pair rule is what holds the ordering (D3). */}
             <Input
               label={t("reservationPage.time.alternativeCheckOut")}
               type="time"
+              max={
+                latestAlternativeTimeOfDay(
+                  checkOutDatetime,
+                  ALTERNATIVE_MAX_OVERRUN_HOURS,
+                ) ?? undefined
+              }
               error={
                 errors.alternativeCheckOutTime?.message
                   ? t(errors.alternativeCheckOutTime.message)
                   : undefined
               }
               {...register("alternativeCheckOutTime")}
-              max={maxAlternativeCheckOut ?? undefined}
             />
           </div>
 
@@ -265,7 +308,7 @@ export function ReservationTimeSection({
               type="button"
               onClick={() => {
                 reset(emptyValues);
-                setIsEditing(false);
+                setIsOpen(false);
               }}
               disabled={saveMutation.isPending}
               className="text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 disabled:opacity-40 cursor-pointer transition-colors"
@@ -274,20 +317,7 @@ export function ReservationTimeSection({
             </button>
           </div>
         </form>
-      ) : (
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 pt-5 border-t border-gray-100 dark:border-gray-800">
-          {fieldRow(
-            "reservationPage.time.alternativeCheckIn",
-            alternativeCheckInDatetime,
-            "reservationPage.time.noAlternative",
-          )}
-          {fieldRow(
-            "reservationPage.time.alternativeCheckOut",
-            alternativeCheckOutDatetime,
-            "reservationPage.time.noAlternative",
-          )}
-        </dl>
-      )}
+      </Modal>
     </SectionCard>
   );
 }

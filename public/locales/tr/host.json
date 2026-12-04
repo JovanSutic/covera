@@ -174,12 +174,12 @@
   "reservationPage": {
     "title": "Rezervasyon",
     "validation": {
-      "altCheckInFuture": "Alternatif giriş gelecekte olmalıdır",
-      "altCheckOutFuture": "Alternatif çıkış gelecekte olmalıdır",
-      "altCheckOutAfterAltCheckIn": "Alternatif çıkış, alternatif girişten sonra olmalıdır",
-      "checkInFuture": "Giriş gelecekte olmalı",
-      "altCheckInTooLate": "Alternatif check-in işlemi, rezervasyon yapılan check-in işleminden en fazla 8 saat sonra yapılabilir.",
-      "altCheckOutTooLate": "Alternatif çıkış, rezervasyonu yapılan çıkıştan en fazla 8 saat sonra yapılabilir."
+      "altCheckInInvalid": "Geçerli bir alternatif giriş saati girin",
+      "altCheckOutInvalid": "Geçerli bir alternatif çıkış saati girin",
+      "altCheckInTooEarly": "Alternatif giriş, rezerve edilen girişten önce olamaz.",
+      "altCheckInTooLate": "Alternatif giriş, rezerve edilen girişten en fazla 8 saat sonra olabilir.",
+      "altCheckOutTooLate": "Alternatif çıkış, rezerve edilen çıkıştan en fazla 2 saat sonra olabilir.",
+      "altCheckOutAfterAltCheckIn": "Alternatif çıkış, alternatif girişten sonra olmalıdır."
     },
     "notAvailable": "—",
     "loading": "Rezervasyon yükleniyor…",
@@ -191,19 +191,22 @@
       "email": "Misafir e-postası"
     },
     "time": {
-      "title": "Saat",
+      "title": "Saatler",
       "checkIn": "Giriş",
       "checkOut": "Çıkış",
       "alternativeCheckIn": "Alternatif giriş",
       "alternativeCheckOut": "Alternatif çıkış",
-      "noAlternative": "Ayarlanmadı",
-      "editAlternatives": "Alternatif tarihleri ​​düzenle",
+      "noAlternative": "Belirlenmedi",
+      "addAlternatives": "Farklı saatler ekle",
+      "editAlternatives": "Farklı saatleri düzenle",
+      "dialogTitle": "Farklı giriş ve çıkış saatleri",
+      "dialogHint": "Rezerve edilen tarihler aynı kalır — bu saatler yalnızca o günlerdeki girişi ve çıkışı kaydırır.",
       "save": "Kaydet",
       "saving": "Kaydediliyor…",
-      "cancel": "İptal et",
+      "cancel": "İptal",
       "toast": {
-        "saveSuccess": "Alternatif tarihler güncellendi",
-        "saveError": "Alternatif tarihler güncellenemedi. Lütfen tekrar deneyin."
+        "saveSuccess": "Farklı saatler güncellendi",
+        "saveError": "Farklı saatler güncellenemedi. Lütfen tekrar deneyin."
       }
     },
     "proof": {

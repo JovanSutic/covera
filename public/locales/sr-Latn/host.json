@@ -174,12 +174,12 @@
   "reservationPage": {
     "title": "Rezervacija",
     "validation": {
-      "altCheckInFuture": "Alternativno prijavljivanje mora biti u budućnosti",
-      "altCheckOutFuture": "Alternativno odjavljivanje mora biti u budućnosti",
-      "altCheckOutAfterAltCheckIn": "Alternativno odjavljivanje mora biti nakon alternativnog prijavljivanja",
-      "checkInFuture": "Prijavljivanje mora biti u budućnosti",
-      "altCheckInTooLate": "Alternativno čekiranje može biti najviše 8 sati nakon rezervisanog dolaska.",
-      "altCheckOutTooLate": "Alternativno odjavljivanje može biti najviše 8 sati nakon rezervisanog odjavljivanja."
+      "altCheckInInvalid": "Unesite ispravno alternativno vreme prijave",
+      "altCheckOutInvalid": "Unesite ispravno alternativno vreme odjave",
+      "altCheckInTooEarly": "Alternativna prijava ne može biti pre rezervisane prijave.",
+      "altCheckInTooLate": "Alternativna prijava može biti najviše 8 sati posle rezervisane prijave.",
+      "altCheckOutTooLate": "Alternativna odjava može biti najviše 2 sata posle rezervisane odjave.",
+      "altCheckOutAfterAltCheckIn": "Alternativna odjava mora biti posle alternativne prijave."
     },
     "notAvailable": "—",
     "loading": "Učitavanje rezervacije…",
@@ -191,19 +191,22 @@
       "email": "E-pošta gosta"
     },
     "time": {
-      "title": "Vreme",
+      "title": "Vremena",
       "checkIn": "Prijava",
       "checkOut": "Odjava",
-      "alternativeCheckIn": "Alternativno prijavljivanje",
+      "alternativeCheckIn": "Alternativna prijava",
       "alternativeCheckOut": "Alternativna odjava",
-      "noAlternative": "Sačuvaj",
-      "editAlternatives": "Izmeni alternativne datume",
+      "noAlternative": "Nije podešeno",
+      "addAlternatives": "Dodaj druga vremena",
+      "editAlternatives": "Izmeni druga vremena",
+      "dialogTitle": "Drugačija vremena prijave i odjave",
+      "dialogHint": "Rezervisani datumi ostaju isti — ova vremena pomeraju samo dolazak i odlazak tog dana.",
       "save": "Sačuvaj",
       "saving": "Čuvanje…",
       "cancel": "Otkaži",
       "toast": {
-        "saveSuccess": "Ažurirani alternativni datumi",
-        "saveError": "Nije moguće ažurirati alternativne datume. Pokušajte ponovo."
+        "saveSuccess": "Druga vremena su ažurirana",
+        "saveError": "Druga vremena nije bilo moguće ažurirati. Pokušajte ponovo."
       }
     },
     "proof": {

@@ -73,12 +73,12 @@
   "reservationPage": {
     "title": "Reservation",
     "validation": {
-      "altCheckInFuture": "The alternative check-in must be in the future",
-      "altCheckOutFuture": "The alternative check-out must be in the future",
-      "altCheckOutAfterAltCheckIn": "The alternative check-out must be after the alternative check-in",
-      "checkInFuture": "Check-in must be in the future",
+      "altCheckInInvalid": "Enter a valid alternative check-in time",
+      "altCheckOutInvalid": "Enter a valid alternative check-out time",
+      "altCheckInTooEarly": "The alternative check-in cannot be before the booked check-in.",
       "altCheckInTooLate": "The alternative check-in can be at most 8 hours after the booked check-in.",
-      "altCheckOutTooLate": "The alternative check-out can be at most 8 hours after the booked check-out."
+      "altCheckOutTooLate": "The alternative check-out can be at most 2 hours after the booked check-out.",
+      "altCheckOutAfterAltCheckIn": "The alternative check-out must be after the alternative check-in."
     },
     "notAvailable": "—",
     "loading": "Loading reservation…",
@@ -117,13 +117,16 @@
       "alternativeCheckIn": "Alternative check-in",
       "alternativeCheckOut": "Alternative check-out",
       "noAlternative": "Not set",
-      "editAlternatives": "Edit alternative dates",
+      "addAlternatives": "Add different times",
+      "editAlternatives": "Edit different times",
+      "dialogTitle": "Different check-in and check-out times",
+      "dialogHint": "The booked dates stay as they are — these times only move the arrival and the departure on those dates.",
       "save": "Save",
       "saving": "Saving…",
       "cancel": "Cancel",
       "toast": {
-        "saveSuccess": "Alternative dates updated",
-        "saveError": "Could not update the alternative dates. Please try again."
+        "saveSuccess": "Alternative times updated",
+        "saveError": "Could not update the alternative times. Please try again."
       }
     },
     "proof": {

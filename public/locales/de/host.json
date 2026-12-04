@@ -174,12 +174,12 @@
   "reservationPage": {
     "title": "Reservierung",
     "validation": {
-      "altCheckInFuture": "Der alternative Check-in muss in der Zukunft liegen",
-      "altCheckOutFuture": "Der alternative Check-out muss in der Zukunft liegen",
-      "altCheckOutAfterAltCheckIn": "Der alternative Check-out muss nach dem alternativen Check-in erfolgen",
-      "checkInFuture": "Der Check-in muss in erfolgen Zukunft",
-      "altCheckInTooLate": "Der alternative Check-in kann maximal 8 Stunden nach dem gebuchten Check-in erfolgen.",
-      "altCheckOutTooLate": "Der alternative Check-out kann maximal 8 Stunden nach dem gebuchten Check-out erfolgen."
+      "altCheckInInvalid": "Bitte eine gültige alternative Check-in-Zeit eingeben",
+      "altCheckOutInvalid": "Bitte eine gültige alternative Check-out-Zeit eingeben",
+      "altCheckInTooEarly": "Der alternative Check-in darf nicht vor dem gebuchten Check-in liegen.",
+      "altCheckInTooLate": "Der alternative Check-in darf höchstens 8 Stunden nach dem gebuchten Check-in liegen.",
+      "altCheckOutTooLate": "Der alternative Check-out darf höchstens 2 Stunden nach dem gebuchten Check-out liegen.",
+      "altCheckOutAfterAltCheckIn": "Der alternative Check-out muss nach dem alternativen Check-in liegen."
     },
     "notAvailable": "—",
     "loading": "Reservierung wird geladen…",
@@ -191,19 +191,22 @@
       "email": "Gast-E-Mail"
     },
     "time": {
-      "title": "Uhrzeit",
+      "title": "Zeiten",
       "checkIn": "Check-in",
       "checkOut": "Check-out",
       "alternativeCheckIn": "Alternativer Check-in",
       "alternativeCheckOut": "Alternativer Check-out",
       "noAlternative": "Nicht festgelegt",
-      "editAlternatives": "Alternative Daten bearbeiten",
+      "addAlternatives": "Andere Zeiten hinzufügen",
+      "editAlternatives": "Andere Zeiten bearbeiten",
+      "dialogTitle": "Abweichende Check-in- und Check-out-Zeiten",
+      "dialogHint": "Die gebuchten Daten bleiben unverändert — diese Zeiten verschieben nur die Ankunft und die Abreise an diesen Tagen.",
       "save": "Speichern",
-      "saving": "Wird gespeichert...",
+      "saving": "Wird gespeichert…",
       "cancel": "Abbrechen",
       "toast": {
-        "saveSuccess": "Alternative Termine aktualisiert",
-        "saveError": "Die alternativen Termine konnten nicht aktualisiert werden. Bitte versuchen Sie es erneut."
+        "saveSuccess": "Andere Zeiten aktualisiert",
+        "saveError": "Die anderen Zeiten konnten nicht aktualisiert werden. Bitte erneut versuchen."
       }
     },
     "proof": {
