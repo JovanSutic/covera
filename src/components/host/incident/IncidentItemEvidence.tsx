@@ -196,12 +196,6 @@ export function IncidentItemEvidence({
                 {label}
               </p>
 
-              {slot.optionalNumber > 0 && (
-                <p className="text-[10px] uppercase tracking-wide text-gray-400">
-                  {t("incidentPage.evidence.optionalBadge")}
-                </p>
-              )}
-
               {photo ? (
                 <>
                   <button
@@ -266,6 +260,15 @@ export function IncidentItemEvidence({
                     )}
                   </button>
                 ))
+              )}
+
+              {/* Refinement item 2 (this plan): below the photo, not above it — the
+                  caption is not part of the slot's label, and putting it between the
+                  label and the photo pushed optional photos out of line (D5). */}
+              {slot.optionalNumber > 0 && (
+                <p className="text-[10px] uppercase tracking-wide text-gray-400">
+                  {t("incidentPage.evidence.optionalBadge")}
+                </p>
               )}
             </li>
           );
