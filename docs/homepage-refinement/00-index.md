@@ -116,7 +116,9 @@ HALT AND ASK — do not guess — when:
 - a decision the plan does not cover changes observable behaviour;
 - a step needs a translation key that does not exist in any locale file;
 - the generated client does not export the request function a step assumes;
-- a locale-integrity count would need a ratchet raise the plan does not already name (D23).
+- a locale-integrity count would need a ratchet raise **larger than D29 allows** (at most +1 per
+  locale, must be caused by a key this feature adds, which the report must name). A raise of +1
+  within D29 is pre-approved and is not a halt; anything more is.
 Report: raw output, file and symbol, the options you see, your recommendation.
 
 OUT OF SCOPE
