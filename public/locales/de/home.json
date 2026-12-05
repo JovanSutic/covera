@@ -1,0 +1,132 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "benefits": "Vorteile",
+    "howItWorks": "So funktioniert es",
+    "pricing": "Preise",
+    "cta": "Pilot buchen"
+  },
+  "hero": {
+    "audience": "Für Agenturen für Kurzzeitvermietung mit 5 bis 100+ Wohnungen",
+    "headline": "Geprüfte Übergaben und Vermögensschutz für Agenturen für Kurzzeitvermietung.",
+    "subheadline": "Fixieren Sie den exakten Zustand jeder Wohnung, bevor jeder Gast anreist. Gewinnen Sie Echtzeit-Einblick in die Reinigung, organisierte Übergabeprotokolle und unwiderlegbaren Vorteil beim Check-in — ganz ohne App-Downloads.",
+    "pitch": "Wir geben Agenturen für Kurzzeitvermietung einen zweiminütigen Übergabe-Audit per Live-Kamera, der den Zustand jeder Wohnung vor dem Check-in belegt — das schließt blinde Flecken zwischen den Aufenthalten und schützt Agenturen davor, Gästeschäden aus eigener Tasche zu zahlen.",
+    "primaryCta": "Pilot buchen",
+    "secondaryCta": "So funktioniert es",
+    "noInstall": "Keine App-Downloads. Nichts zu installieren."
+  },
+  "benefits": {
+    "title": "Vier Dinge, die eine Agentur ab dem ersten Tag erhält",
+    "subtitle": "Jede Funktion entspricht einem Geschäftsergebnis.",
+    "visibility": {
+      "title": "Echtzeit-Transparenz bei der Übergabe",
+      "tag": "Kontrolle",
+      "body": "Sehen Sie vom Handy aus den Live-Kamera-Nachweis, dass jede Wohnung vor dem Check-in sauber, hergerichtet und unbeschädigt ist — ohne quer durch die Stadt zu fahren."
+    },
+    "organization": {
+      "title": "Indizierte und durchsuchbare Aufzeichnungen",
+      "tag": "Effizienz",
+      "body": "Jede Übergabe wird automatisch nach Wohnung, Datum und Reservierung archiviert — unordentliche Foto-Sammlungen werden durch eine saubere, sofort abrufbare Prüfspur ersetzt."
+    },
+    "credibility": {
+      "title": "Glaubwürdigkeit auf Hotel-Niveau",
+      "tag": "Wachstum und Bindung",
+      "body": "Heben Sie den Standard Ihrer Agentur mit geprüften digitalen Übergabeprotokollen, die Gäste bei der Ankunft beeindrucken und Wohnungseigentümern beweisen, dass ihr Vermögen bei jedem Aufenthalt aktiv geschützt wird."
+    },
+    "leverage": {
+      "title": "Unwiderlegbarer Vorteil bei Streitfällen",
+      "tag": "Schutz",
+      "body": "Schluss mit der Ausrede, es sei schon vorher kaputt gewesen. Ein zeitgestempelter Live-Kamera-Bericht, der im offiziellen Gäste-Chat gesendet wird, verschafft Ihnen maximalen Vorteil bei Kautionen, Booking.com-Ansprüchen, Airbnb AirCover und der Verantwortlichkeit der Eigentümer."
+    }
+  },
+  "contrast": {
+    "title": "Die zwei Stunden vor dem Check-in sind Ihr blinder Fleck",
+    "subtitle": "Beide Spalten sind dieselbe Übergabe. Nur eine hinterlässt eine Aufzeichnung.",
+    "statusQuoLabel": "Heute, ohne System",
+    "newWayLabel": "Mit Covera",
+    "statusQuo": {
+      "photos": "Reinigungskräfte schicken Fotos in einen Gruppenchat, und bis zum nächsten Morgen sind sie weggescrollt.",
+      "proof": "Nichts ist zeitgestempelt, also wird aus einem Streitfall Aussage gegen Aussage.",
+      "records": "Den Zustand des letzten Monats für eine Wohnung zu finden, bedeutet, drei Apps zu durchsuchen.",
+      "cost": "Ungeklärte Schäden gehen von der Marge der Agentur ab.",
+      "owners": "Eigentümer sehen Rechnungen, keine Nachweise, dass ihr Vermögen geschützt ist."
+    },
+    "newWay": {
+      "photos": "Eine geführte Aufnahme über einen Browser-Link erzeugt bei jeder Übergabe dieselben Bilder.",
+      "proof": "Jedes Bild ist zeitgestempelt und der Wohnung sowie der Reservierung zugeordnet.",
+      "records": "Jede Übergabe ist in Sekunden nach Wohnung, Datum oder Reservierung zu finden.",
+      "cost": "Schäden werden vor dem Check-in dokumentiert und damit dem Aufenthalt belastet, der sie verursacht hat.",
+      "owners": "Eigentümer erhalten für jeden Aufenthalt eine geprüfte Aufzeichnung, ohne danach fragen zu müssen."
+    }
+  },
+  "mechanism": {
+    "title": "Drei Schritte, einer davon dauert zwei Minuten",
+    "subtitle": "Die Reinigungskraft braucht kein Konto und installiert nichts.",
+    "step1": {
+      "title": "Die Wohnung einmal einrichten",
+      "body": "Fügen Sie die Wohnung hinzu und listen Sie die Gegenstände und Blickwinkel auf, die erfasst werden müssen. Daraus wird der Standard für jede künftige Übergabe."
+    },
+    "step2": {
+      "title": "Die Reinigungskraft erfasst live",
+      "body": "Vor dem Check-in öffnet die Reinigungskraft einen Link auf ihrem Handy und folgt der geführten Bildliste. Die Fotos entstehen im Browser, im Moment."
+    },
+    "step3": {
+      "title": "Die Aufzeichnung ist versandbereit",
+      "body": "Der zeitgestempelte Bericht wird der Wohnung und der Reservierung archiviert und ist bereit, im Gäste-Chat oder mit dem Eigentümer geteilt zu werden."
+    }
+  },
+  "proof": {
+    "title": "Das ist das Artefakt, das Sie danach in der Hand halten",
+    "subtitle": "Kein Ordner voller Fotos. Eine strukturierte Aufzeichnung pro Übergabe.",
+    "artifact": {
+      "headerLabel": "Übergabeprotokoll",
+      "statusLabel": "Verifiziert",
+      "apartmentLabel": "Apartment",
+      "apartmentValue": "Uferblick 2B",
+      "dateLabel": "Erfasst",
+      "dateValue": "14. Sep., 13:42",
+      "reservationLabel": "Reservation",
+      "reservationValue": "6 Nächte, Check-in 15:00",
+      "capturedLabel": "Aufgenommene Bilder",
+      "capturedValue": "18 von 18",
+      "itemsLabel": "Verifizierte Gegenstände",
+      "item1": "Wohnzimmer — Sofa, Tisch, TV",
+      "item2": "Küche — Arbeitsfläche, Geräte, Inventar",
+      "item3": "Schlafzimmer — Bettwäsche, Kleiderschrank, Wände",
+      "item4": "Badezimmer — Armaturen, Handtücher, Dichtungen",
+      "footerLabel": "Dieser Reservierung zugeordnet und der Wohnung archiviert"
+    },
+    "caption": "Jeder Wert oben stammt aus der Aufnahme und wurde nicht von einer Person eingetippt."
+  },
+  "pricing": {
+    "title": "Ein Preis, pro Wohnung, pro Jahr",
+    "amount": "50",
+    "currency": "EUR",
+    "period": "pro Wohnung / Jahr",
+    "perMonth": "weniger als 4,20 EUR pro Monat",
+    "includesTitle": "Enthalten",
+    "includes": {
+      "apartments": "Unbegrenzte Übergaben für jede Wohnung im Tarif",
+      "users": "Unbegrenzt Reinigungskräfte und Manager, ohne Kosten pro Nutzer",
+      "storage": "Aufzeichnungen nach Wohnung, Datum und Reservierung archiviert",
+      "reports": "Teilbare Übergabeprotokolle für Gäste und Eigentümer",
+      "support": "Direkter Support vom Team, das es entwickelt"
+    },
+    "roiTitle": "Ein verhinderter Streitfall bezahlt sechs Wohnungen für ein Jahr",
+    "roiBody": "Eine einzelne Reparaturrechnung liegt zwischen 300 und 1.500 EUR. Bei 50 EUR pro Wohnung und Jahr deckt ein Schadenfall, den Sie klar gewinnen, den Tarif um ein Vielfaches ab.",
+    "cta": "Pilot buchen",
+    "pilotNote": "Starten Sie mit 3 bis 5 Wohnungen bei Ihren nächsten Übergaben."
+  },
+  "start": {
+    "title": "Testen Sie es zuerst an Ihren eigenen Wohnungen",
+    "body": "Senden Sie uns Ihre Anzahl an Wohnungen und Ihren Standort. Wir richten einen Pilot bei Ihren nächsten Übergaben ein und zeigen Ihnen die Aufzeichnung, die dabei entsteht.",
+    "cta": "Schreiben Sie uns",
+    "ctaSecondary": "Preise ansehen",
+    "noInstall": "Nichts zu installieren. Funktioniert über einen Link im mobilen Browser."
+  },
+  "footer": {
+    "tagline": "Geprüfte Übergaben und Vermögensschutz für Agenturen für Kurzzeitvermietung.",
+    "contactLabel": "Kontakt",
+    "rights": "Alle Rechte vorbehalten."
+  }
+}

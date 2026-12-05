@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const LOCALES = ["en", "de", "tr", "sr-Latn"] as const;
-const NAMESPACES = ["assets", "guest", "general", "host"] as const;
+const NAMESPACES = ["assets", "guest", "general", "home", "host"] as const;
 
 function flatten(value: unknown, prefix = ""): string[] {
   if (value === null || typeof value !== "object") return prefix ? [prefix] : [];

@@ -64,8 +64,8 @@ export const appRoutes: readonly RouteNode[] = [
   {
     index: true,
     requires: "public",
-    page: () => import("@/pages/FormPage"),
-    handle: { crumb: "header.signIn" },
+    page: () => import("@/pages/HomePage"),
+    handle: { crumb: "home.nav.home" },
   },
   {
     path: "inspection/:id",

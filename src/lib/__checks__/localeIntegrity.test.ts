@@ -23,7 +23,7 @@ import {
 
 const LOCALES = ["en", "de", "tr", "sr-Latn"] as const;
 const TARGET_LOCALES = ["de", "tr", "sr-Latn"] as const;
-const NAMESPACES = ["assets", "guest", "general", "host"] as const;
+const NAMESPACES = ["assets", "guest", "general", "home", "host"] as const;
 
 /**
  * Per-locale ceiling on values identical to English (≥3 letters once placeholders are
@@ -35,9 +35,14 @@ const NAMESPACES = ["assets", "guest", "general", "host"] as const;
  * (`"of"` → `"od"`), is invisible to this predicate — `"of"` has two letters, below the
  * three-letter floor that keeps `"—"` and `"ID: {{id}}"` out of the count. It is fixed in
  * the data and does not move this number.
+ *
+ * `de` is 57, not 54: the homepage added three values that are legitimately identical in German
+ * — `home.proof.artifact.apartmentLabel` ("Apartment"), `home.proof.artifact.reservationLabel`
+ * ("Reservation") and `home.pricing.currency` ("EUR"). Named here so a future raise cannot hide
+ * behind them.
  */
 const ENGLISH_IDENTICAL_BASELINE: Record<string, number> = {
-  de: 54,
+  de: 57,
   tr: 38,
   "sr-Latn": 40,
 };
