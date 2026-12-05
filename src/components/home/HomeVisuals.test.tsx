@@ -21,15 +21,30 @@ describe("home visuals", () => {
 
     expect(screen.getByText("proof.artifact.headerLabel")).toBeInTheDocument();
     expect(screen.getByText("proof.artifact.statusLabel")).toBeInTheDocument();
-    expect(screen.getByText("proof.artifact.capturedValue")).toBeInTheDocument();
+    expect(screen.getByText("proof.artifact.photosValue")).toBeInTheDocument();
   });
 
-  it("lists all four verified items", () => {
+  it("lists the record's fields", () => {
     render(<HomeProofArtifact />);
 
-    for (const key of ["item1", "item2", "item3", "item4"]) {
+    for (const key of ["guestValue", "stayValue", "photosValue", "assetsValue"]) {
       expect(screen.getByText(`proof.artifact.${key}`)).toBeInTheDocument();
     }
+  });
+
+  it("renders no interactive control inside the proof artifact", () => {
+    const { container } = render(<HomeProofArtifact />);
+
+    // D17: the artifact depicts a logged-in screen. A control that looks clickable and
+    // does nothing is worse than no control at all.
+    expect(container.querySelectorAll("a, button")).toHaveLength(0);
+  });
+
+  it("names the claim and the inspection actions", () => {
+    render(<HomeProofArtifact />);
+
+    expect(screen.getByText("proof.artifact.claimAction")).toBeInTheDocument();
+    expect(screen.getByText("proof.artifact.inspectionAction")).toBeInTheDocument();
   });
 
   it("renders the hero mockup without a data source", () => {

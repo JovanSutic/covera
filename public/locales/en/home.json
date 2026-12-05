@@ -13,7 +13,13 @@
     "pitch": "We give short-term rental agencies a 2-minute, live-camera turnover audit that proves every apartment's condition before check-in—eliminating blind spots between stays and protecting agencies from paying for guest damages out of pocket.",
     "primaryCta": "Book a pilot",
     "secondaryCta": "See how it works",
-    "noInstall": "No app downloads. Nothing to install."
+    "noInstall": "No app downloads. Nothing to install.",
+    "visual": {
+      "reservationsLabel": "Reservations",
+      "statusPending": "Proof pending",
+      "statusCovered": "Proof on record",
+      "statusDisputed": "Under dispute"
+    }
   },
   "benefits": {
     "title": "Four things an agency gets on day one",
@@ -79,24 +85,43 @@
     "title": "This is the artifact you hold afterwards",
     "subtitle": "Not a folder of photos. A structured record, per turnover.",
     "artifact": {
-      "headerLabel": "Turnover record",
-      "statusLabel": "Verified",
+      "headerLabel": "Reservation record",
+      "statusLabel": "Proof on record",
       "apartmentLabel": "Apartment",
       "apartmentValue": "Waterfront 2B",
-      "dateLabel": "Captured",
-      "dateValue": "14 Sep, 13:42",
-      "reservationLabel": "Reservation",
-      "reservationValue": "6 nights, check-in 15:00",
-      "capturedLabel": "Shots captured",
-      "capturedValue": "18 of 18",
-      "itemsLabel": "Verified items",
-      "item1": "Living room — sofa, table, TV",
-      "item2": "Kitchen — counter, appliances, inventory",
-      "item3": "Bedroom — bedding, wardrobe, walls",
-      "item4": "Bathroom — fixtures, towels, seals",
-      "footerLabel": "Attached to this reservation and archived to the apartment"
+      "guestLabel": "Guest",
+      "guestValue": "M. Petrović",
+      "stayLabel": "Stay",
+      "stayValue": "6 nights · 12–18 Sep",
+      "photosLabel": "Photos on record",
+      "photosValue": "18 of 18",
+      "assetsLabel": "Assets on record",
+      "assetsValue": "24 items across 4 rooms",
+      "claimAction": "File a damage claim",
+      "inspectionAction": "Send the guest inspection link"
     },
     "caption": "Every value above is produced by the capture, not typed by a person."
+  },
+  "claims": {
+    "title": "When something breaks, the claim writes itself",
+    "subtitle": "The evidence is already on file before the guest arrives.",
+    "steps": {
+      "detect": {
+        "title": "Spot the damage",
+        "body": "Compare the check-out state against the record from before check-in, item by item."
+      },
+      "collect": {
+        "title": "Collect the proof",
+        "body": "Every relevant photo, timestamped and attached to the reservation, gathered in one place."
+      },
+      "file": {
+        "title": "File with guidance",
+        "body": "A guided flow walks the claim through what the platform asks for, so nothing is missed."
+      }
+    },
+    "alignmentTitle": "Built to match the platforms you claim on",
+    "alignmentBody": "The record and the claim flow follow the criteria Airbnb's Resolution Center and AirCover ask for, so the evidence you submit is the evidence they expect.",
+    "alignmentNote": "We prepare and structure the evidence. The platform still decides."
   },
   "pricing": {
     "title": "One price, per apartment, per year",

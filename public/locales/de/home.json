@@ -13,7 +13,13 @@
     "pitch": "Wir geben Agenturen für Kurzzeitvermietung einen zweiminütigen Übergabe-Audit per Live-Kamera, der den Zustand jeder Wohnung vor dem Check-in belegt — das schließt blinde Flecken zwischen den Aufenthalten und schützt Agenturen davor, Gästeschäden aus eigener Tasche zu zahlen.",
     "primaryCta": "Pilot buchen",
     "secondaryCta": "So funktioniert es",
-    "noInstall": "Keine App-Downloads. Nichts zu installieren."
+    "noInstall": "Keine App-Downloads. Nichts zu installieren.",
+    "visual": {
+      "reservationsLabel": "Reservierungen",
+      "statusPending": "Nachweis offen",
+      "statusCovered": "Nachweis erfasst",
+      "statusDisputed": "Im Streitfall"
+    }
   },
   "benefits": {
     "title": "Vier Dinge, die eine Agentur ab dem ersten Tag erhält",
@@ -79,24 +85,43 @@
     "title": "Das ist das Artefakt, das Sie danach in der Hand halten",
     "subtitle": "Kein Ordner voller Fotos. Eine strukturierte Aufzeichnung pro Übergabe.",
     "artifact": {
-      "headerLabel": "Übergabeprotokoll",
-      "statusLabel": "Verifiziert",
+      "headerLabel": "Reservierungsprotokoll",
+      "statusLabel": "Nachweis erfasst",
       "apartmentLabel": "Apartment",
       "apartmentValue": "Uferblick 2B",
-      "dateLabel": "Erfasst",
-      "dateValue": "14. Sep., 13:42",
-      "reservationLabel": "Reservation",
-      "reservationValue": "6 Nächte, Check-in 15:00",
-      "capturedLabel": "Aufgenommene Bilder",
-      "capturedValue": "18 von 18",
-      "itemsLabel": "Verifizierte Gegenstände",
-      "item1": "Wohnzimmer — Sofa, Tisch, TV",
-      "item2": "Küche — Arbeitsfläche, Geräte, Inventar",
-      "item3": "Schlafzimmer — Bettwäsche, Kleiderschrank, Wände",
-      "item4": "Badezimmer — Armaturen, Handtücher, Dichtungen",
-      "footerLabel": "Dieser Reservierung zugeordnet und der Wohnung archiviert"
+      "guestLabel": "Gast",
+      "guestValue": "M. Petrović",
+      "stayLabel": "Aufenthalt",
+      "stayValue": "6 Nächte · 12.–18. Sep",
+      "photosLabel": "Fotos erfasst",
+      "photosValue": "18 von 18",
+      "assetsLabel": "Inventar erfasst",
+      "assetsValue": "24 Objekte in 4 Räumen",
+      "claimAction": "Schaden melden",
+      "inspectionAction": "Gäste-Link senden"
     },
     "caption": "Jeder Wert oben stammt aus der Aufnahme und wurde nicht von einer Person eingetippt."
+  },
+  "claims": {
+    "title": "Wenn etwas kaputtgeht, schreibt sich die Meldung von selbst",
+    "subtitle": "Die Beweise liegen bereits vor, bevor der Gast anreist.",
+    "steps": {
+      "detect": {
+        "title": "Schaden erkennen",
+        "body": "Vergleiche den Zustand beim Check-out Punkt für Punkt mit dem Protokoll von vor dem Check-in."
+      },
+      "collect": {
+        "title": "Beweise bündeln",
+        "body": "Jedes relevante Foto, mit Zeitstempel und an der Reservierung, an einem Ort gesammelt."
+      },
+      "file": {
+        "title": "Mit Anleitung melden",
+        "body": "Ein geführter Ablauf führt die Meldung durch alle Anforderungen der Plattform."
+      }
+    },
+    "alignmentTitle": "Passend zu den Plattformen, bei denen du meldest",
+    "alignmentBody": "Protokoll und Ablauf folgen den Kriterien, die Airbnbs Resolution Center und AirCover verlangen — du reichst genau die Beweise ein, die dort erwartet werden.",
+    "alignmentNote": "Wir bereiten die Beweise auf und strukturieren sie. Entscheiden tut die Plattform."
   },
   "pricing": {
     "title": "Ein Preis, pro Wohnung, pro Jahr",

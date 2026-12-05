@@ -13,7 +13,13 @@
     "pitch": "Agencijama za kratkoročni najam dajemo dvominutni pregled primopredaje putem kamere uživo koji dokazuje stanje svakog stana pre prijave — otklanjajući slepe tačke između boravaka i štiteći agencije od toga da štete gostiju plaćaju iz svog džepa.",
     "primaryCta": "Zakaži pilot",
     "secondaryCta": "Pogledaj kako funkcioniše",
-    "noInstall": "Bez preuzimanja aplikacije. Ništa se ne instalira."
+    "noInstall": "Bez preuzimanja aplikacije. Ništa se ne instalira.",
+    "visual": {
+      "reservationsLabel": "Rezervacije",
+      "statusPending": "Dokaz na čekanju",
+      "statusCovered": "Dokaz evidentiran",
+      "statusDisputed": "U sporu"
+    }
   },
   "benefits": {
     "title": "Četiri stvari koje agencija dobija prvog dana",
@@ -79,24 +85,43 @@
     "title": "Ovo je zapis koji vam ostaje nakon svega",
     "subtitle": "Ne fascikla sa fotografijama. Strukturiran zapis za svaku primopredaju.",
     "artifact": {
-      "headerLabel": "Zapis o primopredaji",
-      "statusLabel": "Provereno",
+      "headerLabel": "Zapis rezervacije",
+      "statusLabel": "Dokaz evidentiran",
       "apartmentLabel": "Stan",
       "apartmentValue": "Pored obale 2B",
-      "dateLabel": "Snimljeno",
-      "dateValue": "14. sep, 13:42",
-      "reservationLabel": "Rezervacija",
-      "reservationValue": "6 noći, prijava u 15:00",
-      "capturedLabel": "Snimljeni kadrovi",
-      "capturedValue": "18 od 18",
-      "itemsLabel": "Provereni predmeti",
-      "item1": "Dnevna soba — sofa, sto, TV",
-      "item2": "Kuhinja — radna površina, uređaji, inventar",
-      "item3": "Spavaća soba — posteljina, ormar, zidovi",
-      "item4": "Kupatilo — sanitarije, peškiri, zaptivke",
-      "footerLabel": "Povezano sa ovom rezervacijom i arhivirano uz stan"
+      "guestLabel": "Gost",
+      "guestValue": "M. Petrović",
+      "stayLabel": "Boravak",
+      "stayValue": "6 noći · 12–18. sep",
+      "photosLabel": "Evidentirane fotografije",
+      "photosValue": "18 od 18",
+      "assetsLabel": "Evidentirani predmeti",
+      "assetsValue": "24 predmeta u 4 sobe",
+      "claimAction": "Podnesi zahtev za štetu",
+      "inspectionAction": "Pošalji link za pregled"
     },
     "caption": "Svaka vrednost iznad nastaje iz snimanja, a ne iz čovekovog kucanja."
+  },
+  "claims": {
+    "title": "Kada se nešto pokvari, zahtev se sam sastavlja",
+    "subtitle": "Dokazi su već evidentirani pre dolaska gosta.",
+    "steps": {
+      "detect": {
+        "title": "Uoči štetu",
+        "body": "Uporedi stanje pri odjavi sa zapisom pre prijave, predmet po predmet."
+      },
+      "collect": {
+        "title": "Prikupi dokaze",
+        "body": "Svaka relevantna fotografija, sa vremenskom oznakom i vezana za rezervaciju, na jednom mestu."
+      },
+      "file": {
+        "title": "Podnesi uz vođenje",
+        "body": "Vođeni tok provodi zahtev kroz sve što platforma traži."
+      }
+    },
+    "alignmentTitle": "Usklađeno sa platformama na kojima podnosiš zahtev",
+    "alignmentBody": "Zapis i tok zahteva prate kriterijume koje traže Airbnb Resolution Center i AirCover, pa je dokaz koji podnosiš ono što oni očekuju.",
+    "alignmentNote": "Mi pripremamo i strukturiramo dokaze. Odlučuje platforma."
   },
   "pricing": {
     "title": "Jedna cena, po stanu, godišnje",

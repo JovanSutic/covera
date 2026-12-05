@@ -13,7 +13,13 @@
     "pitch": "Kısa dönem kiralama acentelerine, girişten önce her dairenin durumunu kanıtlayan 2 dakikalık, canlı kameralı bir teslim denetimi sunuyoruz — konaklamalar arasındaki kör noktaları ortadan kaldırıyor ve acenteleri misafir hasarlarını cepten ödemekten koruyor.",
     "primaryCta": "Pilot başvurusu yap",
     "secondaryCta": "Nasıl çalıştığını görün",
-    "noInstall": "Uygulama indirmek yok. Kurulacak hiçbir şey yok."
+    "noInstall": "Uygulama indirmek yok. Kurulacak hiçbir şey yok.",
+    "visual": {
+      "reservationsLabel": "Rezervasyonlar",
+      "statusPending": "Kanıt bekliyor",
+      "statusCovered": "Kanıt kayıtlı",
+      "statusDisputed": "İtiraz sürecinde"
+    }
   },
   "benefits": {
     "title": "Bir acentenin ilk günden elde ettiği dört şey",
@@ -79,24 +85,43 @@
     "title": "Bu, sonrasında elinizde kalan çıktıdır",
     "subtitle": "Bir fotoğraf klasörü değil. Teslim başına yapılandırılmış bir kayıt.",
     "artifact": {
-      "headerLabel": "Teslim kaydı",
-      "statusLabel": "Doğrulandı",
+      "headerLabel": "Rezervasyon kaydı",
+      "statusLabel": "Kanıt kayıtlı",
       "apartmentLabel": "Daire",
       "apartmentValue": "Sahil 2B",
-      "dateLabel": "Çekildi",
-      "dateValue": "14 Eyl, 13:42",
-      "reservationLabel": "Rezervasyon",
-      "reservationValue": "6 gece, giriş 15:00",
-      "capturedLabel": "Çekilen kareler",
-      "capturedValue": "18 / 18",
-      "itemsLabel": "Doğrulanan öğeler",
-      "item1": "Oturma odası — kanepe, masa, TV",
-      "item2": "Mutfak — tezgah, cihazlar, envanter",
-      "item3": "Yatak odası — yatak takımı, gardırop, duvarlar",
-      "item4": "Banyo — armatürler, havlular, contalar",
-      "footerLabel": "Bu rezervasyona bağlı ve daireye arşivlendi"
+      "guestLabel": "Misafir",
+      "guestValue": "M. Petrović",
+      "stayLabel": "Konaklama",
+      "stayValue": "6 gece · 12–18 Eyl",
+      "photosLabel": "Kayıtlı fotoğraf",
+      "photosValue": "18 / 18",
+      "assetsLabel": "Kayıtlı demirbaş",
+      "assetsValue": "4 odada 24 parça",
+      "claimAction": "Hasar talebi oluştur",
+      "inspectionAction": "Misafir bağlantısını gönder"
     },
     "caption": "Yukarıdaki her değer çekimden üretilir, bir kişi tarafından yazılmaz."
+  },
+  "claims": {
+    "title": "Bir şey kırıldığında talep kendini yazar",
+    "subtitle": "Kanıtlar misafir gelmeden önce kayıtlıdır.",
+    "steps": {
+      "detect": {
+        "title": "Hasarı tespit et",
+        "body": "Çıkış durumunu girişten önceki kayıtla madde madde karşılaştır."
+      },
+      "collect": {
+        "title": "Kanıtları topla",
+        "body": "İlgili her fotoğraf, zaman damgalı ve rezervasyona bağlı, tek yerde."
+      },
+      "file": {
+        "title": "Rehberli şekilde ilet",
+        "body": "Rehberli akış, talebi platformanın istediği her adımdan geçirir."
+      }
+    },
+    "alignmentTitle": "Talepte bulunduğun platformlarla uyumlu",
+    "alignmentBody": "Kayıt ve talep akışı, Airbnb Resolution Center ve AirCover'ın istediği kriterleri izler; sunduğun kanıt bekledikleri kanıttır.",
+    "alignmentNote": "Kanıtları biz hazırlar ve yapılandırırız. Kararı platform verir."
   },
   "pricing": {
     "title": "Tek fiyat, daire başına, yıllık",

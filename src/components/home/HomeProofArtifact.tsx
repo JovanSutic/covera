@@ -1,15 +1,16 @@
 import { useTranslation } from "react-i18next";
-import { Check } from "lucide-react";
+import { Flag, Link2 } from "lucide-react";
 
 import { Card } from "@/components/shared/Card";
 
 /**
- * The output-proof centerpiece: a high-fidelity mockup of the record the product hands back
- * (`homepage-strucutre.md` §5, D9).
+ * The output-proof centerpiece: a mockup of what a host sees for one reservation (D16).
  *
- * It is a code-built mockup, not a screenshot — themeable, translatable, and weightless. Every
- * value shown is the translation of a key that describes a capture, which is the point the
- * caption beside it makes. Static: no props, no data source (spec §Data).
+ * It is a code-built mockup, not a screenshot — themeable, translatable, and weightless. The
+ * two actions at the foot are NON-INTERACTIVE affordances (D17): the artifact depicts a screen
+ * behind a login, and a control that looks clickable and does nothing is worse than none. They
+ * are plain `<div>`s, not links or buttons, so they are not focusable and do not read as pressed.
+ * Static: no props, no data source (spec §Data).
  */
 export function HomeProofArtifact(): React.JSX.Element {
   const { t } = useTranslation("home");
@@ -41,76 +42,47 @@ export function HomeProofArtifact(): React.JSX.Element {
         </div>
         <div>
           <dt className="text-xs text-gray-500 dark:text-gray-400">
-            {t("proof.artifact.dateLabel")}
+            {t("proof.artifact.guestLabel")}
           </dt>
           <dd className="text-sm font-medium text-gray-900 dark:text-gray-100">
-            {t("proof.artifact.dateValue")}
+            {t("proof.artifact.guestValue")}
           </dd>
         </div>
         <div>
           <dt className="text-xs text-gray-500 dark:text-gray-400">
-            {t("proof.artifact.reservationLabel")}
+            {t("proof.artifact.stayLabel")}
           </dt>
           <dd className="text-sm font-medium text-gray-900 dark:text-gray-100">
-            {t("proof.artifact.reservationValue")}
+            {t("proof.artifact.stayValue")}
           </dd>
         </div>
         <div>
           <dt className="text-xs text-gray-500 dark:text-gray-400">
-            {t("proof.artifact.capturedLabel")}
+            {t("proof.artifact.photosLabel")}
           </dt>
           <dd className="text-sm font-medium text-gray-900 dark:text-gray-100">
-            {t("proof.artifact.capturedValue")}
+            {t("proof.artifact.photosValue")}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs text-gray-500 dark:text-gray-400">
+            {t("proof.artifact.assetsLabel")}
+          </dt>
+          <dd className="text-sm font-medium text-gray-900 dark:text-gray-100">
+            {t("proof.artifact.assetsValue")}
           </dd>
         </div>
       </dl>
 
-      <div className="px-4 pb-4">
-        <h3 className="text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">
-          {t("proof.artifact.itemsLabel")}
-        </h3>
-        <ul className="mt-2 space-y-1.5">
-          <li className="flex items-start gap-2">
-            <Check
-              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
-              aria-hidden="true"
-            />
-            <span className="text-sm text-gray-700 dark:text-gray-300">
-              {t("proof.artifact.item1")}
-            </span>
-          </li>
-          <li className="flex items-start gap-2">
-            <Check
-              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
-              aria-hidden="true"
-            />
-            <span className="text-sm text-gray-700 dark:text-gray-300">
-              {t("proof.artifact.item2")}
-            </span>
-          </li>
-          <li className="flex items-start gap-2">
-            <Check
-              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
-              aria-hidden="true"
-            />
-            <span className="text-sm text-gray-700 dark:text-gray-300">
-              {t("proof.artifact.item3")}
-            </span>
-          </li>
-          <li className="flex items-start gap-2">
-            <Check
-              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
-              aria-hidden="true"
-            />
-            <span className="text-sm text-gray-700 dark:text-gray-300">
-              {t("proof.artifact.item4")}
-            </span>
-          </li>
-        </ul>
-      </div>
-
-      <div className="border-t border-gray-200 bg-gray-50 px-4 py-3 text-xs text-gray-500 dark:border-gray-800 dark:bg-gray-800/40 dark:text-gray-400">
-        {t("proof.artifact.footerLabel")}
+      <div className="flex flex-col gap-2 border-t border-gray-200 px-4 py-3 dark:border-gray-800">
+        <div className="flex items-center gap-2 rounded-lg border border-gray-100 bg-gray-50/60 px-3 py-2 text-sm font-medium text-gray-700 dark:border-gray-800 dark:bg-gray-800/40 dark:text-gray-300">
+          <Flag className="h-4 w-4 shrink-0 text-[#ff385c]" aria-hidden="true" />
+          {t("proof.artifact.claimAction")}
+        </div>
+        <div className="flex items-center gap-2 rounded-lg border border-gray-100 bg-gray-50/60 px-3 py-2 text-sm font-medium text-gray-700 dark:border-gray-800 dark:bg-gray-800/40 dark:text-gray-300">
+          <Link2 className="h-4 w-4 shrink-0 text-[#ff385c]" aria-hidden="true" />
+          {t("proof.artifact.inspectionAction")}
+        </div>
       </div>
     </Card>
   );

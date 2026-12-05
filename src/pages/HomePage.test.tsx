@@ -51,4 +51,13 @@ describe("HomePage", () => {
     // links INSIDE a section, not a second bar, and they are correct.
     expect(container.querySelector("nav")).toBeNull();
   });
+
+  it("renders the claims block and both mockups on the page", () => {
+    const { container } = render(<HomePage />);
+
+    expect(container.querySelector("#claims")).not.toBeNull();
+    // The two code-built visuals must not have grown a data dependency (spec §Data).
+    expect(container.querySelector("#proof")).not.toBeNull();
+    expect(container.querySelector("#hero")).not.toBeNull();
+  });
 });
