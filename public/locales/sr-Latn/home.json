@@ -73,7 +73,7 @@
     },
     "step2": {
       "title": "Stanje se snima pre prijave",
-      "body": "Osoba koja predaje stan otvara link na svom telefonu i prati listu kadrova. Fotografije nastaju u pregledaču, u tom trenutku, pre dolaska gosta."
+      "body": "Osoba koja predaje stan otvara link na svom telefonu i prati listu kadrova. Fotografije nastaju u browser-u, u tom trenutku, pre dolaska gosta."
     },
     "step3": {
       "title": "Zapis ulazi u istoriju stana",
@@ -146,7 +146,7 @@
     "body": "Pošaljite nam broj svojih stanova i lokaciju. Podesićemo pilot pri vašim sledećim boravcima i pokazati vam zapis koji on daje.",
     "cta": "Stupite u kontakt",
     "ctaSecondary": "Pogledaj cene",
-    "noInstall": "Ništa se ne instalira. Radi preko linka u mobilnom pregledaču."
+    "noInstall": "Ništa se ne instalira. Radi preko linka u mobilnom browser-u."
   },
   "footer": {
     "tagline": "Vremenski označen zapis o stanju za svaki stan i svaki boravak.",
