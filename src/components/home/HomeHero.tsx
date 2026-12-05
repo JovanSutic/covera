@@ -18,7 +18,7 @@ export function HomeHero(): React.JSX.Element {
   const { t } = useTranslation("home");
 
   return (
-    <section id="hero" className="px-4 py-16 sm:py-20">
+    <section id="hero" className="scroll-mt-12 px-4 py-16 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
         <div>
           <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">

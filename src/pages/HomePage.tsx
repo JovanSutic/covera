@@ -1,12 +1,12 @@
 import PageLayout from "@/components/layout/PageLayout";
 
 import { HomeBenefits } from "@/components/home/HomeBenefits";
+import { HomeClaims } from "@/components/home/HomeClaims";
 import { HomeContrast } from "@/components/home/HomeContrast";
 import { HomeFinalCta } from "@/components/home/HomeFinalCta";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeMechanism } from "@/components/home/HomeMechanism";
-import { HomeNav } from "@/components/home/HomeNav";
 import { HomePricing } from "@/components/home/HomePricing";
 import { HomeProof } from "@/components/home/HomeProof";
 
@@ -30,12 +30,12 @@ export default function HomePage(): React.JSX.Element {
   return (
     <PageLayout size="full" className="px-0 pt-0">
       <div className="space-y-20 sm:space-y-28">
-        <HomeNav />
         <HomeHero />
         <HomeBenefits />
         <HomeContrast />
         <HomeMechanism />
         <HomeProof />
+        <HomeClaims />
         <HomePricing />
         <HomeFinalCta />
         <HomeFooter />

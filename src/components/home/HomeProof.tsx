@@ -13,7 +13,7 @@ export function HomeProof(): React.JSX.Element {
   const { t } = useTranslation("home");
 
   return (
-    <section id="proof" className="px-4 py-16 sm:py-20">
+    <section id="proof" className="scroll-mt-12 px-4 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-white">

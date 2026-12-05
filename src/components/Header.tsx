@@ -8,6 +8,7 @@ import { useSession, useSessionStore } from "@/lib/router/AppContext";
 import { buildPath, appPaths } from "@/lib/router";
 import { LANGUAGE_OPTIONS, SUPPORTED_LANGS, withLang } from "@/lib/router/lang";
 import { cn } from "@/lib/utils";
+import { HomeSectionLinks } from "./home/HomeSectionLinks";
 import CustomSelect from "./formItems/Select";
 
 export default function Header() {
@@ -79,6 +80,8 @@ export default function Header() {
             Covera
           </span>
         </div>
+
+        <HomeSectionLinks />
 
         <div className="flex items-center gap-3">
           {isLoading ? (

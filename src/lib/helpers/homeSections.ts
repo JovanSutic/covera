@@ -13,6 +13,7 @@ export const HOME_SECTION_IDS = [
   "contrast",
   "mechanism",
   "proof",
+  "claims",
   "pricing",
   "start",
 ] as const;
@@ -46,3 +47,17 @@ export const CONTACT_EMAIL = "office@coveralog.com";
 
 /** The `mailto:` href the CTAs and the footer share. */
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
+
+/**
+ * D2: the router id of the index route, as `defineRoutes` builds it.
+ *
+ * The id is derived from the route's PATTERN (`defineRoutes.tsx`'s `routeId`), not from the
+ * `index: true` flag — so the home page's id is `"/#page"`, not `"/#index"`. Nothing in the
+ * router exports this constant, and `Header` needs it to render the section anchors on the
+ * home route only. Verified against the real tree on 2026-12-05:
+ * `useMatches()` on `/` returns `["root", "root#hydrate", "/#page"]`.
+ *
+ * If `defineRoutes` ever changes its id scheme, this constant is the one place that must
+ * follow — and the `Header` test in `Header.test.tsx` is what will fail if it does not.
+ */
+export const HOME_ROUTE_ID = "/#page";

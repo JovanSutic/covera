@@ -39,4 +39,16 @@ describe("HomePage", () => {
       screen.getByRole("heading", { level: 1, name: "hero.headline" }),
     ).toBeInTheDocument();
   });
+
+  it("renders no sticky nav bar of its own", () => {
+    const { container } = render(<HomePage />);
+
+    // D1: the anchors are the app Header's, not the page's. A page that renders its own
+    // sticky bar would put two bars back on screen.
+    //
+    // NOT `querySelectorAll("a[href^='#']") === 0`: the page still has in-content anchors
+    // (the hero's "See how it works" → #mechanism, the closing banner → #pricing). Those are
+    // links INSIDE a section, not a second bar, and they are correct.
+    expect(container.querySelector("nav")).toBeNull();
+  });
 });

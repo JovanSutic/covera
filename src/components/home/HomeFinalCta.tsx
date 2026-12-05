@@ -17,7 +17,7 @@ export function HomeFinalCta(): React.JSX.Element {
   const { t } = useTranslation("home");
 
   return (
-    <section id="start" className="px-4 py-16 sm:py-20">
+    <section id="start" className="scroll-mt-12 px-4 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl">
         <Card
           radius="xxl"
