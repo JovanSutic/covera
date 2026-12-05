@@ -177,7 +177,7 @@
       "altCheckInInvalid": "Geçerli bir alternatif giriş saati girin",
       "altCheckOutInvalid": "Geçerli bir alternatif çıkış saati girin",
       "altCheckInTooEarly": "Alternatif giriş, rezerve edilen girişten önce olamaz.",
-      "altCheckInTooLate": "Alternatif giriş, rezerve edilen girişten en fazla 8 saat sonra olabilir.",
+      "altCheckInTooLate": "Alternatif giriş, rezerve edilen girişle aynı gün olmalıdır.",
       "altCheckOutTooLate": "Alternatif çıkış, rezerve edilen çıkıştan en fazla 2 saat sonra olabilir.",
       "altCheckOutAfterAltCheckIn": "Alternatif çıkış, alternatif girişten sonra olmalıdır."
     },

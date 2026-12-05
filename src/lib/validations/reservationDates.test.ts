@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   ALTERNATIVE_FAILURE_FIELD,
   earliestAlternativeTimeOfDay,
+  endOfLocalDay,
+  latestAlternativeCheckInTimeOfDay,
   latestAlternativeTimeOfDay,
   validateAlternativeTimes,
   fromDatetimeLocalValue,
@@ -74,15 +76,21 @@ describe("validateAlternativeTimes", () => {
     );
   });
 
-  it("D2: refuses a check-in more than 8 hours after the booked check-in", () => {
-    // Booked 15:00 on the 30th, so the ceiling is 23:00 the same day.
-    expect(check({ alternativeCheckInTime: "23:01", alternativeCheckOutTime: "" })).toBe(
-      "altCheckInTooLate",
-    );
+  it("accepts a check-in at the last minute of the check-in day", () => {
+    // Booked 15:00 on the 30th, so the arrival may move to 23:59 that same day — the
+    // operator's own example, and the value the old 8-hour ceiling refused at 23:01.
+    expect(check({ alternativeCheckInTime: "23:59", alternativeCheckOutTime: "" })).toBeNull();
   });
 
-  it("D2: accepts a check-in exactly at the 8-hour ceiling", () => {
-    expect(check({ alternativeCheckInTime: "23:00", alternativeCheckOutTime: "" })).toBeNull();
+  it("refuses a check-in that has crossed into the next day", () => {
+    // The ceiling is the arrival day's last millisecond, not a count of hours: an arrival
+    // on the 1st is a different day's stay, whatever the gap from the booked instant.
+    expect(
+      check(
+        { alternativeCheckInTime: "00:01", alternativeCheckOutTime: "" },
+        { in: "2026-12-01", out: "2026-12-02" },
+      ),
+    ).toBe("altCheckInTooLate");
   });
 
   it("D2: refuses a check-out more than 2 hours after the booked check-out", () => {
@@ -131,22 +139,49 @@ describe("ALTERNATIVE_FAILURE_FIELD", () => {
 });
 
 describe("latestAlternativeTimeOfDay", () => {
-  it("returns the HH:MM of the 8-hour check-in ceiling by default", () => {
-    const max = latestAlternativeTimeOfDay(BOOKED.checkInDatetime);
+  it("returns the HH:MM of the check-out's 2-hour ceiling", () => {
+    const max = latestAlternativeTimeOfDay(BOOKED.checkOutDatetime, 2);
 
     expect(max).toMatch(/^\d{2}:\d{2}$/);
-    // 15:00 booked + 8h = 23:00 local, whatever the machine's zone.
-    expect(max).toBe("23:00");
-  });
-
-  it("takes a narrower ceiling for the check-out", () => {
-    // 11:00 booked + 2h = 13:00 local.
-    expect(latestAlternativeTimeOfDay(BOOKED.checkOutDatetime, 2)).toBe("13:00");
+    // 11:00 booked + 2h = 13:00 local, whatever the machine's zone.
+    expect(max).toBe("13:00");
   });
 
   it("returns null when there is no usable baseline", () => {
-    expect(latestAlternativeTimeOfDay(null)).toBeNull();
-    expect(latestAlternativeTimeOfDay("not-a-date")).toBeNull();
+    expect(latestAlternativeTimeOfDay(null, 2)).toBeNull();
+    expect(latestAlternativeTimeOfDay("not-a-date", 2)).toBeNull();
+  });
+});
+
+describe("latestAlternativeCheckInTimeOfDay", () => {
+  it("returns the last minute of the booked check-in's day", () => {
+    // Booked 15:00 on the 30th, and the bound is the day's end rather than 15:00 + 8h.
+    expect(latestAlternativeCheckInTimeOfDay(BOOKED.checkInDatetime)).toBe("23:59");
+  });
+
+  it("returns null when there is no usable baseline", () => {
+    expect(latestAlternativeCheckInTimeOfDay(null)).toBeNull();
+    expect(latestAlternativeCheckInTimeOfDay(undefined)).toBeNull();
+    expect(latestAlternativeCheckInTimeOfDay("not-a-date")).toBeNull();
+  });
+});
+
+describe("endOfLocalDay", () => {
+  it("is the last millisecond of the local day, not the next day's midnight", () => {
+    const end = endOfLocalDay(BOOKED.checkInDatetime);
+
+    expect(end).not.toBeNull();
+    expect(toDatetimeLocalValue(new Date(end as number).toISOString())).toBe(
+      "2026-11-30T23:59",
+    );
+    // One millisecond later is the 1st: the bound includes 23:59:59.999 and stops there.
+    expect(new Date((end as number) + 1).getDate()).toBe(1);
+  });
+
+  it("returns null when there is no usable baseline", () => {
+    expect(endOfLocalDay(null)).toBeNull();
+    expect(endOfLocalDay(undefined)).toBeNull();
+    expect(endOfLocalDay("not-a-date")).toBeNull();
   });
 });
 
@@ -201,7 +236,7 @@ describe("the datetime-local conversion round-trips the instant", () => {
 
 describe("latestAlternativeLocalValue", () => {
   it("returns the bound as a datetime-local value", () => {
-    const bound = latestAlternativeLocalValue(BOOKED_IN);
+    const bound = latestAlternativeLocalValue(BOOKED_IN, 8);
 
     expect(bound).toHaveLength(16);
     expect(bound).not.toContain("Z");
@@ -210,8 +245,8 @@ describe("latestAlternativeLocalValue", () => {
   });
 
   it("returns null rather than a fabricated bound when there is no baseline", () => {
-    expect(latestAlternativeLocalValue(null)).toBeNull();
-    expect(latestAlternativeLocalValue(undefined)).toBeNull();
-    expect(latestAlternativeLocalValue("nonsense")).toBeNull();
+    expect(latestAlternativeLocalValue(null, 8)).toBeNull();
+    expect(latestAlternativeLocalValue(undefined, 8)).toBeNull();
+    expect(latestAlternativeLocalValue("nonsense", 8)).toBeNull();
   });
 });

@@ -177,7 +177,7 @@
       "altCheckInInvalid": "Unesite ispravno alternativno vreme prijave",
       "altCheckOutInvalid": "Unesite ispravno alternativno vreme odjave",
       "altCheckInTooEarly": "Alternativna prijava ne može biti pre rezervisane prijave.",
-      "altCheckInTooLate": "Alternativna prijava može biti najviše 8 sati posle rezervisane prijave.",
+      "altCheckInTooLate": "Alternativna prijava mora biti istog dana kao rezervisana prijava.",
       "altCheckOutTooLate": "Alternativna odjava može biti najviše 2 sata posle rezervisane odjave.",
       "altCheckOutAfterAltCheckIn": "Alternativna odjava mora biti posle alternativne prijave."
     },

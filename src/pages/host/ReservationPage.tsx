@@ -18,6 +18,7 @@ import { useSpecialAccessList } from "@/lib/api/queries/specialAccess";
 import { getActionWindows, SIBLING_LIMIT } from "@/lib/helpers/actionWindows";
 import { getProofWindowState } from "@/lib/helpers/proofWindow";
 import { grantState } from "@/lib/helpers/specialAccessState";
+import { endOfLocalDay } from "@/lib/validations/reservationDates";
 import { appPaths, buildPath, useRouteParams } from "@/lib/router";
 import { withLang } from "@/lib/router/lang";
 
@@ -94,6 +95,10 @@ export default function ReservationPage() {
   // `reservation.inspection`, because a grant is a cleaner's credential and the two are
   // indistinguishable objects (both mint `inspection_proof` with this `reservationId`).
   const activeGrant = grants.find((grant) => grantState(grant, now) === "active");
+
+  // The last millisecond of the arrival day, from the BOOKED check-in. `null` when that
+  // instant is unusable, which reads as "not editable" rather than "editable forever".
+  const checkInDayEnd = endOfLocalDay(reservation.checkInDatetime);
 
   // Invariant 9: the page's ONE call to the rule table, feeding both link sections — the
   // guest link's button and button 4's. Two calls would be two answers to the same question,
@@ -201,13 +206,16 @@ export default function ReservationPage() {
           checkOutDatetime={reservation.checkOutDatetime}
           alternativeCheckInDatetime={reservation.alternativeCheckInDatetime}
           alternativeCheckOutDatetime={reservation.alternativeCheckOutDatetime}
-          // D7 (pre-homepage-prep): editing is refused once the STAY has ended, not once the
-          // effective check-in has passed. The case this feature exists for — a guest who
-          // arrived late, whose photo proofs still have to be collected — is exactly the
-          // moment after check-in, so the old bound locked the host out precisely when they
-          // needed it. `isPast` is the helper's own answer for the effective check-out, so
-          // the page still derives nothing itself.
-          canEdit={!proofWindow.isPast}
+          // The editor is for recording a late arrival, so it is offered exactly while that
+          // is still the host's job: the proof is still PENDING (`hasSubmittedProofs` is the
+          // window helper's own answer, not a second derivation), and the arrival day has not
+          // ended. Past midnight the reservation belongs to the next day's stay, and once the
+          // proofs are in there is nothing left for these two fields to change.
+          //
+          // The day is the BOOKED check-in's, not the effective one's: the alternative is
+          // composed against that date (`localDateFrom(checkInDatetime)`), so anchoring here
+          // keeps the bound from moving under the very edit being made.
+          canEdit={!proofWindow.hasSubmittedProofs && checkInDayEnd !== null && now <= checkInDayEnd}
         />
 
         <SectionCard title={t("reservationPage.other.title")}>
