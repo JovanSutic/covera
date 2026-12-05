@@ -57,3 +57,19 @@ the planner's recommendation, which the operator approved with the plan.
 | D28 | One commit per phase; plan docs in their own commit, before p1. | Repo convention; no hooks and no CI, so the gate is run by hand at each phase boundary. | approved |
 | D29 | Baseline gate: **69 files / 698 tests** green on `feature/55_pre-homepage` (measured 2026-12-04). | Every phase's acceptance is measured against this. | verified |
 | D30 | The plan directory is capped by `node scripts/plan-budget.mjs docs/pre-homepage-prep/*.md`. | The skill's stop condition. | approved |
+
+## Amendment — 2026-12-05: the arrival ceiling and the editor's window
+
+The operator reversed **D2** and **D14** after using the shipped feature, and **D7**'s
+`canEdit` with them. The arrival bound is no longer a count of hours; it is the arrival day.
+
+| ID | Decision | Rationale | Status |
+| --- | --- | --- | --- |
+| D31 | The alternative check-in's ceiling becomes the **end of the booked check-in's local calendar day** (23:59:59.999), replacing booked + 8 h. | A guest who walks in at 23:30 on a 15:00 booking is a real arrival; the 8-hour bound refused it, which is the thing the editor exists to record. For a 15:00 check-in the ceiling moves 23:00 → 23:59. | approved |
+| D32 | `ALTERNATIVE_MAX_LATENESS_HOURS` is **deleted**; `latestAlternativeTime` and its two wrappers lose their default `maxHours`. A new `endOfLocalDay` carries the arrival bound, and `latestAlternativeCheckInTimeOfDay` renders it as the input's `max`. | A constant named for a rule that no longer exists is the trap D6 exists to prevent, and a defaulted `maxHours` would have silently become the *departure's* bound. | approved |
+| D33 | `canEdit` becomes **`!proofWindow.hasSubmittedProofs && now <= endOfLocalDay(checkInDatetime)`** — the proof is still pending and the arrival day has not ended. `!proofWindow.isPast` goes. | The operator: "enabled only when there are no photo proofs yet … and until the end of the day of the checkin." The day is the **booked** check-in's, not the effective one's, because the alternative is composed against that date — anchoring on the effective value would let the bound move under the edit being made. | approved |
+| D34 | The alternative check-out's ceiling stays booked + 2 h (D2, unchanged), and the pair rule is untouched. | The operator asked about the arrival only; a late arrival does not move the departure. | accepted as-is |
+
+The spec's "Out of scope → the 8-hour ceiling on the alternative check-in" is superseded by D31,
+and its `altCheckInTooLate` copy ("at most 8 hours after") by the day-based wording now in all
+four locales.

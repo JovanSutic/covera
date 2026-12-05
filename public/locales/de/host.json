@@ -177,7 +177,7 @@
       "altCheckInInvalid": "Bitte eine gültige alternative Check-in-Zeit eingeben",
       "altCheckOutInvalid": "Bitte eine gültige alternative Check-out-Zeit eingeben",
       "altCheckInTooEarly": "Der alternative Check-in darf nicht vor dem gebuchten Check-in liegen.",
-      "altCheckInTooLate": "Der alternative Check-in darf höchstens 8 Stunden nach dem gebuchten Check-in liegen.",
+      "altCheckInTooLate": "Der alternative Check-in muss am selben Tag wie der gebuchte Check-in liegen.",
       "altCheckOutTooLate": "Der alternative Check-out darf höchstens 2 Stunden nach dem gebuchten Check-out liegen.",
       "altCheckOutAfterAltCheckIn": "Der alternative Check-out muss nach dem alternativen Check-in liegen."
     },

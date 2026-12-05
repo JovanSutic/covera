@@ -9,12 +9,15 @@
  * the surface that renders them.
  *
  * D1 (pre-homepage-prep): the bounds ARE the rule, and there are exactly three — the
- * check-in sits between the booked check-in and eight hours later, the check-out ends no
- * more than two hours after the booked check-out, and a complete pair must be ordered. The
+ * check-in sits between the booked check-in and the END OF THAT LOCAL DAY, the check-out ends
+ * no more than two hours after the booked check-out, and a complete pair must be ordered. The
  * "both alternatives must be in the future" rule this module used to carry is GONE: it made
  * the case the feature exists for unrepresentable, because the host who needs to record a
- * late arrival is by definition past the booked check-in. What keeps the value meaningful is
- * the floor and the ceilings; what keeps the editor timely is `canEdit` in the page (D7).
+ * late arrival is by definition past the booked check-in. The eight-hour arrival ceiling went
+ * the same way, one step later: a guest who walks in at 23:30 on a 15:00 booking is a real
+ * arrival, and a bound that refused it was refusing the thing the editor is for. What keeps
+ * the value meaningful is the floor and the ceilings; what keeps the editor timely is
+ * `canEdit` in the page.
  */
 export const ALTERNATIVE_DATE_MESSAGE_KEYS = {
   altCheckInInvalid: "reservationPage.validation.altCheckInInvalid",
@@ -25,9 +28,6 @@ export const ALTERNATIVE_DATE_MESSAGE_KEYS = {
   altCheckOutAfterAltCheckIn:
     "reservationPage.validation.altCheckOutAfterAltCheckIn",
 } as const;
-
-/** D2: how far PAST the booked check-in an alternative check-in may move the arrival. */
-export const ALTERNATIVE_MAX_LATENESS_HOURS = 8;
 
 /** D2: how far past the booked check-out an alternative check-out may move the departure. */
 export const ALTERNATIVE_MAX_OVERRUN_HOURS = 2;
@@ -44,17 +44,16 @@ export function isAfterDatetime(later: string, earlier: string): boolean {
 }
 
 /**
- * D2: the ceiling, as an epoch-ms instant. Returns `null` when the booked value is missing or
- * unparseable — an unknown baseline cannot produce a bound, and inventing one would either
- * block every alternative or permit every one.
+ * The ceiling as "booked + N hours", as an epoch-ms instant. Returns `null` when the booked
+ * value is missing or unparseable — an unknown baseline cannot produce a bound, and inventing
+ * one would either block every alternative or permit every one.
  *
- * `maxHours` is a parameter because the two fields have different ceilings: eight hours for
- * the arrival, two for the departure. Its default is the arrival's, so callers that only ever
- * wanted the arrival's bound still read the same.
+ * `maxHours` is required, not defaulted: the arrival no longer has an hours-based ceiling at
+ * all (it ends with its day — see `endOfLocalDay`), so the only caller is the departure's.
  */
 export function latestAlternativeTime(
   bookedDatetime: string | null | undefined,
-  maxHours = ALTERNATIVE_MAX_LATENESS_HOURS,
+  maxHours: number,
 ): number | null {
   if (!bookedDatetime) return null;
 
@@ -71,7 +70,7 @@ export function latestAlternativeTime(
  */
 export function latestAlternativeLocalValue(
   bookedDatetime: string | null | undefined,
-  maxHours = ALTERNATIVE_MAX_LATENESS_HOURS,
+  maxHours: number,
 ): string | null {
   const latest = latestAlternativeTime(bookedDatetime, maxHours);
   if (latest === null) return null;
@@ -82,9 +81,49 @@ export function latestAlternativeLocalValue(
 /** `HH:MM` of the latest permitted instant, for the input's `max` attribute. */
 export function latestAlternativeTimeOfDay(
   bookedDatetime: string | null | undefined,
-  maxHours = ALTERNATIVE_MAX_LATENESS_HOURS,
+  maxHours: number,
 ): string | null {
   const local = latestAlternativeLocalValue(bookedDatetime, maxHours);
+  return local ? local.slice(11, 16) : null;
+}
+
+/**
+ * The last millisecond of the LOCAL calendar day `value` falls on, or `null` when it is
+ * missing or unparseable. Built from local date parts, so it is the day the host's own clock
+ * shows — which is the day the alternative check-in is composed against — and it lands on
+ * 23:59:59.999 even across a DST change.
+ */
+export function endOfLocalDay(
+  value: string | null | undefined,
+): number | null {
+  if (!value) return null;
+
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return null;
+
+  return new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+    23,
+    59,
+    59,
+    999,
+  ).getTime();
+}
+
+/**
+ * `HH:MM` of the end of the booked check-in's day, for the check-in input's `max`
+ * attribute. The rule is "the arrival happens on the arrival day", so the bound is the
+ * day's last minute and not a number of hours — a 15:00 booking admits up to 23:59.
+ */
+export function latestAlternativeCheckInTimeOfDay(
+  bookedDatetime: string | null | undefined,
+): string | null {
+  const end = endOfLocalDay(bookedDatetime);
+  if (end === null) return null;
+
+  const local = toDatetimeLocalValue(new Date(end).toISOString());
   return local ? local.slice(11, 16) : null;
 }
 
@@ -105,11 +144,11 @@ export function earliestAlternativeTimeOfDay(
  * a `refine` over a form value, because the values the rules are about do not exist until
  * the composition runs.
  *
- * D6: the 8-hour cap keeps its meaning and is still measured from the BOOKED instant,
- * because `latestAlternativeTime` bounds the composed instant exactly as it bounded the
- * `datetime-local` value before. The `max` attribute the input renders still comes from
- * `latestAlternativeLocalValue` — now reduced to its `HH:MM` part by the caller, which is
- * why `latestAlternativeTime` is exported rather than only its local-value wrapper.
+ * The two ceilings are different in KIND, which is why they are two helpers rather than one
+ * parameterised one: the arrival is bounded by the end of its own local day
+ * (`endOfLocalDay`), the departure by `ALTERNATIVE_MAX_OVERRUN_HOURS` past the booked
+ * check-out. Both are measured from the BOOKED instants, never from the alternative being
+ * entered — an alternative cannot bound itself.
  *
  * A `null` return means the composition failed — an unusable date or time — which is the
  * caller's field error, not a validation message.
@@ -182,9 +221,12 @@ export function validateAlternativeTimes(
     const composedMs = new Date(alternativeCheckInDatetime).getTime();
 
     if (composedMs < booked) return "altCheckInTooEarly";
-    if (composedMs > booked + ALTERNATIVE_MAX_LATENESS_HOURS * HOUR_MS) {
-      return "altCheckInTooLate";
-    }
+
+    // The arrival may move within its own day and no further. `booked` is finite here, so
+    // the ceiling cannot be null; the guard reports rather than passing an unbounded value.
+    const ceiling = endOfLocalDay(context.checkInDatetime);
+    if (ceiling === null) return "altCheckInInvalid";
+    if (composedMs > ceiling) return "altCheckInTooLate";
   }
 
   if (values.alternativeCheckOutTime) {

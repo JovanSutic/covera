@@ -22,6 +22,7 @@ import {
   ALTERNATIVE_FAILURE_FIELD,
   ALTERNATIVE_MAX_OVERRUN_HOURS,
   earliestAlternativeTimeOfDay,
+  latestAlternativeCheckInTimeOfDay,
   latestAlternativeTimeOfDay,
   validateAlternativeTimes,
 } from "@/lib/validations/reservationDates";
@@ -267,7 +268,9 @@ export function ReservationTimeSection({
               label={t("reservationPage.time.alternativeCheckIn")}
               type="time"
               min={earliestAlternativeTimeOfDay(checkInDatetime) ?? undefined}
-              max={latestAlternativeTimeOfDay(checkInDatetime) ?? undefined}
+              max={
+                latestAlternativeCheckInTimeOfDay(checkInDatetime) ?? undefined
+              }
               error={
                 errors.alternativeCheckInTime?.message
                   ? t(errors.alternativeCheckInTime.message)
