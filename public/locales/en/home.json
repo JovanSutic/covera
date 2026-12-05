@@ -3,17 +3,16 @@
     "home": "Covera",
     "benefits": "Benefits",
     "howItWorks": "How it works",
-    "pricing": "Pricing",
-    "cta": "Book a pilot"
+    "pricing": "Pricing"
   },
   "hero": {
     "audience": "For short-term rental agencies managing 5 to 100+ apartments",
-    "headline": "Verified Turnovers and Asset Protection for Short-Term Rental Agencies.",
-    "subheadline": "Lock in the exact condition of every apartment before each guest arrives. Gain real-time cleaner visibility, organized turnover records, and undeniable check-in leverage—with zero app downloads.",
-    "pitch": "We give short-term rental agencies a 2-minute, live-camera turnover audit that proves every apartment's condition before check-in—eliminating blind spots between stays and protecting agencies from paying for guest damages out of pocket.",
-    "primaryCta": "Book a pilot",
+    "headline": "A timestamped condition record for every apartment, on every stay.",
+    "subheadline": "Photos of the apartment and its assets, taken before each guest arrives and filed against the reservation. When a guest disputes damage, you have the record — not a memory.",
+    "pitch": "Covera gives short-term rental agencies a photo record of each apartment and its assets before every check-in, kept by reservation and carried across stays — so damage and theft claims rest on evidence, and the platform's criteria are already met.",
+    "primaryCta": "Book an introduction call",
     "secondaryCta": "See how it works",
-    "noInstall": "No app downloads. Nothing to install.",
+    "noInstall": "Nothing to install — for you, your cleaners, or your guests.",
     "visual": {
       "reservationsLabel": "Reservations",
       "statusPending": "Proof pending",
@@ -25,65 +24,65 @@
     "title": "Four things an agency gets on day one",
     "subtitle": "Every feature maps to one business outcome.",
     "visibility": {
-      "title": "Real-Time Turnover Visibility",
+      "title": "Every apartment's condition, kept current",
       "tag": "Control",
-      "body": "See live-camera proof from your phone that every apartment is clean, staged, and undamaged before check-in—without driving across town."
+      "body": "Photos of the apartment and each asset on file before every arrival — taken by whoever turns the apartment, visible to you without driving across town."
     },
     "organization": {
-      "title": "Indexed and Searchable Records",
+      "title": "Records you can find and filter",
       "tag": "Efficiency",
-      "body": "Every turnover is automatically archived by apartment, date, and reservation—replacing messy photo dumps with a clean, instant audit trail."
+      "body": "Every photo is filed by apartment, date and reservation, and stays there across stays. No group-chat dumps, no searching three apps for last month's condition."
     },
     "credibility": {
-      "title": "Hotel-Grade Credibility",
+      "title": "Run a visibly more professional operation",
       "tag": "Growth and retention",
-      "body": "Elevate your agency's standard with verified digital handover reports that impress guests at arrival and prove to apartment owners that their assets are actively protected on every stay."
+      "body": "Verified handover records raise your standard in front of guests, and show apartment owners their asset is checked on every stay — the difference between managing apartments and looking after them."
     },
     "leverage": {
-      "title": "Undeniable Leverage in Disputes",
+      "title": "The upper hand in damage and theft disputes",
       "tag": "Protection",
-      "body": "Stop the it-was-already-broken excuse. A live-camera, timestamped report sent in the official guest chat gives you maximum leverage for security deposits, Booking.com claims, Airbnb AirCover, and owner accountability."
+      "body": "With timestamped photos of every asset from before the stay, a dispute rests on evidence instead of on who speaks first — for deposits, Booking.com claims, Airbnb AirCover and owner accountability."
     }
   },
   "contrast": {
     "title": "The two hours before check-in are your blind spot",
-    "subtitle": "Both columns are the same turnover. Only one leaves a record.",
-    "statusQuoLabel": "Today, without a system",
+    "subtitle": "Both columns are the same stay. Only one leaves a record.",
+    "statusQuoLabel": "Today, without a record",
     "newWayLabel": "With Covera",
     "statusQuo": {
-      "photos": "Cleaners send photos to a group chat, and they scroll away by the next morning.",
+      "photos": "Cleaners send photos to a group chat. They scroll away by the next morning.",
       "proof": "Nothing is timestamped, so a dispute becomes one word against another.",
       "records": "Finding last month's condition for one apartment means searching three apps.",
       "cost": "Unresolved damage comes out of the agency margin.",
       "owners": "Owners see invoices, not evidence that their asset is protected."
     },
     "newWay": {
-      "photos": "A guided capture from a browser link produces the same shots, every turnover.",
-      "proof": "Every shot is timestamped and attached to the apartment and the reservation.",
-      "records": "Any turnover is found by apartment, date, or reservation in seconds.",
-      "cost": "Damage is documented before check-in, so it is charged to the stay that caused it.",
-      "owners": "Owners receive a verified record for every stay, without asking."
+      "photos": "A guided shot list per apartment produces the same photos for every stay — per asset, from the same angle.",
+      "proof": "Every photo is timestamped and filed against the reservation, so the state before the guest arrived is a fact, not a recollection.",
+      "records": "Filter by apartment, date or reservation and open the record in seconds. Download the proofs or send them on.",
+      "cost": "Damage is documented before check-in, so the claim points at the stay that caused it.",
+      "owners": "Every stay adds a verified entry to the apartment's history, ready to show an owner without being asked."
     }
   },
   "mechanism": {
     "title": "Three steps, one of them takes two minutes",
-    "subtitle": "The cleaner needs no account and installs nothing.",
+    "subtitle": "The person turning the apartment needs no account and installs nothing.",
     "step1": {
       "title": "Set up the apartment once",
-      "body": "Add the apartment and list the items and angles that must be captured. This becomes the standard for every future turnover."
+      "body": "Add the apartment and list the assets and angles that must be photographed. That list becomes the standard for every stay from then on."
     },
     "step2": {
-      "title": "The cleaner captures live",
-      "body": "Before check-in, the cleaner opens a link on their phone and follows the guided shot list. Photos are taken in the browser, in the moment."
+      "title": "The condition is recorded before check-in",
+      "body": "Whoever turns the apartment opens a link on their phone and follows the shot list. The photos are taken in the browser, in the moment, before the guest arrives."
     },
     "step3": {
-      "title": "The record is ready to send",
-      "body": "The timestamped report is archived to the apartment and reservation, ready to share in the guest chat or with the owner."
+      "title": "The record joins the apartment's history",
+      "body": "Every photo is timestamped and filed against the reservation, and the apartment keeps the entry — ready to send in the guest chat, to an owner, or into a claim."
     }
   },
   "proof": {
-    "title": "This is the artifact you hold afterwards",
-    "subtitle": "Not a folder of photos. A structured record, per turnover.",
+    "title": "This is what you hold for every reservation",
+    "subtitle": "Not a folder of photos. A record filed to the reservation and kept in the apartment's history.",
     "artifact": {
       "headerLabel": "Reservation record",
       "statusLabel": "Proof on record",
@@ -100,7 +99,7 @@
       "claimAction": "File a damage claim",
       "inspectionAction": "Send the guest inspection link"
     },
-    "caption": "Every value above is produced by the capture, not typed by a person."
+    "caption": "Every value above comes from the record, not from someone typing it in."
   },
   "claims": {
     "title": "When something breaks, the claim writes itself",
@@ -131,26 +130,26 @@
     "perMonth": "less than 4.20 EUR per month",
     "includesTitle": "Included",
     "includes": {
-      "apartments": "Unlimited turnovers for every apartment on the plan",
+      "apartments": "Unlimited photo records for every apartment on the plan",
       "users": "Unlimited cleaners and managers, with no per-seat charge",
-      "storage": "Records archived by apartment, date, and reservation",
-      "reports": "Shareable handover reports for guests and owners",
+      "storage": "Records kept by apartment, date and reservation",
+      "reports": "Shareable handover records for guests and owners",
       "support": "Direct support from the team that builds it"
     },
-    "roiTitle": "One prevented dispute pays for six apartments for a year",
-    "roiBody": "A single repair bill runs from 300 to 1,500 EUR. At 50 EUR per apartment per year, one damage claim you win outright covers the plan many times over.",
-    "cta": "Book a pilot",
-    "pilotNote": "Start with 3 to 5 apartments on your next turnovers."
+    "roiTitle": "One documented claim pays for six apartments for a year",
+    "roiBody": "A single repair bill runs from 300 to 1,500 EUR. At 50 EUR per apartment per year, one damage claim backed by a timestamped record covers the plan many times over.",
+    "cta": "Book an introduction call",
+    "pilotNote": "Start with 3 to 5 apartments on your next stays."
   },
   "start": {
     "title": "See it on your own apartments first",
-    "body": "Send us your apartment count and location. We will set up a pilot on your next turnovers and show you the record it produces.",
-    "cta": "Email us",
+    "body": "Send us your apartment count and location. We will set up a pilot on your next stays and show you the record it produces.",
+    "cta": "Let's get in touch",
     "ctaSecondary": "See the pricing",
-    "noInstall": "Nothing to install. Works from a mobile browser link."
+    "noInstall": "Nothing to install. It works from a mobile browser link."
   },
   "footer": {
-    "tagline": "Verified turnovers and asset protection for short-term rental agencies.",
+    "tagline": "A timestamped condition record for every apartment and every stay.",
     "contactLabel": "Contact",
     "rights": "All rights reserved."
   }

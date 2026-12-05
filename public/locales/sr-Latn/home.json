@@ -3,17 +3,16 @@
     "home": "Početna",
     "benefits": "Prednosti",
     "howItWorks": "Kako funkcioniše",
-    "pricing": "Cene",
-    "cta": "Zakaži pilot"
+    "pricing": "Cene"
   },
   "hero": {
     "audience": "Za agencije za kratkoročni najam koje upravljaju sa 5 do 100+ stanova",
-    "headline": "Proverene primopredaje i zaštita imovine za agencije za kratkoročni najam.",
-    "subheadline": "Zabeležite tačno stanje svakog stana pre dolaska svakog gosta. Dobijte uvid u čišćenje u realnom vremenu, uređene zapise o primopredaji i neoborivu prednost pri prijavi — bez ijednog preuzimanja aplikacije.",
-    "pitch": "Agencijama za kratkoročni najam dajemo dvominutni pregled primopredaje putem kamere uživo koji dokazuje stanje svakog stana pre prijave — otklanjajući slepe tačke između boravaka i štiteći agencije od toga da štete gostiju plaćaju iz svog džepa.",
-    "primaryCta": "Zakaži pilot",
+    "headline": "Vremenski označen zapis o stanju za svaki stan, pri svakom boravku.",
+    "subheadline": "Fotografije stana i njegovih predmeta, snimljene pre dolaska svakog gosta i vezane za rezervaciju. Kada gost ospori štetu, imate zapis — a ne sećanje.",
+    "pitch": "Covera daje agencijama za kratkoročni najam foto-zapis svakog stana i njegovih predmeta pre svake prijave, vođen po rezervaciji i nošen kroz boravke — pa se zahtevi za štetu i krađu oslanjaju na dokaze, a kriterijumi platforme su već ispunjeni.",
+    "primaryCta": "Zakažite uvodni razgovor",
     "secondaryCta": "Pogledaj kako funkcioniše",
-    "noInstall": "Bez preuzimanja aplikacije. Ništa se ne instalira.",
+    "noInstall": "Ništa se ne instalira — ni za vas, ni vaše čistačice, ni vaše goste.",
     "visual": {
       "reservationsLabel": "Rezervacije",
       "statusPending": "Dokaz na čekanju",
@@ -25,65 +24,65 @@
     "title": "Četiri stvari koje agencija dobija prvog dana",
     "subtitle": "Svaka funkcija odgovara jednom poslovnom rezultatu.",
     "visibility": {
-      "title": "Uvid u primopredaju u realnom vremenu",
+      "title": "Stanje svakog stana, stalno ažurno",
       "tag": "Kontrola",
-      "body": "Vidite sa telefona dokaz kamerom uživo da je svaki stan čist, uređen i neoštećen pre prijave — bez vožnje na drugi kraj grada."
+      "body": "Fotografije stana i svakog predmeta u zapisu pre svakog dolaska — snima ih osoba koja predaje stan, a vama su vidljive bez vožnje na drugi kraj grada."
     },
     "organization": {
-      "title": "Indeksirani zapisi koji se pretražuju",
+      "title": "Zapisi koje možete pronaći i filtrirati",
       "tag": "Efikasnost",
-      "body": "Svaka primopredaja se automatski arhivira po stanu, datumu i rezervaciji — uredna i trenutno dostupna revizijska evidencija umesto neurednih hrpa fotografija."
+      "body": "Svaka fotografija se odlaže po stanu, datumu i rezervaciji i tamo ostaje kroz boravke. Nema hrpa iz grupnog četa, nema traženja prošlomesečnog stanja po tri aplikacije."
     },
     "credibility": {
-      "title": "Kredibilitet na nivou hotela",
+      "title": "Vodite vidljivo profesionalniju operaciju",
       "tag": "Rast i zadržavanje",
-      "body": "Podignite standard svoje agencije proverenim digitalnim izveštajima o primopredaji koji ostavljaju utisak na goste pri dolasku i dokazuju vlasnicima stanova da je njihova imovina aktivno zaštićena pri svakom boravku."
+      "body": "Provereni zapisi o primopredaji podižu vaš standard pred gostima i pokazuju vlasnicima stanova da se njihova imovina proverava pri svakom boravku — razlika između upravljanja stanovima i brige o njima."
     },
     "leverage": {
-      "title": "Neoboriva prednost u sporovima",
+      "title": "Prednost u sporovima oko štete i krađe",
       "tag": "Zaštita",
-      "body": "Kraj izgovoru da je već bilo pokvareno. Izveštaj sa kamerom uživo i vremenskim žigom, poslat u zvaničnom četu sa gostom, daje vam maksimalnu prednost kod depozita, zahteva prema Booking.com, Airbnb AirCover-a i odgovornosti vlasnika."
+      "body": "Uz vremenski označene fotografije svakog predmeta od pre boravka, spor se oslanja na dokaze, a ne na to ko prvi progovori — za depozite, zahteve prema Booking.com, Airbnb AirCover i odgovornost vlasnika."
     }
   },
   "contrast": {
     "title": "Dva sata pre prijave su vaša slepa tačka",
-    "subtitle": "Obe kolone su ista primopredaja. Samo jedna ostavlja zapis.",
-    "statusQuoLabel": "Danas, bez sistema",
+    "subtitle": "Obe kolone su isti boravak. Samo jedna ostavlja zapis.",
+    "statusQuoLabel": "Danas, bez zapisa",
     "newWayLabel": "Uz Covera",
     "statusQuo": {
-      "photos": "Čistačice šalju fotografije u grupni čet i one se do sledećeg jutra izgube u moru poruka.",
+      "photos": "Čistačice šalju fotografije u grupni čet. Do sledećeg jutra se izgube u moru poruka.",
       "proof": "Ništa nema vremenski žig, pa spor postaje vaša reč protiv njihove.",
       "records": "Pronaći prošlomesečno stanje za jedan stan znači pretraživati tri aplikacije.",
       "cost": "Nerešene štete idu na teret marže agencije.",
       "owners": "Vlasnici vide fakture, a ne dokaz da im je imovina zaštićena."
     },
     "newWay": {
-      "photos": "Vođeno snimanje preko linka u pregledaču daje iste kadrove pri svakoj primopredaji.",
-      "proof": "Svaki kadar ima vremenski žig i povezan je sa stanom i rezervacijom.",
-      "records": "Svaka primopredaja se pronalazi po stanu, datumu ili rezervaciji u nekoliko sekundi.",
-      "cost": "Šteta se dokumentuje pre prijave, pa se naplaćuje boravku koji ju je izazvao.",
-      "owners": "Vlasnici dobijaju proveren zapis za svaki boravak, bez pitanja."
+      "photos": "Vođena lista kadrova po stanu daje iste fotografije pri svakom boravku — predmet po predmet, iz istog ugla.",
+      "proof": "Svaka fotografija ima vremenski žig i vezana je za rezervaciju, pa je stanje pre dolaska gosta činjenica, a ne prisećanje.",
+      "records": "Filtrirajte po stanu, datumu ili rezervaciji i otvorite zapis u nekoliko sekundi. Preuzmite dokaze ili ih prosledite.",
+      "cost": "Šteta se dokumentuje pre prijave, pa zahtev pokazuje na boravak koji ju je izazvao.",
+      "owners": "Svaki boravak dodaje proveren unos u istoriju stana, spreman da se pokaže vlasniku i bez pitanja."
     }
   },
   "mechanism": {
     "title": "Tri koraka, jedan od njih traje dva minuta",
-    "subtitle": "Čistačici nije potreban nalog i ništa ne instalira.",
+    "subtitle": "Osobi koja predaje stan nije potreban nalog i ništa ne instalira.",
     "step1": {
       "title": "Podesite stan jednom",
-      "body": "Dodajte stan i navedite predmete i uglove koji moraju biti snimljeni. To postaje standard za svaku buduću primopredaju."
+      "body": "Dodajte stan i navedite predmete i uglove koji moraju biti fotografisani. Ta lista od tada postaje standard za svaki boravak."
     },
     "step2": {
-      "title": "Čistačica snima uživo",
-      "body": "Pre prijave, čistačica otvara link na svom telefonu i prati vođenu listu kadrova. Fotografije nastaju u pregledaču, u tom trenutku."
+      "title": "Stanje se snima pre prijave",
+      "body": "Osoba koja predaje stan otvara link na svom telefonu i prati listu kadrova. Fotografije nastaju u pregledaču, u tom trenutku, pre dolaska gosta."
     },
     "step3": {
-      "title": "Zapis je spreman za slanje",
-      "body": "Izveštaj sa vremenskim žigom arhivira se uz stan i rezervaciju i spreman je za deljenje u četu sa gostom ili sa vlasnikom."
+      "title": "Zapis ulazi u istoriju stana",
+      "body": "Svaka fotografija ima vremenski žig i vezana je za rezervaciju, a stan čuva unos — spreman za slanje u četu sa gostom, vlasniku ili u zahtev."
     }
   },
   "proof": {
-    "title": "Ovo je zapis koji vam ostaje nakon svega",
-    "subtitle": "Ne fascikla sa fotografijama. Strukturiran zapis za svaku primopredaju.",
+    "title": "Ovo imate za svaku rezervaciju",
+    "subtitle": "Ne fascikla sa fotografijama. Zapis vezan za rezervaciju i čuvan u istoriji stana.",
     "artifact": {
       "headerLabel": "Zapis rezervacije",
       "statusLabel": "Dokaz evidentiran",
@@ -100,7 +99,7 @@
       "claimAction": "Podnesi zahtev za štetu",
       "inspectionAction": "Pošalji link za pregled"
     },
-    "caption": "Svaka vrednost iznad nastaje iz snimanja, a ne iz čovekovog kucanja."
+    "caption": "Svaka vrednost iznad dolazi iz zapisa, a ne iz nečijeg kucanja."
   },
   "claims": {
     "title": "Kada se nešto pokvari, zahtev se sam sastavlja",
@@ -131,26 +130,26 @@
     "perMonth": "manje od 4,20 EUR mesečno",
     "includesTitle": "Uključeno",
     "includes": {
-      "apartments": "Neograničen broj primopredaja za svaki stan u paketu",
+      "apartments": "Neograničeni foto-zapisi za svaki stan u paketu",
       "users": "Neograničen broj čistačica i menadžera, bez naplate po korisniku",
-      "storage": "Zapisi arhivirani po stanu, datumu i rezervaciji",
-      "reports": "Izveštaji o primopredaji za deljenje sa gostima i vlasnicima",
+      "storage": "Zapisi vođeni po stanu, datumu i rezervaciji",
+      "reports": "Zapisi o primopredaji za deljenje sa gostima i vlasnicima",
       "support": "Direktna podrška tima koji ga razvija"
     },
-    "roiTitle": "Jedan sprečen spor plaća šest stanova za godinu dana",
-    "roiBody": "Jedan račun za popravku kreće se od 300 do 1.500 EUR. Uz 50 EUR po stanu godišnje, jedna šteta koju nedvosmisleno dobijete pokriva paket višestruko.",
-    "cta": "Zakaži pilot",
-    "pilotNote": "Počnite sa 3 do 5 stanova pri svojim sledećim primopredajama."
+    "roiTitle": "Jedan dokumentovan zahtev plaća šest stanova za godinu dana",
+    "roiBody": "Jedan račun za popravku kreće se od 300 do 1.500 EUR. Uz 50 EUR po stanu godišnje, jedan zahtev za štetu potkrepljen vremenski označenim zapisom pokriva paket višestruko.",
+    "cta": "Zakažite uvodni razgovor",
+    "pilotNote": "Počnite sa 3 do 5 stanova pri svojim sledećim boravcima."
   },
   "start": {
     "title": "Isprobajte prvo na sopstvenim stanovima",
-    "body": "Pošaljite nam broj svojih stanova i lokaciju. Podesićemo pilot pri vašim sledećim primopredajama i pokazati vam zapis koji on daje.",
-    "cta": "Pišite nam",
+    "body": "Pošaljite nam broj svojih stanova i lokaciju. Podesićemo pilot pri vašim sledećim boravcima i pokazati vam zapis koji on daje.",
+    "cta": "Stupite u kontakt",
     "ctaSecondary": "Pogledaj cene",
     "noInstall": "Ništa se ne instalira. Radi preko linka u mobilnom pregledaču."
   },
   "footer": {
-    "tagline": "Proverene primopredaje i zaštita imovine za agencije za kratkoročni najam.",
+    "tagline": "Vremenski označen zapis o stanju za svaki stan i svaki boravak.",
     "contactLabel": "Kontakt",
     "rights": "Sva prava zadržana."
   }
