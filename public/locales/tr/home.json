@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "home": "Ana sayfa",
+    "benefits": "Avantajlar",
+    "howItWorks": "Nasıl çalışır",
+    "pricing": "Fiyatlandırma"
+  },
+  "hero": {
+    "audience": "5 ila 100+ daire yöneten kısa dönem kiralama acenteleri için",
+    "headline": "Her daire ve her konaklama için zaman damgalı bir durum kaydı.",
+    "subheadline": "Dairenin ve demirbaşlarının, her misafir gelmeden önce çekilen ve rezervasyona bağlanan fotoğrafları. Bir misafir hasarı itiraz ettiğinde, elinizde kayıt olur — bir hatıra değil.",
+    "pitch": "Covera, kısa dönem kiralama acentelerine her girişten önce her dairenin ve demirbaşlarının fotoğraf kaydını verir; rezervasyona göre tutulur ve konaklamalar boyunca taşınır — böylece hasar ve hırsızlık talepleri kanıta dayanır ve platformun kriterleri hâlihazırda karşılanmış olur.",
+    "primaryCta": "Tanışma görüşmesi ayarlayın",
+    "secondaryCta": "Nasıl çalıştığını görün",
+    "noInstall": "Kurulacak hiçbir şey yok — ne sizin, ne temizlikçilerinizin, ne de misafirlerinizin.",
+    "visual": {
+      "reservationsLabel": "Rezervasyonlar",
+      "statusPending": "Kanıt bekliyor",
+      "statusCovered": "Kanıt kayıtlı",
+      "statusDisputed": "İtiraz sürecinde"
+    }
+  },
+  "benefits": {
+    "title": "Bir acentenin ilk günden elde ettiği dört şey",
+    "subtitle": "Her özellik bir iş sonucuna karşılık gelir.",
+    "visibility": {
+      "title": "Her dairenin durumu, güncel tutulur",
+      "tag": "Kontrol",
+      "body": "Her varıştan önce dairenin ve her demirbaşın fotoğrafları kayıtta — daireyi teslim eden kişi tarafından çekilir, şehrin öbür ucuna gitmeden sizin tarafınızdan görülür."
+    },
+    "organization": {
+      "title": "Bulup filtreleyebileceğiniz kayıtlar",
+      "tag": "Verimlilik",
+      "body": "Her fotoğraf daireye, tarihe ve rezervasyona göre kaydedilir ve konaklamalar boyunca orada kalır. Grup sohbeti yığınları yok, geçen ayın durumu için üç uygulamayı aramak yok."
+    },
+    "credibility": {
+      "title": "Gözle görülür şekilde daha profesyonel bir işletme yürütün",
+      "tag": "Büyüme ve elde tutma",
+      "body": "Doğrulanmış teslim kayıtları, misafirlerin önünde standardınızı yükseltir ve daire sahiplerine varlıklarının her konaklamada kontrol edildiğini gösterir — daireleri yönetmek ile onlara bakmak arasındaki fark."
+    },
+    "leverage": {
+      "title": "Hasar ve hırsızlık anlaşmazlıklarında üstünlük",
+      "tag": "Koruma",
+      "body": "Konaklamadan önceki her demirbaşın zaman damgalı fotoğraflarıyla, bir anlaşmazlık kimin önce konuştuğuna değil kanıta dayanır — depozitolar, Booking.com talepleri, Airbnb AirCover ve mal sahibi sorumluluğu için."
+    }
+  },
+  "contrast": {
+    "title": "Girişten önceki iki saat sizin kör noktanızdır",
+    "subtitle": "İki sütun da aynı konaklama. Sadece biri kayıt bırakır.",
+    "statusQuoLabel": "Bugün, kayıt olmadan",
+    "newWayLabel": "Covera ile",
+    "statusQuo": {
+      "photos": "Temizlikçiler fotoğrafları bir grup sohbetine gönderir. Ertesi sabaha kadar kaybolup giderler.",
+      "proof": "Hiçbir şeyin zaman damgası yok, bu yüzden anlaşmazlık bir sözün diğerine karşı çıkmasına dönüşür.",
+      "records": "Bir dairenin geçen aya ait durumunu bulmak üç uygulamayı aramak anlamına gelir.",
+      "cost": "Çözülemeyen hasarlar acentenin kâr marjından çıkar.",
+      "owners": "Mal sahipleri faturaları görür, varlıklarının korunduğuna dair kanıtı değil."
+    },
+    "newWay": {
+      "photos": "Daire başına yönlendirilmiş bir çekim listesi, her konaklamada aynı fotoğrafları üretir — demirbaş başına, aynı açıdan.",
+      "proof": "Her fotoğrafın zaman damgası vardır ve rezervasyona bağlanır; böylece misafir gelmeden önceki durum bir hatıra değil, bir gerçektir.",
+      "records": "Daire, tarih veya rezervasyona göre filtreleyin ve kaydı saniyeler içinde açın. Kanıtları indirin ya da iletin.",
+      "cost": "Hasarlar girişten önce belgelenir, böylece talep onlara neden olan konaklamayı işaret eder.",
+      "owners": "Her konaklama, dairenin geçmişine doğrulanmış bir kayıt ekler; istenmeden bir mal sahibine gösterilmeye hazır."
+    }
+  },
+  "mechanism": {
+    "title": "Üç adım, biri iki dakika sürer",
+    "subtitle": "Daireyi teslim eden kişinin hesaba ihtiyacı yoktur ve hiçbir şey kurmaz.",
+    "step1": {
+      "title": "Daireyi bir kez kurun",
+      "body": "Daireyi ekleyin ve fotoğraflanması gereken demirbaşları ve açıları listeleyin. Bu liste o andan itibaren her konaklama için standart haline gelir."
+    },
+    "step2": {
+      "title": "Durum girişten önce kaydedilir",
+      "body": "Daireyi teslim eden kişi telefonunda bir bağlantı açar ve çekim listesini takip eder. Fotoğraflar tarayıcıda, o anda, misafir gelmeden önce çekilir."
+    },
+    "step3": {
+      "title": "Kayıt, dairenin geçmişine katılır",
+      "body": "Her fotoğrafın zaman damgası vardır ve rezervasyona bağlanır; daire bu kaydı saklar — misafir sohbetinde, bir mal sahibine veya bir talebe gönderilmeye hazır."
+    }
+  },
+  "proof": {
+    "title": "Her rezervasyon için elinizde olan budur",
+    "subtitle": "Bir fotoğraf klasörü değil. Rezervasyona bağlanan ve dairenin geçmişinde tutulan bir kayıt.",
+    "artifact": {
+      "headerLabel": "Rezervasyon kaydı",
+      "statusLabel": "Kanıt kayıtlı",
+      "apartmentLabel": "Daire",
+      "apartmentValue": "Sahil 2B",
+      "guestLabel": "Misafir",
+      "guestValue": "M. Petrović",
+      "stayLabel": "Konaklama",
+      "stayValue": "6 gece · 12–18 Eyl",
+      "photosLabel": "Kayıtlı fotoğraf",
+      "photosValue": "18 / 18",
+      "assetsLabel": "Kayıtlı demirbaş",
+      "assetsValue": "4 odada 24 parça",
+      "claimAction": "Hasar talebi oluştur",
+      "inspectionAction": "Misafir bağlantısını gönder"
+    },
+    "caption": "Yukarıdaki her değer kayıttan gelir, birinin yazmasından değil."
+  },
+  "claims": {
+    "title": "Bir şey kırıldığında talep kendini yazar",
+    "subtitle": "Kanıtlar misafir gelmeden önce kayıtlıdır.",
+    "steps": {
+      "detect": {
+        "title": "Hasarı tespit et",
+        "body": "Çıkış durumunu girişten önceki kayıtla madde madde karşılaştır."
+      },
+      "collect": {
+        "title": "Kanıtları topla",
+        "body": "İlgili her fotoğraf, zaman damgalı ve rezervasyona bağlı, tek yerde."
+      },
+      "file": {
+        "title": "Rehberli şekilde ilet",
+        "body": "Rehberli akış, talebi platformanın istediği her adımdan geçirir."
+      }
+    },
+    "alignmentTitle": "Talepte bulunduğun platformlarla uyumlu",
+    "alignmentBody": "Kayıt ve talep akışı, Airbnb Resolution Center ve AirCover'ın istediği kriterleri izler; sunduğun kanıt bekledikleri kanıttır.",
+    "alignmentNote": "Kanıtları biz hazırlar ve yapılandırırız. Kararı platform verir."
+  },
+  "pricing": {
+    "title": "Tek fiyat, daire başına, yıllık",
+    "amount": "50",
+    "currency": "Euro",
+    "period": "daire / yıl başına",
+    "perMonth": "aylık 4,20 Euro'dan az",
+    "includesTitle": "Dahil",
+    "includes": {
+      "apartments": "Plandaki her daire için sınırsız fotoğraf kaydı",
+      "users": "Kullanıcı başına ücret olmadan sınırsız temizlikçi ve yönetici",
+      "storage": "Daireye, tarihe ve rezervasyona göre tutulan kayıtlar",
+      "reports": "Misafirler ve mal sahipleri için paylaşılabilir teslim kayıtları",
+      "support": "Geliştiren ekipten doğrudan destek"
+    },
+    "roiTitle": "Belgelenmiş tek bir talep, altı dairenin bir yıllık ücretini karşılar",
+    "roiBody": "Tek bir onarım faturası 300 ile 1.500 Euro arasında değişir. Daire başına yılda 50 Euro ile, zaman damgalı bir kayda dayanan tek bir hasar talebi planı kat kat karşılar.",
+    "cta": "Tanışma görüşmesi ayarlayın",
+    "pilotNote": "Bir sonraki konaklamalarınızda 3 ila 5 daireyle başlayın."
+  },
+  "start": {
+    "title": "Önce kendi dairelerinizde görün",
+    "body": "Bize daire sayınızı ve konumunuzu gönderin. Bir sonraki konaklamalarınızda bir pilot kurup ürettiği kaydı size gösterelim.",
+    "cta": "Bize ulaşın",
+    "ctaSecondary": "Fiyatları görün",
+    "noInstall": "Kurulacak bir şey yok. Mobil tarayıcı bağlantısından çalışır."
+  },
+  "footer": {
+    "tagline": "Her daire ve her konaklama için zaman damgalı bir durum kaydı.",
+    "contactLabel": "İletişim",
+    "rights": "Tüm hakları saklıdır."
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "home": "Početna",
+    "benefits": "Prednosti",
+    "howItWorks": "Kako funkcioniše",
+    "pricing": "Cene"
+  },
+  "hero": {
+    "audience": "Za agencije za kratkoročni najam koje upravljaju sa 5 do 100+ stanova",
+    "headline": "Vremenski označen zapis o stanju za svaki stan, pri svakom boravku.",
+    "subheadline": "Fotografije stana i njegovih predmeta, snimljene pre dolaska svakog gosta i vezane za rezervaciju. Kada gost ospori štetu, imate zapis — a ne sećanje.",
+    "pitch": "Covera daje agencijama za kratkoročni najam foto-zapis svakog stana i njegovih predmeta pre svake prijave, vođen po rezervaciji i nošen kroz boravke — pa se zahtevi za štetu i krađu oslanjaju na dokaze, a kriterijumi platforme su već ispunjeni.",
+    "primaryCta": "Zakažite uvodni razgovor",
+    "secondaryCta": "Pogledaj kako funkcioniše",
+    "noInstall": "Ništa se ne instalira — ni za vas, ni vaše čistačice, ni vaše goste.",
+    "visual": {
+      "reservationsLabel": "Rezervacije",
+      "statusPending": "Dokaz na čekanju",
+      "statusCovered": "Dokaz evidentiran",
+      "statusDisputed": "U sporu"
+    }
+  },
+  "benefits": {
+    "title": "Četiri stvari koje agencija dobija prvog dana",
+    "subtitle": "Svaka funkcija odgovara jednom poslovnom rezultatu.",
+    "visibility": {
+      "title": "Stanje svakog stana, stalno ažurno",
+      "tag": "Kontrola",
+      "body": "Fotografije stana i svakog predmeta u zapisu pre svakog dolaska — snima ih osoba koja predaje stan, a vama su vidljive bez vožnje na drugi kraj grada."
+    },
+    "organization": {
+      "title": "Zapisi koje možete pronaći i filtrirati",
+      "tag": "Efikasnost",
+      "body": "Svaka fotografija se odlaže po stanu, datumu i rezervaciji i tamo ostaje kroz boravke. Nema hrpa iz grupnog četa, nema traženja prošlomesečnog stanja po tri aplikacije."
+    },
+    "credibility": {
+      "title": "Vodite vidljivo profesionalniju operaciju",
+      "tag": "Rast i zadržavanje",
+      "body": "Provereni zapisi o primopredaji podižu vaš standard pred gostima i pokazuju vlasnicima stanova da se njihova imovina proverava pri svakom boravku — razlika između upravljanja stanovima i brige o njima."
+    },
+    "leverage": {
+      "title": "Prednost u sporovima oko štete i krađe",
+      "tag": "Zaštita",
+      "body": "Uz vremenski označene fotografije svakog predmeta od pre boravka, spor se oslanja na dokaze, a ne na to ko prvi progovori — za depozite, zahteve prema Booking.com, Airbnb AirCover i odgovornost vlasnika."
+    }
+  },
+  "contrast": {
+    "title": "Dva sata pre prijave su vaša slepa tačka",
+    "subtitle": "Obe kolone su isti boravak. Samo jedna ostavlja zapis.",
+    "statusQuoLabel": "Danas, bez zapisa",
+    "newWayLabel": "Uz Covera",
+    "statusQuo": {
+      "photos": "Čistačice šalju fotografije u grupni čet. Do sledećeg jutra se izgube u moru poruka.",
+      "proof": "Ništa nema vremenski žig, pa spor postaje vaša reč protiv njihove.",
+      "records": "Pronaći prošlomesečno stanje za jedan stan znači pretraživati tri aplikacije.",
+      "cost": "Nerešene štete idu na teret marže agencije.",
+      "owners": "Vlasnici vide fakture, a ne dokaz da im je imovina zaštićena."
+    },
+    "newWay": {
+      "photos": "Vođena lista kadrova po stanu daje iste fotografije pri svakom boravku — predmet po predmet, iz istog ugla.",
+      "proof": "Svaka fotografija ima vremenski žig i vezana je za rezervaciju, pa je stanje pre dolaska gosta činjenica, a ne prisećanje.",
+      "records": "Filtrirajte po stanu, datumu ili rezervaciji i otvorite zapis u nekoliko sekundi. Preuzmite dokaze ili ih prosledite.",
+      "cost": "Šteta se dokumentuje pre prijave, pa zahtev pokazuje na boravak koji ju je izazvao.",
+      "owners": "Svaki boravak dodaje proveren unos u istoriju stana, spreman da se pokaže vlasniku i bez pitanja."
+    }
+  },
+  "mechanism": {
+    "title": "Tri koraka, jedan od njih traje dva minuta",
+    "subtitle": "Osobi koja predaje stan nije potreban nalog i ništa ne instalira.",
+    "step1": {
+      "title": "Podesite stan jednom",
+      "body": "Dodajte stan i navedite predmete i uglove koji moraju biti fotografisani. Ta lista od tada postaje standard za svaki boravak."
+    },
+    "step2": {
+      "title": "Stanje se snima pre prijave",
+      "body": "Osoba koja predaje stan otvara link na svom telefonu i prati listu kadrova. Fotografije nastaju u browser-u, u tom trenutku, pre dolaska gosta."
+    },
+    "step3": {
+      "title": "Zapis ulazi u istoriju stana",
+      "body": "Svaka fotografija ima vremenski žig i vezana je za rezervaciju, a stan čuva unos — spreman za slanje u četu sa gostom, vlasniku ili u zahtev."
+    }
+  },
+  "proof": {
+    "title": "Ovo imate za svaku rezervaciju",
+    "subtitle": "Ne fascikla sa fotografijama. Zapis vezan za rezervaciju i čuvan u istoriji stana.",
+    "artifact": {
+      "headerLabel": "Zapis rezervacije",
+      "statusLabel": "Dokaz evidentiran",
+      "apartmentLabel": "Stan",
+      "apartmentValue": "Pored obale 2B",
+      "guestLabel": "Gost",
+      "guestValue": "M. Petrović",
+      "stayLabel": "Boravak",
+      "stayValue": "6 noći · 12–18. sep",
+      "photosLabel": "Evidentirane fotografije",
+      "photosValue": "18 od 18",
+      "assetsLabel": "Evidentirani predmeti",
+      "assetsValue": "24 predmeta u 4 sobe",
+      "claimAction": "Podnesi zahtev za štetu",
+      "inspectionAction": "Pošalji link za pregled"
+    },
+    "caption": "Svaka vrednost iznad dolazi iz zapisa, a ne iz nečijeg kucanja."
+  },
+  "claims": {
+    "title": "Kada se nešto pokvari, zahtev se sam sastavlja",
+    "subtitle": "Dokazi su već evidentirani pre dolaska gosta.",
+    "steps": {
+      "detect": {
+        "title": "Uoči štetu",
+        "body": "Uporedi stanje pri odjavi sa zapisom pre prijave, predmet po predmet."
+      },
+      "collect": {
+        "title": "Prikupi dokaze",
+        "body": "Svaka relevantna fotografija, sa vremenskom oznakom i vezana za rezervaciju, na jednom mestu."
+      },
+      "file": {
+        "title": "Podnesi uz vođenje",
+        "body": "Vođeni tok provodi zahtev kroz sve što platforma traži."
+      }
+    },
+    "alignmentTitle": "Usklađeno sa platformama na kojima podnosiš zahtev",
+    "alignmentBody": "Zapis i tok zahteva prate kriterijume koje traže Airbnb Resolution Center i AirCover, pa je dokaz koji podnosiš ono što oni očekuju.",
+    "alignmentNote": "Mi pripremamo i strukturiramo dokaze. Odlučuje platforma."
+  },
+  "pricing": {
+    "title": "Jedna cena, po stanu, godišnje",
+    "amount": "50",
+    "currency": "EUR",
+    "period": "po stanu / godišnje",
+    "perMonth": "manje od 4,20 EUR mesečno",
+    "includesTitle": "Uključeno",
+    "includes": {
+      "apartments": "Neograničeni foto-zapisi za svaki stan u paketu",
+      "users": "Neograničen broj čistačica i menadžera, bez naplate po korisniku",
+      "storage": "Zapisi vođeni po stanu, datumu i rezervaciji",
+      "reports": "Zapisi o primopredaji za deljenje sa gostima i vlasnicima",
+      "support": "Direktna podrška tima koji ga razvija"
+    },
+    "roiTitle": "Jedan dokumentovan zahtev plaća šest stanova za godinu dana",
+    "roiBody": "Jedan račun za popravku kreće se od 300 do 1.500 EUR. Uz 50 EUR po stanu godišnje, jedan zahtev za štetu potkrepljen vremenski označenim zapisom pokriva paket višestruko.",
+    "cta": "Zakažite uvodni razgovor",
+    "pilotNote": "Počnite sa 3 do 5 stanova pri svojim sledećim boravcima."
+  },
+  "start": {
+    "title": "Isprobajte prvo na sopstvenim stanovima",
+    "body": "Pošaljite nam broj svojih stanova i lokaciju. Podesićemo pilot pri vašim sledećim boravcima i pokazati vam zapis koji on daje.",
+    "cta": "Stupite u kontakt",
+    "ctaSecondary": "Pogledaj cene",
+    "noInstall": "Ništa se ne instalira. Radi preko linka u mobilnom browser-u."
+  },
+  "footer": {
+    "tagline": "Vremenski označen zapis o stanju za svaki stan i svaki boravak.",
+    "contactLabel": "Kontakt",
+    "rights": "Sva prava zadržana."
+  }
+}

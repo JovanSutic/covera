@@ -97,8 +97,6 @@
     "language": "Sprache",
     "signOut": "Abmelden",
     "signIn": "Anmelden",
-    "guestUser": "Gast",
-    "guestSubtitle": "Willkommen zu Ihrem Aufenthalt",
     "userFallback": "Benutzer"
   },
   "common": {

@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "benefits": "Vorteile",
+    "howItWorks": "So funktioniert es",
+    "pricing": "Preise"
+  },
+  "hero": {
+    "audience": "Für Agenturen für Kurzzeitvermietung mit 5 bis 100+ Wohnungen",
+    "headline": "Ein zeitgestempeltes Zustandsprotokoll für jede Wohnung, bei jedem Aufenthalt.",
+    "subheadline": "Fotos der Wohnung und ihrer Ausstattung, aufgenommen vor der Anreise jedes Gastes und der Reservierung zugeordnet. Wenn ein Gast einen Schaden bestreitet, haben Sie das Protokoll — nicht eine Erinnerung.",
+    "pitch": "Covera gibt Agenturen für Kurzzeitvermietung ein Fotoprotokoll jeder Wohnung und ihrer Ausstattung vor jedem Check-in, geführt nach Reservierung und über Aufenthalte hinweg — damit Schäden- und Diebstahlsansprüche auf Beweisen beruhen und die Kriterien der Plattform bereits erfüllt sind.",
+    "primaryCta": "Erstgespräch vereinbaren",
+    "secondaryCta": "So funktioniert es",
+    "noInstall": "Nichts zu installieren — weder für Sie, noch Ihre Reinigungskräfte oder Ihre Gäste.",
+    "visual": {
+      "reservationsLabel": "Reservierungen",
+      "statusPending": "Nachweis offen",
+      "statusCovered": "Nachweis erfasst",
+      "statusDisputed": "Im Streitfall"
+    }
+  },
+  "benefits": {
+    "title": "Vier Dinge, die eine Agentur ab dem ersten Tag erhält",
+    "subtitle": "Jede Funktion entspricht einem Geschäftsergebnis.",
+    "visibility": {
+      "title": "Der Zustand jeder Wohnung, stets aktuell",
+      "tag": "Kontrolle",
+      "body": "Fotos der Wohnung und jeder Ausstattung vor jeder Anreise im Protokoll — aufgenommen von der Person, die die Wohnung übergibt, für Sie sichtbar, ohne quer durch die Stadt zu fahren."
+    },
+    "organization": {
+      "title": "Protokolle, die Sie finden und filtern können",
+      "tag": "Effizienz",
+      "body": "Jedes Foto wird nach Wohnung, Datum und Reservierung abgelegt und bleibt dort über Aufenthalte hinweg. Keine Gruppenchat-Sammlungen, kein Suchen in drei Apps nach dem Zustand des letzten Monats."
+    },
+    "credibility": {
+      "title": "Führen Sie einen sichtbar professionelleren Betrieb",
+      "tag": "Wachstum und Bindung",
+      "body": "Geprüfte Übergabeprotokolle heben Ihren Standard gegenüber Gästen und zeigen Wohnungseigentümern, dass ihre Immobilie bei jedem Aufenthalt geprüft wird — der Unterschied zwischen Wohnungen verwalten und sie betreuen."
+    },
+    "leverage": {
+      "title": "Die Oberhand bei Schäden- und Diebstahlstreitigkeiten",
+      "tag": "Schutz",
+      "body": "Mit zeitgestempelten Fotos jeder Ausstattung von vor dem Aufenthalt beruht ein Streitfall auf Beweisen statt darauf, wer zuerst spricht — bei Kautionen, Booking.com-Ansprüchen, Airbnb AirCover und der Verantwortlichkeit der Eigentümer."
+    }
+  },
+  "contrast": {
+    "title": "Die zwei Stunden vor dem Check-in sind Ihr blinder Fleck",
+    "subtitle": "Beide Spalten sind derselbe Aufenthalt. Nur eine hinterlässt ein Protokoll.",
+    "statusQuoLabel": "Heute, ohne Protokoll",
+    "newWayLabel": "Mit Covera",
+    "statusQuo": {
+      "photos": "Reinigungskräfte schicken Fotos in einen Gruppenchat. Bis zum nächsten Morgen sind sie weggescrollt.",
+      "proof": "Nichts ist zeitgestempelt, also wird aus einem Streitfall Aussage gegen Aussage.",
+      "records": "Den Zustand des letzten Monats für eine Wohnung zu finden, bedeutet, drei Apps zu durchsuchen.",
+      "cost": "Ungeklärte Schäden gehen von der Marge der Agentur ab.",
+      "owners": "Eigentümer sehen Rechnungen, keine Nachweise, dass ihre Immobilie geschützt ist."
+    },
+    "newWay": {
+      "photos": "Eine geführte Bildliste pro Wohnung erzeugt bei jedem Aufenthalt dieselben Fotos — pro Ausstattung, aus demselben Winkel.",
+      "proof": "Jedes Foto ist zeitgestempelt und der Reservierung zugeordnet, sodass der Zustand vor der Anreise des Gastes eine Tatsache ist, keine Erinnerung.",
+      "records": "Filtern Sie nach Wohnung, Datum oder Reservierung und öffnen Sie das Protokoll in Sekunden. Laden Sie die Nachweise herunter oder senden Sie sie weiter.",
+      "cost": "Schäden werden vor dem Check-in dokumentiert, sodass der Anspruch auf den Aufenthalt zeigt, der sie verursacht hat.",
+      "owners": "Jeder Aufenthalt fügt der Geschichte der Wohnung einen geprüften Eintrag hinzu, bereit, einem Eigentümer gezeigt zu werden, ohne danach gefragt zu werden."
+    }
+  },
+  "mechanism": {
+    "title": "Drei Schritte, einer davon dauert zwei Minuten",
+    "subtitle": "Die Person, die die Wohnung übergibt, braucht kein Konto und installiert nichts.",
+    "step1": {
+      "title": "Die Wohnung einmal einrichten",
+      "body": "Fügen Sie die Wohnung hinzu und listen Sie die Ausstattung und Winkel auf, die fotografiert werden müssen. Diese Liste wird von da an der Standard für jeden Aufenthalt."
+    },
+    "step2": {
+      "title": "Der Zustand wird vor dem Check-in festgehalten",
+      "body": "Wer die Wohnung übergibt, öffnet einen Link auf dem Handy und folgt der Bildliste. Die Fotos entstehen im Browser, im Moment, bevor der Gast anreist."
+    },
+    "step3": {
+      "title": "Das Protokoll wird Teil der Geschichte der Wohnung",
+      "body": "Jedes Foto ist zeitgestempelt und der Reservierung zugeordnet, und die Wohnung behält den Eintrag — bereit, im Gäste-Chat, an einen Eigentümer oder in einen Anspruch gesendet zu werden."
+    }
+  },
+  "proof": {
+    "title": "Das halten Sie für jede Reservierung in der Hand",
+    "subtitle": "Kein Ordner voller Fotos. Ein Protokoll, der Reservierung zugeordnet und in der Geschichte der Wohnung geführt.",
+    "artifact": {
+      "headerLabel": "Reservierungsprotokoll",
+      "statusLabel": "Nachweis erfasst",
+      "apartmentLabel": "Apartment",
+      "apartmentValue": "Uferblick 2B",
+      "guestLabel": "Gast",
+      "guestValue": "M. Petrović",
+      "stayLabel": "Aufenthalt",
+      "stayValue": "6 Nächte · 12.–18. Sep",
+      "photosLabel": "Fotos erfasst",
+      "photosValue": "18 von 18",
+      "assetsLabel": "Inventar erfasst",
+      "assetsValue": "24 Objekte in 4 Räumen",
+      "claimAction": "Schaden melden",
+      "inspectionAction": "Gäste-Link senden"
+    },
+    "caption": "Jeder Wert oben stammt aus dem Protokoll und nicht aus jemandes Eingabe."
+  },
+  "claims": {
+    "title": "Wenn etwas kaputtgeht, schreibt sich die Meldung von selbst",
+    "subtitle": "Die Beweise liegen bereits vor, bevor der Gast anreist.",
+    "steps": {
+      "detect": {
+        "title": "Schaden erkennen",
+        "body": "Vergleiche den Zustand beim Check-out Punkt für Punkt mit dem Protokoll von vor dem Check-in."
+      },
+      "collect": {
+        "title": "Beweise bündeln",
+        "body": "Jedes relevante Foto, mit Zeitstempel und an der Reservierung, an einem Ort gesammelt."
+      },
+      "file": {
+        "title": "Mit Anleitung melden",
+        "body": "Ein geführter Ablauf führt die Meldung durch alle Anforderungen der Plattform."
+      }
+    },
+    "alignmentTitle": "Passend zu den Plattformen, bei denen du meldest",
+    "alignmentBody": "Protokoll und Ablauf folgen den Kriterien, die Airbnbs Resolution Center und AirCover verlangen — du reichst genau die Beweise ein, die dort erwartet werden.",
+    "alignmentNote": "Wir bereiten die Beweise auf und strukturieren sie. Entscheiden tut die Plattform."
+  },
+  "pricing": {
+    "title": "Ein Preis, pro Wohnung, pro Jahr",
+    "amount": "50",
+    "currency": "EUR",
+    "period": "pro Wohnung / Jahr",
+    "perMonth": "weniger als 4,20 EUR pro Monat",
+    "includesTitle": "Enthalten",
+    "includes": {
+      "apartments": "Unbegrenzte Fotoprotokolle für jede Wohnung im Tarif",
+      "users": "Unbegrenzt Reinigungskräfte und Manager, ohne Kosten pro Nutzer",
+      "storage": "Protokolle geführt nach Wohnung, Datum und Reservierung",
+      "reports": "Teilbare Übergabeprotokolle für Gäste und Eigentümer",
+      "support": "Direkter Support vom Team, das es entwickelt"
+    },
+    "roiTitle": "Ein dokumentierter Anspruch bezahlt sechs Wohnungen für ein Jahr",
+    "roiBody": "Eine einzelne Reparaturrechnung liegt zwischen 300 und 1.500 EUR. Bei 50 EUR pro Wohnung und Jahr deckt ein Schadenfall, gestützt auf ein zeitgestempeltes Protokoll, den Tarif um ein Vielfaches ab.",
+    "cta": "Erstgespräch vereinbaren",
+    "pilotNote": "Starten Sie mit 3 bis 5 Wohnungen bei Ihren nächsten Aufenthalten."
+  },
+  "start": {
+    "title": "Testen Sie es zuerst an Ihren eigenen Wohnungen",
+    "body": "Senden Sie uns Ihre Anzahl an Wohnungen und Ihren Standort. Wir richten einen Pilot bei Ihren nächsten Aufenthalten ein und zeigen Ihnen das Protokoll, das dabei entsteht.",
+    "cta": "Kontaktieren Sie uns",
+    "ctaSecondary": "Preise ansehen",
+    "noInstall": "Nichts zu installieren. Es funktioniert über einen Link im mobilen Browser."
+  },
+  "footer": {
+    "tagline": "Ein zeitgestempeltes Zustandsprotokoll für jede Wohnung und jeden Aufenthalt.",
+    "contactLabel": "Kontakt",
+    "rights": "Alle Rechte vorbehalten."
+  }
+}

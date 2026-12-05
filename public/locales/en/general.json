@@ -97,8 +97,6 @@
     "language": "Language",
     "signOut": "Sign out",
     "signIn": "Sign in",
-    "guestUser": "Guest",
-    "guestSubtitle": "Welcome to your stay",
     "userFallback": "User"
   },
   "common": {

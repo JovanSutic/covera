@@ -8,6 +8,7 @@ import { useSession, useSessionStore } from "@/lib/router/AppContext";
 import { buildPath, appPaths } from "@/lib/router";
 import { LANGUAGE_OPTIONS, SUPPORTED_LANGS, withLang } from "@/lib/router/lang";
 import { cn } from "@/lib/utils";
+import { HomeSectionLinks } from "./home/HomeSectionLinks";
 import CustomSelect from "./formItems/Select";
 
 export default function Header() {
@@ -80,6 +81,8 @@ export default function Header() {
           </span>
         </div>
 
+        <HomeSectionLinks />
+
         <div className="flex items-center gap-3">
           {isLoading ? (
             <div className="h-9 w-9 animate-pulse rounded-full bg-gray-100 dark:bg-gray-800" />
@@ -115,11 +118,7 @@ function ProfileDropdown({
 
   const displayName = user
     ? `${user.firstName || ""} ${user.lastName || ""}`.trim() || t("header.userFallback", "User")
-    : t("header.guestUser", "Guest");
-
-  const displaySubtitle = user
-    ? user.email
-    : t("header.guestSubtitle", "Welcome to your stay");
+    : "";
 
   const initials = user
     ? `${user?.firstName?.charAt(0) || ""}${user?.lastName?.charAt(0) || ""}`.toUpperCase() || "U"
@@ -161,9 +160,11 @@ function ProfileDropdown({
           <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">
             {displayName}
           </p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
-            {displaySubtitle}
-          </p>
+          {user && (
+            <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
+              {user.email}
+            </p>
+          )}
         </div>
 
         <div className="my-1 border-t border-gray-100 dark:border-gray-800" />
