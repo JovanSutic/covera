@@ -27,7 +27,7 @@ const GOOGLE_LANG_MAP: Record<string, string> = {
 // Listing it was inert (`existsSync` guards it) but made `general.json`'s `common.` KEY
 // PREFIX read as though it lived outside the audited set, which is how the corruption in
 // `common.loadingImage` went unnoticed.
-const NAMESPACES = ["assets", "general", "guest", "host"];
+const NAMESPACES = ["assets", "general", "guest", "host", "home"];
 
 /**
  * Segmentation no longer depends on `<split/>`.
