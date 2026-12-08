@@ -6,9 +6,11 @@ dist/
 build/
 .vite/
 
-# Environment
+# Environment — the dev/prod records (.env.dev, .env.prod) are the frontend's build-time contract
+# and must never be committed. `.env` alone does not cover them: git has no prefix rule.
 .env
-.env.local
+.env.*
+!.env.example
 
 
 # Logs
