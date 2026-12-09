@@ -1,0 +1,50 @@
+name: CI
+
+# The pull-request gate. deploy.yml / deploy-dev.yml run on push, so they can only report a
+# failure *after* it has merged and begun to deploy. This runs on the pull request, which is
+# what a ruleset's required status check reads.
+#
+# The job name matters: `ci` is the string to add to the required-status-checks list of BOTH the
+# `develop` and `main` rulesets. Renaming the job without updating the rulesets silently stops
+# enforcing it — GitHub then waits for a check that never reports.
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      # `npm run gate` is `tsc -b && eslint . --quiet && vitest run` — the same command the
+      # operator runs locally, so a green local run means a green CI run.
+      #
+      # It DOES need a `.env`. `src/lib/supabase.ts` throws at module load when
+      # VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY is absent, and 26 test files reach it
+      # through `src/lib/api/api.ts`. No test asserts a real value — they only need the names
+      # present and URL-shaped — so these placeholders are enough, and the gate stays
+      # independent of any Environment's secrets.
+      - name: Write placeholder .env
+        run: |
+          cat > .env <<'EOF'
+          VITE_BASE_URL=https://ci.invalid
+          VITE_API_DOCS_URL=https://ci.invalid/openapi.json
+          VITE_SUPABASE_URL=https://ci-placeholder.supabase.co
+          VITE_SUPABASE_ANON_KEY=ci-placeholder-key
+          VITE_R2_IMAGE_URL=https://pub-ci-placeholder.r2.dev
+          EOF
+
+      - name: Gate
+        run: npm run gate

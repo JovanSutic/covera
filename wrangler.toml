@@ -1,0 +1,33 @@
+name = "covera"
+compatibility_date = "2026-06-01"
+
+# The frontend is a static build: `npm run build` writes ./dist and this worker serves it.
+# `not_found_handling` is required — the app uses createBrowserRouter (browser history), so a
+# deep link like /host/reservations must fall back to index.html rather than 404.
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+
+# Dev keeps the existing worker and the existing URL. The name must match the worker that
+# Cloudflare's Git integration created, or `wrangler deploy` creates a *second* worker and the
+# old one keeps serving the old build. Confirm it before the first deploy.
+[env.dev]
+name = "covera"
+
+[env.dev.assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+
+# Prod is a new worker on the apex domain. `workers_dev = false` means it is reachable only
+# through coveralog.com — there is no workers.dev fallback URL.
+[env.prod]
+name = "covera-prod"
+workers_dev = false
+
+[env.prod.assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+
+[[env.prod.routes]]
+pattern = "coveralog.com"
+custom_domain = true
