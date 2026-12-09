@@ -1,0 +1,50 @@
+name: Deploy development
+
+on:
+  push:
+    branches:
+      - develop
+
+# Dev answers on covera.josutic-sutic.workers.dev and deploys the worker `covera`.
+# The GitHub Environment is named `development`; the wrangler environment is `dev`.
+# They are two different names for two different systems — do not cross them.
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: development
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Vite inlines VITE_* at build time and reads them from `.env` — not from `.env.dev`,
+      # which is a human record of the same values. So the build needs a real `.env`, written
+      # here from this Environment's secrets. `npm run build` also runs `prebuild`
+      # (`api:generate`), which reads VITE_API_DOCS_URL from the same file, so the `.env` must
+      # exist before the build, not after.
+      - name: Write .env
+        run: |
+          cat > .env <<'EOF'
+          VITE_BASE_URL=${{ secrets.VITE_BASE_URL }}
+          VITE_API_DOCS_URL=${{ secrets.VITE_API_DOCS_URL }}
+          VITE_SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY=${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_R2_IMAGE_URL=${{ secrets.VITE_R2_IMAGE_URL }}
+          EOF
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy --env dev
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
