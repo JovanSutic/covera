@@ -1,0 +1,48 @@
+name: Deploy production
+
+on:
+  push:
+    branches:
+      - main
+
+# Prod answers on coveralog.com and deploys the worker `covera-prod`.
+# The GitHub Environment is named `production`; the wrangler environment is `prod`.
+# They are two different names for two different systems — do not cross them.
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Same mechanism as deploy-dev.yml, with prod's values. `api:generate` reads
+      # VITE_API_DOCS_URL from this file, so the prod build regenerates the client from
+      # https://api.coveralog.com/openapi.json — prod's API must be live for this to succeed.
+      - name: Write .env
+        run: |
+          cat > .env <<'EOF'
+          VITE_BASE_URL=${{ secrets.VITE_BASE_URL }}
+          VITE_API_DOCS_URL=${{ secrets.VITE_API_DOCS_URL }}
+          VITE_SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY=${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_R2_IMAGE_URL=${{ secrets.VITE_R2_IMAGE_URL }}
+          EOF
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy --env prod
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
