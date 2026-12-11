@@ -97,8 +97,8 @@ export function useReservationActions({
   /** The camera button's tooltip, derived from the helper's state — never recomputed. */
   const takeShotsTooltip = (): string => {
     switch (proofWindow.state) {
-      case "ALREADY_SUBMITTED":
-        return t("reservationActionsCell.tooltip.hasSubmittedProofs");
+      case "APPROVED":
+        return t("reservationActionsCell.tooltip.photosApproved");
       case "EXPIRED":
         return t("reservationActionsCell.tooltip.isTooLate");
       case "TOO_EARLY":

@@ -31,6 +31,14 @@ export interface SiblingStay extends ProofWindowSubject {
 
 export interface ActionWindowSubject extends ProofWindowSubject {
   id: string;
+  /**
+   * The inspection action's own precondition, which is NOT the window's (feature 58,
+   * D32): `POST /inspections` refuses with `INSPECTION_NO_PHOTO_PROOF` and COVERED
+   * does not imply it, so the field stays part of this module's rule. It used to
+   * arrive through `ProofWindowSubject`; the window stopped needing it once approval
+   * became `photosApproved`, so it is declared here instead — where it is read.
+   */
+  hasPhotoProof?: boolean | null;
   /** D16: set by `confirmAirbnbFiling` in the same write that files the claim. */
   claimFiled?: boolean;
   /**

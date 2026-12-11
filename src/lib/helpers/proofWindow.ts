@@ -1,15 +1,12 @@
 /** D9: the window arithmetic, defined once. See `getProofWindowState` below. */
 export const PROOF_WINDOW_FALLBACK_HOURS = 4;
 
-/** After check-in the window stays open exactly this long, then closes for good. */
-export const PROOF_WINDOW_GRACE_MS = 60 * 60 * 1000;
-
 export type ProofWindowStateName =
   | "NOT_STARTED"
   | "TOO_EARLY"
   | "OPEN"
   | "EXPIRED"
-  | "ALREADY_SUBMITTED";
+  | "APPROVED";
 
 /**
  * Everything the three surfaces need in order to agree about "can this host take
@@ -23,13 +20,24 @@ export interface ProofWindowState {
   checkInTime: number | null;
   /** The window's opening instant, in epoch ms, or `null` when there is no check-in. */
   windowStartTime: number | null;
-  /** The closing instant — check-in plus one hour — or `null`. */
+  /**
+   * The closing instant — the effective check-in itself (D29), or `null`.
+   *
+   * It used to be check-in plus one hour. Feature 58 removed the grace: photos are
+   * taken and retaken only BEFORE the stay starts, and the host's own approval
+   * deadline is the same instant (backend D14), so a grace here would let a retake
+   * land after the collection could still be signed off.
+   */
   windowEndTime: number | null;
   windowHours: number;
   /** Whole hours until the window opens; `0` unless the state is `TOO_EARLY`. */
   hoursUntilWindow: number;
-  /** Whether the host has already satisfied the reservation. */
-  hasSubmittedProofs: boolean;
+  /**
+   * Whether the host has approved the collection (D28). This is the lock, and it is
+   * read from `photosApproved` ALONE — never from `status`, which has four other
+   * values and is host-editable (invariant 12).
+   */
+  isApproved: boolean;
   /** True once the effective check-out — the alternative when one is set — has passed (D3). */
   isPast: boolean;
   /** True once the plain check-out has passed. The alternative, if any, is ignored (D3). */
@@ -47,7 +55,7 @@ export interface ProofWindowSubject {
   checkInDatetime: string | null;
   alternativeCheckInDatetime?: string | null;
   proofWindowHours?: number | null;
-  hasPhotoProof?: boolean | null;
+  photosApproved?: boolean | null;
   status?: string | null;
   alternativeCheckOutDatetime?: string | null;
   /** The plain check-out. Optional so the type stays satisfiable without it (D2a). */
@@ -57,18 +65,17 @@ export interface ProofWindowSubject {
 /**
  * D9: the ONLY computation of "can this host take shots". The table's menu, the
  * reservation page's proof section and the guide page's own precondition all call
- * this. It is the arithmetic that used to be inline in `ReservationActionsCell`
- * (effective check-in; `proofWindowHours ?? 4`; check-in − windowHours through
- * check-in + 1h; the too-early/too-late/already-submitted flags), lifted verbatim
- * so the button that offers the action and the page that refuses it cannot drift.
+ * this.
  *
  * `now` is a parameter, not `Date.now()`, so the caller owns the clock and the
  * behaviour is testable without faking timers. Callers render once with `Date.now()`
  * captured at render — the same thing the old inline version did.
  *
- * ORDER OF THE CHECKS IS THE BEHAVIOUR. `ALREADY_SUBMITTED` is tested before the
- * window bounds: a host who has submitted must see "already submitted" even if the
- * clock has since run past the close, which is what the inline version did.
+ * ORDER OF THE CHECKS IS THE BEHAVIOUR. `APPROVED` is tested before the window
+ * bounds: a host who has approved the collection must see "approved" even if the
+ * clock has since run past the close, because that is the truer statement about what
+ * happened. This replaces the old `ALREADY_SUBMITTED` check, which had the same
+ * precedence and asked about `hasPhotoProof` instead (D28).
  */
 export function getProofWindowState(
   reservation: ProofWindowSubject,
@@ -93,11 +100,10 @@ export function getProofWindowState(
       ? null
       : checkInTime - windowHours * 60 * 60 * 1000;
 
-  const windowEndTime =
-    checkInTime === null ? null : checkInTime + PROOF_WINDOW_GRACE_MS;
+  // D29: the window CLOSES at check-in. No grace.
+  const windowEndTime = checkInTime;
 
-  const hasSubmittedProofs =
-    Boolean(reservation.hasPhotoProof) || reservation.status === "COVERED";
+  const isApproved = Boolean(reservation.photosApproved);
 
   // D3: the same precedence the check-in already uses — the alternative wins when one is set.
   // A missing or unparseable value reads as "not past": a reservation with no usable check-out
@@ -114,7 +120,7 @@ export function getProofWindowState(
     checkInTime,
     windowStartTime,
     windowEndTime,
-    hasSubmittedProofs,
+    isApproved,
     now,
   });
 
@@ -131,7 +137,7 @@ export function getProofWindowState(
       isTooEarly && windowStartTime !== null
         ? Math.ceil((windowStartTime - now) / (1000 * 60 * 60))
         : 0,
-    hasSubmittedProofs,
+    isApproved,
     isPast,
     isPastEnd,
     canTakeShots: state === "OPEN",
@@ -142,16 +148,16 @@ function resolveState({
   checkInTime,
   windowStartTime,
   windowEndTime,
-  hasSubmittedProofs,
+  isApproved,
   now,
 }: {
   checkInTime: number | null;
   windowStartTime: number | null;
   windowEndTime: number | null;
-  hasSubmittedProofs: boolean;
+  isApproved: boolean;
   now: number;
 }): ProofWindowStateName {
-  if (hasSubmittedProofs) return "ALREADY_SUBMITTED";
+  if (isApproved) return "APPROVED";
 
   // No usable check-in: nothing to open a window around.
   if (
@@ -163,7 +169,11 @@ function resolveState({
   }
 
   if (now < windowStartTime) return "TOO_EARLY";
-  if (now > windowEndTime) return "EXPIRED";
+
+  // `>=`, not `>`: the window closes AT check-in (D29). The old bound was check-in
+  // plus an hour and used `>`, so the exact instant was open; at the new bound the
+  // exact instant is closed, and a test asserts it.
+  if (now >= windowEndTime) return "EXPIRED";
 
   return "OPEN";
 }

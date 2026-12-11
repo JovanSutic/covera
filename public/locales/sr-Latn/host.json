@@ -40,7 +40,7 @@
       "createError": "Kreiranje inspekcije gostiju nije uspelo. Pokušajte ponovo."
     },
     "tooltip": {
-      "hasSubmittedProofs": "Fotografije sa inspekcije su već poslate",
+      "photosApproved": "Fotografije za ovu rezervaciju su već odobrene",
       "isTooLate": "Prozor za inspekciju je zatvoren (istekao 1 sat nakon prijave)",
       "isTooEarly": "Prozor za inspekciju se otvara {{windowHours}}h pre prijave (za ~{{hoursUntilWindow}}h)",
       "active": "Prozor za inspekciju je aktivan! Kliknite da snimite dokaz fotografije",
@@ -231,7 +231,7 @@
       "status": {
         "open": "Prozor za probu je otvoren — sada možete da snimite fotografije.",
         "tooEarly": "Prozor za proveru se otvara {{windowHours}}h pre prijave, za oko {{hoursUntilWindow}}h.",
-        "submitted": "Dostavljeni su foto dokazi za ovu rezervaciju.",
+        "approved": "Domaćin je odobrio foto dokaze za ovu rezervaciju.",
         "expired": "Prozor za proveru je zatvoren i nijedna fotografija nije poslata na vreme.",
         "notStarted": "Ova rezervacija nema datum prijave, tako da se prozor za proveru ne može izračunati.",
         "disputed": "Ova rezervacija je sporna. Pregledajte fotografije pre nego što se vaš boravak reši.",

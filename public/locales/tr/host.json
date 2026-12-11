@@ -40,7 +40,7 @@
       "createError": "Misafir incelemesi oluşturulamadı. Lütfen tekrar deneyin."
     },
     "tooltip": {
-      "hasSubmittedProofs": "Muayene fotoğrafları zaten gönderildi",
+      "photosApproved": "Bu rezervasyonun fotoğrafları zaten onaylandı",
       "isTooLate": "Denetim penceresi kapandı (girişten 1 saat sonra sona erdi)",
       "isTooEarly": "Denetim penceresi check-in işleminden {{windowHours}}h önce açılıyor (~{{hoursUntilWindow}}h içinde)",
       "active": "Denetim penceresi etkin! Fotoğraf kanıtı yakalamak için tıklayın",
@@ -231,7 +231,7 @@
       "status": {
         "open": "Prova penceresi açık — şimdi fotoğraf çekebilirsiniz.",
         "tooEarly": "Prova penceresi check-in işleminden {{windowHours}}h önce, yaklaşık {{hoursUntilWindow}}h içinde açılıyor.",
-        "submitted": "Bu rezervasyonun fotoğraflı provaları gönderildi.",
+        "approved": "Ev sahibi bu rezervasyonun fotoğraf kanıtlarını onayladı.",
         "expired": "Prova penceresi kapandı ve hiçbir fotoğraf zamanında gönderilmedi.",
         "notStarted": "Bu rezervasyonun giriş tarihi yoktur, dolayısıyla prova penceresi hesaplanamaz.",
         "disputed": "Bu rezervasyona itiraz ediliyor. Konaklamanız kararlaştırılmadan önce fotoğrafları inceleyin.",

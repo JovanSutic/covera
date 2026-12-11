@@ -130,10 +130,10 @@ describe("proofStatusCopy", () => {
   });
 
   it("maps each remaining window state to its own line and tone", () => {
-    expect(proofStatusCopy({ state: "ALREADY_SUBMITTED", status: "COVERED" })).toEqual({
+    expect(proofStatusCopy({ state: "APPROVED", status: "COVERED" })).toEqual({
       tone: "success",
       statusKey: "apartmentReservationsManager.status.COVERED",
-      bodyKey: "reservationPage.proof.status.submitted",
+      bodyKey: "reservationPage.proof.status.approved",
     });
     expect(proofStatusCopy({ state: "TOO_EARLY", status: "PENDING_PROOF" }).bodyKey).toBe(
       "reservationPage.proof.status.tooEarly",
@@ -157,7 +157,7 @@ describe("proofStatusCopy", () => {
     "TOO_EARLY",
     "OPEN",
     "EXPIRED",
-    "ALREADY_SUBMITTED",
+    "APPROVED",
   ] as const;
 
   const EVERY_STATUS = [
@@ -184,7 +184,7 @@ describe("proofStatusCopy", () => {
         "reservationPage.proof.status.notStarted",
         "reservationPage.proof.status.open",
         "reservationPage.proof.status.settled",
-        "reservationPage.proof.status.submitted",
+        "reservationPage.proof.status.approved",
         "reservationPage.proof.status.tooEarly",
       ].sort(),
     );

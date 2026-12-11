@@ -410,7 +410,7 @@ export default function InspectionGuidePage() {
         <PageTitle
           title={t("inspectionGuidePage.unavailable.title")}
           subtitle={t(
-            window.state === "ALREADY_SUBMITTED"
+            window.state === "APPROVED"
               ? "inspectionGuidePage.unavailable.alreadySubmitted"
               : window.state === "EXPIRED"
                 ? "inspectionGuidePage.unavailable.expired"

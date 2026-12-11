@@ -73,10 +73,12 @@ const STATUS_KEYS: Record<string, string> = {
  *   1. A disputed reservation is the most urgent thing the section can say, and it
  *      outranks everything: it is the reason the host opened this page.
  *   2. A closed or resolved claim is finished business, whatever the window says.
- *   3. Otherwise the WINDOW decides. EXPIRED before COVERED is deliberate: a host
+ *   3. Otherwise the WINDOW decides. EXPIRED before APPROVED is deliberate: a host
  *      whose window closed with nothing submitted is the case that most needs
- *      saying, and rating it on `status === "COVERED"` alone would call it success.
- *   4. Then the window's four remaining states in their own precedence.
+ *      saying. The approval itself is the window's own `isApproved`, computed from
+ *      `photosApproved` alone — never from `status`, which has four other values and
+ *      is host-editable (invariant 12).
+ *   4. Then the window's five remaining states in their own precedence.
  *
  * The argument is a flat `{ state, status }` rather than the whole window object so
  * the function is trivially testable and cannot reach past what it is given.
@@ -102,8 +104,8 @@ export function proofStatusCopy({
     return { tone: "danger", statusKey, bodyKey: "reservationPage.proof.status.expired" };
   }
 
-  if (state === "ALREADY_SUBMITTED") {
-    return { tone: "success", statusKey, bodyKey: "reservationPage.proof.status.submitted" };
+  if (state === "APPROVED") {
+    return { tone: "success", statusKey, bodyKey: "reservationPage.proof.status.approved" };
   }
 
   if (state === "TOO_EARLY") {

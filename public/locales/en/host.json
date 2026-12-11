@@ -40,7 +40,7 @@
       "createError": "Failed to create guest inspection. Please try again."
     },
     "tooltip": {
-      "hasSubmittedProofs": "Inspection photos have already been submitted",
+      "photosApproved": "The photos for this reservation have already been approved",
       "isTooLate": "Inspection window has closed (expired 1 hour past check-in)",
       "isTooEarly": "Inspection window opens {{windowHours}}h before check-in (in ~{{hoursUntilWindow}}h)",
       "active": "Inspection window active! Click to capture photo proof",
@@ -151,7 +151,7 @@
       "status": {
         "open": "The proof window is open — you can take the photos now.",
         "tooEarly": "The proof window opens {{windowHours}}h before check-in, in about {{hoursUntilWindow}}h.",
-        "submitted": "The photo proofs for this reservation have been submitted.",
+        "approved": "The host has approved the photo proofs for this reservation.",
         "expired": "The proof window has closed and no photos were submitted in time.",
         "notStarted": "This reservation has no check-in date, so the proof window cannot be calculated.",
         "disputed": "This reservation is under dispute. Review the photos before your stay is settled.",
