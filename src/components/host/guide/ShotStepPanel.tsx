@@ -202,16 +202,14 @@ export function ShotStepPanel({
           onGoToCurrent={onGoToCurrent}
         />
 
-        {/* D41/D42: the shooting instructions, as a section rather than a tooltip. */}
+        {/* D41/D42: the shooting instructions, as a section rather than a tooltip.
+            The head of the section is now the instruction to follow it. The shot type is
+            no longer a label of its own — the explanation sentence names it ("This is a
+            close-up photo, which means…") — and the chip at the top of the card still
+            carries the type, so nothing was lost by dropping that line. */}
         <div className="space-y-1 border-t border-gray-100 pt-4 dark:border-gray-800">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
             {t("shotGuide.card.instructionsTitle")}
-          </p>
-          <p className="text-xs text-gray-500 dark:text-gray-400">
-            {t("shotGuide.card.instructionsSubtitle")}
-          </p>
-          <p className="pt-2 text-sm font-semibold text-gray-900 dark:text-gray-100">
-            {t(`shotGuide.shotTypes.${shot.shotType}`, { defaultValue: shot.shotType })}
           </p>
           <p className="text-sm text-gray-600 dark:text-gray-300">
             {t(`shotGuide.typeExplanations.${shot.shotType}`)}
@@ -221,7 +219,10 @@ export function ShotStepPanel({
           </p>
         </div>
 
-        {/* D37/D38: what has to be legible in this photo. */}
+        {/* D37/D38: what has to be legible in this photo. The list is the asset's TYPE
+            (`asset_types.<code>` in the `assets` namespace), translated exactly as
+            `ShotStudioFlow` renders the same list — a photographer reads "Sofa & Couch",
+            which means something, rather than "Ikea Kivik 3-seat grey", which does not. */}
         <div className="space-y-1 border-t border-gray-100 pt-4 dark:border-gray-800">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
             {t("shotGuide.card.requiredTitle")}
@@ -229,7 +230,7 @@ export function ShotStepPanel({
           {requiredAssets.length > 0 ? (
             <ul className="list-disc space-y-1 pl-5 text-sm text-gray-600 dark:text-gray-300">
               {requiredAssets.map((asset) => (
-                <li key={asset.id}>{asset.name}</li>
+                <li key={asset.id}>{t(`asset_types.${asset.asset_type.code}`)}</li>
               ))}
             </ul>
           ) : (

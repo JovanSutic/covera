@@ -283,7 +283,8 @@ describe("the step's capture state", () => {
   });
 });
 
-const asset = (name: string) => ({ id: name, name, isActive: true }) as Asset;
+const asset = (name: string, code: string) =>
+  ({ id: name, name, isActive: true, asset_type: { code } }) as Asset;
 
 describe("the unified shot card (D37–D42)", () => {
   it("renders the shot's instructions as text, not behind a trigger", () => {
@@ -297,6 +298,18 @@ describe("the unified shot card (D37–D42)", () => {
     expect(screen.getByText("Stand at the door")).toBeInTheDocument();
     expect(screen.queryByLabelText(/instructions/i)).not.toBeInTheDocument();
 
+    // The head of the section is the instruction to follow it, and the shot type's own
+    // sentence sits between that head and the shot's text. The old label/subtitle pair is
+    // gone: `instructionsSubtitle` must not be rendered, and its key no longer exists in
+    // any locale, so the lookup below would fail on the component, not on the mock.
+    expect(screen.getByText("shotGuide.card.instructionsTitle")).toBeInTheDocument();
+    expect(
+      screen.queryByText("shotGuide.card.instructionsSubtitle"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText("shotGuide.typeExplanations.SWEEP_ONLY"),
+    ).toBeInTheDocument();
+
     // The empty state moved here with the text: the key stays, its home is the section.
     unmount();
     const blank = threePending();
@@ -306,16 +319,25 @@ describe("the unified shot card (D37–D42)", () => {
     expect(screen.getByText("shotGuide.instructions.empty")).toBeInTheDocument();
   });
 
-  it("lists the required assets by name, and says so when none are linked", () => {
+  it("lists the required assets by their translated TYPE, not by name, and says so when none are linked", () => {
     const { unmount } = render(
       <Harness
         initial={threePending()}
-        requiredAssets={[asset("Sofa"), asset("Rug")]}
+        requiredAssets={[
+          asset("Ikea Kivik 3-seat grey", "SOFA_COUCH"),
+          asset("Persian runner", "CARPET_RUG"),
+        ]}
       />,
     );
 
-    expect(screen.getByText("Sofa")).toBeInTheDocument();
-    expect(screen.getByText("Rug")).toBeInTheDocument();
+    // The key is asserted, not the English: `test-setup.ts` mocks `t` to return its key, so
+    // these two lines are what pins the lookup to `asset_types.<asset_type.code>` — the same
+    // lookup `ShotStudioFlow` makes. The asset's own name must not appear: a photographer
+    // reads "Sofa & Couch", which means something, not a product name that does not.
+    expect(screen.getByText("asset_types.SOFA_COUCH")).toBeInTheDocument();
+    expect(screen.getByText("asset_types.CARPET_RUG")).toBeInTheDocument();
+    expect(screen.queryByText("Ikea Kivik 3-seat grey")).not.toBeInTheDocument();
+    expect(screen.queryByText("Persian runner")).not.toBeInTheDocument();
 
     // An empty list is a statement about the shot, not a failure to load — the page owns
     // the loading and error branches, and this component must not grow one.
