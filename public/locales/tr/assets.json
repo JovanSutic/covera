@@ -208,6 +208,7 @@
     "review": {
       "title": "Tüm fotoğraflar toplandı",
       "description": "Bu konaklama için tüm {{total}} fotoğraflarını çektiniz.",
+      "retakeOnly": "Yalnızca yeniden çektiğin {{count}} fotoğraf yüklenecek.",
       "checklist": "Göndermeden önce yukarıdaki fotoğraf listesini kontrol edin. Kanıtlar gönderildikten sonra bu rezervasyona göre kaydedilir ve değiştirilemez.",
       "submit": "Fotoğrafları gönderin"
     },

@@ -208,6 +208,7 @@
     "review": {
       "title": "Sve fotografije su prikupljene",
       "description": "Proverite gornju listu fotografija pre nego što pošaljete. Kada se predaju, dokazi se evidentiraju uz ovu rezervu i ne mogu se menjati.",
+      "retakeOnly": "Biće otpremljeno samo {{count}} ponovo snimljenih fotografija.",
       "checklist": "Pošaljite fotografije",
       "submit": "Želite da napustite vodič?"
     },

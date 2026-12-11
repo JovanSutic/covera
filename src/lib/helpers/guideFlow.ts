@@ -216,3 +216,22 @@ export function confirmationProgress(
 ): { completed: number; total: number } {
   return { completed, total: shots.length };
 }
+
+/**
+ * D43: a shot is DIRTY when it carries a `rawFile` — a photo this session actually
+ * took — and not when it merely carries a `capturedImageUrl`, which prepopulation
+ * sets from the server (step 7.2).
+ *
+ * That distinction is the whole of "send only the retaken ones". It is named here
+ * rather than left implicit in `submitInspectionPhotos`'s filter because three places
+ * need the same answer — the upload filter, the review screen's count, and the tests
+ * — and a rule with three readers is a rule that should exist once.
+ */
+export function isDirty(shot: CapturedApartmentShot | undefined): boolean {
+  return Boolean(shot?.rawFile);
+}
+
+/** How many shots this session actually took. The review screen's "will be uploaded". */
+export function dirtyCount(shots: CapturedApartmentShot[]): number {
+  return shots.filter(isDirty).length;
+}

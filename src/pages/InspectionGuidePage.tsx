@@ -1,35 +1,44 @@
 import { useMemo } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+import type { ShotWithAssets } from "@/api/generated/requests/types.gen";
 import PageLayout from "@/components/layout/PageLayout";
 import PageTitle from "@/components/PageTitle";
 import { InspectionGuideFlow } from "@/components/host/guide/InspectionGuideFlow";
 import { BackLink } from "@/components/shared/BackLink";
 import { useApartment } from "@/lib/api/queries/apartment";
 import { useAssets } from "@/lib/api/queries/assets";
-import { useReferencePhotos } from "@/lib/api/queries/referencePhotos";
+import {
+  referencePhotosQueryKey,
+  useReferencePhotos,
+} from "@/lib/api/queries/referencePhotos";
 import { useReservation } from "@/lib/api/queries/reservation";
-import { useShots } from "@/lib/api/queries/shots";
+import {
+  reservationPhotosQueryKey,
+  useReservationPhotos,
+} from "@/lib/api/queries/reservationPhotos";
+import { shotsQueryKey, useShots } from "@/lib/api/queries/shots";
 import { PREFETCH_STALE_TIME_MS } from "@/lib/api/queries/shared";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 import {
   fetchApartmentWithAccess,
   fetchAssetsWithAccess,
   fetchReferencePhotosWithAccess,
+  fetchReservationPhotosWithAccess,
   fetchReservationWithAccess,
   fetchShotsWithAccess,
 } from "@/lib/api/specialAccess";
+import { prepopulateShots } from "@/lib/helpers/prepopulateShots";
 import { getProofWindowState } from "@/lib/helpers/proofWindow";
 import { addClientId } from "@/lib/helpers/uuid";
 import {
   submitInspectionPhotos,
   type CapturedApartmentShot,
 } from "@/lib/api/submitPhotoProofs";
-import { appPaths, buildPath, useRouteParams } from "@/lib/router";
-import { withLang } from "@/lib/router/lang";
+import { appPaths, useRouteParams } from "@/lib/router";
 
 /**
  * D2/D8: the capture flow as a page rather than a dialog.
@@ -83,6 +92,38 @@ const guestShotsKey = (
   apartmentId ?? "",
 ];
 
+const guestPhotosKey = (
+  accessId: string | null,
+  reservationId: string | undefined,
+) => [
+  ...QUERY_ACTIONS.RESERVATIONS_GET_PHOTOS,
+  "access",
+  accessId ?? "",
+  reservationId ?? "",
+];
+
+/**
+ * Step 7.4: the guest's reference-photos key. It is named for the same reason the three
+ * above are (see the comment on the group): the hook that reads it and the submit
+ * mutation that invalidates it must not each build their own copy.
+ */
+const guestReferencePhotosKey = (
+  accessId: string | null,
+  reservationId: string | undefined,
+) => [
+  ...QUERY_ACTIONS.RESERVATIONS_GET_REFERENCE_PHOTOS,
+  "access",
+  accessId ?? "",
+  reservationId ?? "",
+];
+
+/**
+ * Step 7.2: the ONE empty photo list. `reservationPhotos ?? []` would mint a new array
+ * on every render while the read is empty, and the prepopulation memo's dependency on it
+ * would recompute a new shot list every render — which remounts every step of the flow.
+ */
+const NO_PHOTOS: ShotWithAssets[] = [];
+
 function useReservationWithAccess(
   reservationId: string | undefined,
   accessId: string | null,
@@ -117,6 +158,19 @@ function useShotsWithAccess(
   });
 }
 
+function useReservationPhotosWithAccess(
+  reservationId: string | undefined,
+  accessId: string | null,
+) {
+  return useQuery({
+    queryKey: guestPhotosKey(accessId, reservationId),
+    queryFn: ({ signal }) =>
+      fetchReservationPhotosWithAccess(reservationId!, accessId!, signal),
+    enabled: Boolean(reservationId) && Boolean(accessId),
+    staleTime: PREFETCH_STALE_TIME_MS,
+  });
+}
+
 function useAssetsWithAccess(
   apartmentId: string | undefined,
   accessId: string | null,
@@ -134,12 +188,7 @@ function useReferencePhotosWithAccess(
   accessId: string | null,
 ) {
   return useQuery({
-    queryKey: [
-      ...QUERY_ACTIONS.RESERVATIONS_GET_REFERENCE_PHOTOS,
-      "access",
-      accessId ?? "",
-      reservationId ?? "",
-    ],
+    queryKey: guestReferencePhotosKey(accessId, reservationId),
     queryFn: ({ signal }) =>
       fetchReferencePhotosWithAccess(reservationId!, accessId!, signal),
     enabled: Boolean(reservationId) && Boolean(accessId),
@@ -148,8 +197,7 @@ function useReferencePhotosWithAccess(
 }
 
 export default function InspectionGuidePage() {
-  const { t, i18n } = useTranslation("host");
-  const navigate = useNavigate();
+  const { t } = useTranslation("host");
   const queryClient = useQueryClient();
 
   const { apartmentId, reservationId } = useRouteParams(
@@ -188,6 +236,13 @@ export default function InspectionGuidePage() {
     isGuest ? undefined : reservationId,
   );
 
+  // D44: the photos already stored for this stay, which prepopulation maps onto the
+  // shots. Disabled on the guest branch for the reason every host hook here is — the
+  // guest reads it through `useReservationPhotosWithAccess` (invariant 11).
+  const { data: reservationPhotos } = useReservationPhotos(
+    isGuest ? undefined : reservationId,
+  );
+
   const guestReservation = useReservationWithAccess(
     isGuest ? reservationId : undefined,
     accessId,
@@ -202,8 +257,18 @@ export default function InspectionGuidePage() {
     isGuest ? reservationId : undefined,
     accessId,
   );
+  const guestPhotos = useReservationPhotosWithAccess(
+    isGuest ? reservationId : undefined,
+    accessId,
+  );
 
-  const preparedShots = useMemo(() => addClientId(shots), [shots]);
+  const imageBaseUrl = import.meta.env.VITE_R2_IMAGE_URL as string;
+
+  const reservationPhotoList = reservationPhotos ?? NO_PHOTOS;
+  const preparedShots = useMemo(
+    () => prepopulateShots(addClientId(shots), reservationPhotoList, imageBaseUrl),
+    [shots, reservationPhotoList, imageBaseUrl],
+  );
 
   /**
    * D3/D4: the guest's own step list. Memoized on the READ's data rather than on a
@@ -212,17 +277,15 @@ export default function InspectionGuidePage() {
    * render would remount every step of the flow.
    */
   const guestShotsData = guestShots.data;
+  const guestPhotoList = guestPhotos.data ?? NO_PHOTOS;
   const preparedGuestShots = useMemo(
-    () => addClientId(guestShotsData ?? []),
-    [guestShotsData],
-  );
-
-  const reservationPath = withLang(
-    buildPath(appPaths.hostReservation, {
-      id: apartmentId,
-      reservationId,
-    }),
-    i18n.language,
+    () =>
+      prepopulateShots(
+        addClientId(guestShotsData ?? []),
+        guestPhotoList,
+        imageBaseUrl,
+      ),
+    [guestShotsData, guestPhotoList, imageBaseUrl],
   );
 
   const apartmentName = apartment?.name;
@@ -240,43 +303,47 @@ export default function InspectionGuidePage() {
         accessId: accessId ?? undefined,
       }),
     onSuccess: () => {
-      // The same pair the reservation page's own actions invalidate: the detail
-      // entry (which now reads COVERED) and the list that shows its status chip.
+      // D47: BOTH branches now invalidate and STAY. The host used to be sent to the
+      // reservation page; staying is what makes "submit, then spot a bad photo, then
+      // retake it" possible without losing the URL.
+      //
+      // Invariant 7: every read this page makes is re-read, on the branch that made it.
+      // The pair the reservation page's own actions invalidate — the detail entry and
+      // the list that shows its status chip — plus the photos just uploaded, the shots
+      // they were taken against, and last stay's reference photos, which the upload has
+      // just made stale.
       queryClient.invalidateQueries({
         queryKey: [...QUERY_ACTIONS.RESERVATIONS_GET_ID, reservationId],
       });
       queryClient.invalidateQueries({
         queryKey: [...QUERY_ACTIONS.RESERVATIONS_GET_BY_APARTMENT, apartmentId],
       });
+      queryClient.invalidateQueries({
+        queryKey: isGuest
+          ? guestPhotosKey(accessId, reservationId)
+          : reservationPhotosQueryKey(reservationId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: isGuest
+          ? guestShotsKey(accessId, apartmentId)
+          : shotsQueryKey(apartmentId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: isGuest
+          ? guestReferencePhotosKey(accessId, reservationId)
+          : referencePhotosQueryKey(reservationId),
+      });
 
-      toast.success(t("inspectionGuidePage.toast.submitSuccess"));
-
-      // D3: a guest STAYS here. The reservation route is host-gated and a guest holds
-      // no session, so navigating to it would land on a refusal. What must re-run is
-      // this page's own three reads — the stay (now COVERED), the photos just
-      // uploaded, and the shots they were taken against.
+      // D3: a guest STAYS here for a second reason — the reservation route is host-gated
+      // and a guest holds no session, so navigating to it would land on a refusal. What
+      // must re-run is this page's own reads, under the guest's access-scoped keys.
       if (isGuest) {
         queryClient.invalidateQueries({
           queryKey: guestReservationKey(accessId, reservationId),
         });
-        queryClient.invalidateQueries({
-          queryKey: guestShotsKey(accessId, apartmentId),
-        });
-        return;
       }
 
-      // D28: the shots are read under this key, and the eager count phase 4 renders
-      // comes from it. Without this the host returns to a stale "no photos captured
-      // yet" — exactly the bug prep §4 asks to fix.
-      queryClient.invalidateQueries({
-        queryKey: [
-          ...QUERY_ACTIONS.INSPECTION_GET_BY_ID,
-          reservation?.inspection?.id ?? "",
-        ],
-      });
-      // D17's destination: the reservation the proofs belong to, which now renders
-      // the "already submitted" state and the photo control.
-      navigate(reservationPath);
+      toast.success(t("inspectionGuidePage.toast.submitSuccess"));
     },
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onError: (error: any) => {

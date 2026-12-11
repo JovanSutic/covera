@@ -15,6 +15,7 @@ import {
   advanceCursor,
   capturedCount,
   confirmationIndex,
+  dirtyCount,
   initialCursorIndex,
   inspectionGuideSteps,
   isCaptured,
@@ -100,6 +101,7 @@ export function InspectionGuideFlow({
       {isOnConfirmation ? (
         <GuideReviewScreen
           totalCount={shots.length}
+          dirtyCount={dirtyCount(shots)}
           isSubmitting={isSubmitting}
           onSubmit={() => onSubmit(shots)}
         />

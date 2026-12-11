@@ -108,6 +108,9 @@ export const appRoutes: readonly RouteNode[] = [
       // anonymous link holders and the resource's fetch is `withAuth()`.
       { resource: "referencePhotos", params: () => null },
       { resource: "assets", params: () => null },
+      // Declared for coverage, NOT prefetched — the same shape again. `useReservationPhotos`
+      // is the registered hook prepopulation reads (D44), and its fetch is `withAuth()`.
+      { resource: "reservationPhotos", params: () => null },
     ],
     handle: { crumb: "inspectionGuidePage.title" },
   },

@@ -2,6 +2,12 @@ import { useTranslation } from "react-i18next";
 
 interface GuideReviewScreenProps {
   totalCount: number;
+  /**
+   * D48: how many shots this session actually took. A reader who opens a half-collected
+   * stay sees every stored photo as captured, so `totalCount` alone would tell them
+   * "all 12 photos" while the upload carries four.
+   */
+  dirtyCount: number;
   isSubmitting: boolean;
   onSubmit: () => void;
 }
@@ -17,6 +23,7 @@ interface GuideReviewScreenProps {
  */
 export function GuideReviewScreen({
   totalCount,
+  dirtyCount,
   isSubmitting,
   onSubmit,
 }: GuideReviewScreenProps) {
@@ -34,6 +41,13 @@ export function GuideReviewScreen({
         <p className="text-sm text-gray-600 dark:text-gray-300">
           {t("shotGuide.review.description", { total: totalCount })}
         </p>
+        {/* D48: only when some photos are already stored does the sentence above need
+            qualifying. When every shot is dirty the description already says it. */}
+        {dirtyCount < totalCount && (
+          <p className="text-sm text-gray-600 dark:text-gray-300">
+            {t("shotGuide.review.retakeOnly", { count: dirtyCount })}
+          </p>
+        )}
       </div>
 
       <p className="rounded-xl bg-amber-500/10 p-3.5 text-xs font-medium leading-relaxed text-amber-700 dark:text-amber-400">

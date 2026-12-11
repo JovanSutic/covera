@@ -208,6 +208,7 @@
     "review": {
       "title": "Alle gesammelten Fotos",
       "description": "Sie haben alle {{total}} Fotos für diesen Aufenthalt aufgenommen.",
+      "retakeOnly": "Nur die {{count}} neu aufgenommenen Fotos werden hochgeladen.",
       "checklist": "Überprüfen Sie die Fotoliste oben, bevor Sie sie einreichen. Nach der Einreichung werden die Nachweise dieser Reservierung zugeordnet und können nicht mehr geändert werden.",
       "submit": "Fotos einreichen"
     },
