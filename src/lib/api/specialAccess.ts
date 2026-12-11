@@ -6,6 +6,7 @@ import {
   getIncidentsById,
   getReservationsById,
   getReservationsByIdPhotos,
+  getReservationsByIdReferencePhotos,
   getSpecialAccess,
   getSpecialAccessByAccessId,
   postSpecialAccess,
@@ -139,6 +140,21 @@ export async function fetchReservationPhotosWithAccess(
   });
 
   return response.data;
+}
+
+/** D23/D39: the previous stay's photos, for a guest holding a link. */
+export async function fetchReferencePhotosWithAccess(
+  reservationId: string,
+  accessId: string,
+  signal?: AbortSignal,
+) {
+  const response = await getReservationsByIdReferencePhotos({
+    ...publicApi(signal ? { signal } : {}),
+    path: { id: reservationId },
+    query: accessQuery(accessId),
+  });
+
+  return response.data ?? { photos: [] };
 }
 
 /** The claim read, for a guest holding a link (D3). */

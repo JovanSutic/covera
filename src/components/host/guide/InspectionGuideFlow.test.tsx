@@ -39,6 +39,8 @@ function renderFlow() {
           <InspectionGuideFlow
             initialShots={twoPending()}
             onSubmit={() => {}}
+            assets={[]}
+            referencePhotos={[]}
             renderCamera={(onCapture) => (
               <button
                 type="button"

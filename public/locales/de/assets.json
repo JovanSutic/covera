@@ -154,6 +154,20 @@
       "CLOSEUP": "Nahaufnahme",
       "FUNCTIONAL_ACTION": "Funktional / In Aktion"
     },
+    "typeExplanations": {
+      "SWEEP_ONLY": "Eine Weitaufnahme des ganzen Raums, von der Tür aus.",
+      "CLOSEUP": "Eine Nahaufnahme des Gegenstands, bildfüllend.",
+      "FUNCTIONAL_ACTION": "Der Gegenstand in Benutzung oder eingeschaltet, damit sein Zustand sichtbar ist."
+    },
+    "card": {
+      "instructionsTitle": "So gehst du dieses Foto an",
+      "instructionsSubtitle": "Richte dich beim Aufnehmen danach.",
+      "requiredTitle": "Gegenstände, die klar erkennbar sein müssen",
+      "requiredEmpty": "Für dieses Foto sind keine bestimmten Gegenstände verknüpft.",
+      "referenceTitle": "So wurde dieses Foto zuvor aufgenommen",
+      "referenceEmpty": "Für dieses Foto gibt es noch kein früheres Bild.",
+      "referenceAlt": "Früheres Foto: {{title}}"
+    },
     "noShots": "Für diese Wohnung sind keine Aufnahmen erforderlich",
     "instructions": {
       "trigger": "View shot instructions",

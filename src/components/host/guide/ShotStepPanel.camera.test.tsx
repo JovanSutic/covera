@@ -47,6 +47,7 @@ describe("the panel's own camera control (D30)", () => {
         onCapture={() => {}}
         onNext={() => {}}
         onGoToCurrent={() => {}}
+        requiredAssets={[]}
       />,
     );
 
@@ -74,6 +75,7 @@ describe("the panel's own camera control (D30)", () => {
         onCapture={onCapture}
         onNext={() => {}}
         onGoToCurrent={() => {}}
+        requiredAssets={[]}
       />,
     );
 

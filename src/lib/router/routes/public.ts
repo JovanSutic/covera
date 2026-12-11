@@ -103,6 +103,11 @@ export const appRoutes: readonly RouteNode[] = [
       // run `useApartment`'s `withAuth()` fetch on a route that admits anonymous
       // link holders, which is a 401 the page would then have to render around.
       { resource: "apartment", params: () => null },
+      // Declared for coverage, NOT prefetched — the same `params: () => null` shape
+      // step 5.2 used for `apartment`, for the same reason: this route admits
+      // anonymous link holders and the resource's fetch is `withAuth()`.
+      { resource: "referencePhotos", params: () => null },
+      { resource: "assets", params: () => null },
     ],
     handle: { crumb: "inspectionGuidePage.title" },
   },

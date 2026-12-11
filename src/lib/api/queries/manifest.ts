@@ -5,6 +5,7 @@ import * as fieldIngest from "./fieldIngest";
 import * as incident from "./incident";
 import * as incidents from "./incidents";
 import * as inspection from "./inspection";
+import * as referencePhotos from "./referencePhotos";
 import * as reservation from "./reservation";
 import * as reservationPhotos from "./reservationPhotos";
 import * as reservations from "./reservations";
@@ -35,6 +36,7 @@ const MODULES = {
   incident,
   incidents,
   inspection,
+  referencePhotos,
   reservation,
   reservationPhotos,
   reservations,

@@ -9,12 +9,16 @@ import PageTitle from "@/components/PageTitle";
 import { InspectionGuideFlow } from "@/components/host/guide/InspectionGuideFlow";
 import { BackLink } from "@/components/shared/BackLink";
 import { useApartment } from "@/lib/api/queries/apartment";
+import { useAssets } from "@/lib/api/queries/assets";
+import { useReferencePhotos } from "@/lib/api/queries/referencePhotos";
 import { useReservation } from "@/lib/api/queries/reservation";
 import { useShots } from "@/lib/api/queries/shots";
 import { PREFETCH_STALE_TIME_MS } from "@/lib/api/queries/shared";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 import {
   fetchApartmentWithAccess,
+  fetchAssetsWithAccess,
+  fetchReferencePhotosWithAccess,
   fetchReservationWithAccess,
   fetchShotsWithAccess,
 } from "@/lib/api/specialAccess";
@@ -113,6 +117,36 @@ function useShotsWithAccess(
   });
 }
 
+function useAssetsWithAccess(
+  apartmentId: string | undefined,
+  accessId: string | null,
+) {
+  return useQuery({
+    queryKey: [...QUERY_ACTIONS.ASSETS_GET_BY_APARTMENT, "access", accessId ?? "", apartmentId ?? ""],
+    queryFn: ({ signal }) => fetchAssetsWithAccess(apartmentId!, accessId!, signal),
+    enabled: Boolean(apartmentId) && Boolean(accessId),
+    staleTime: PREFETCH_STALE_TIME_MS,
+  });
+}
+
+function useReferencePhotosWithAccess(
+  reservationId: string | undefined,
+  accessId: string | null,
+) {
+  return useQuery({
+    queryKey: [
+      ...QUERY_ACTIONS.RESERVATIONS_GET_REFERENCE_PHOTOS,
+      "access",
+      accessId ?? "",
+      reservationId ?? "",
+    ],
+    queryFn: ({ signal }) =>
+      fetchReferencePhotosWithAccess(reservationId!, accessId!, signal),
+    enabled: Boolean(reservationId) && Boolean(accessId),
+    staleTime: PREFETCH_STALE_TIME_MS,
+  });
+}
+
 export default function InspectionGuidePage() {
   const { t, i18n } = useTranslation("host");
   const navigate = useNavigate();
@@ -146,6 +180,14 @@ export default function InspectionGuidePage() {
 
   const { data: apartment } = useApartment(isGuest ? undefined : apartmentId);
 
+  // D37/D39: the two reads the card needs — the apartment's assets (for "required
+  // content") and last stay's photo per shot. Both are disabled on the guest branch,
+  // which reads them through its own access-aware hooks below.
+  const { data: assets = [] } = useAssets(isGuest ? undefined : apartmentId);
+  const { data: referencePhotos } = useReferencePhotos(
+    isGuest ? undefined : reservationId,
+  );
+
   const guestReservation = useReservationWithAccess(
     isGuest ? reservationId : undefined,
     accessId,
@@ -153,6 +195,11 @@ export default function InspectionGuidePage() {
   const guestShots = useShotsWithAccess(isGuest ? apartmentId : undefined, accessId);
   const guestApartment = useApartmentWithAccess(
     isGuest ? apartmentId : undefined,
+    accessId,
+  );
+  const guestAssets = useAssetsWithAccess(isGuest ? apartmentId : undefined, accessId);
+  const guestReferencePhotos = useReferencePhotosWithAccess(
+    isGuest ? reservationId : undefined,
     accessId,
   );
 
@@ -303,6 +350,10 @@ export default function InspectionGuidePage() {
           initialShots={preparedGuestShots}
           isSubmitting={submitMutation.isPending}
           onSubmit={(completedShots) => submitMutation.mutate(completedShots)}
+          assets={isGuest ? (guestAssets.data ?? []) : assets}
+          referencePhotos={
+            (isGuest ? guestReferencePhotos.data?.photos : referencePhotos?.photos) ?? []
+          }
         />
       </PageLayout>
     );
@@ -389,6 +440,10 @@ export default function InspectionGuidePage() {
         initialShots={preparedShots}
         isSubmitting={submitMutation.isPending}
         onSubmit={(completedShots) => submitMutation.mutate(completedShots)}
+        assets={isGuest ? (guestAssets.data ?? []) : assets}
+        referencePhotos={
+          (isGuest ? guestReferencePhotos.data?.photos : referencePhotos?.photos) ?? []
+        }
       />
     </PageLayout>
   );
