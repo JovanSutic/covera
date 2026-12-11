@@ -155,13 +155,12 @@
       "FUNCTIONAL_ACTION": "İşlevsel / Eylem Halinde"
     },
     "typeExplanations": {
-      "SWEEP_ONLY": "Kapıdan çekilen, tüm odayı gösteren geniş açı.",
-      "CLOSEUP": "Öğeyi kadrajı dolduracak şekilde yakından çekim.",
-      "FUNCTIONAL_ACTION": "Öğenin kullanımda veya açık hâli, durumu görünsün diye."
+      "SWEEP_ONLY": "Bu bir geniş tarama fotoğrafıdır; yani eşyaların bulunduğu alanın tamamını tek karede, tüm eşyalar net görünecek şekilde gösteren geniş bir çekim.",
+      "CLOSEUP": "Bu bir yakın çekim fotoğrafıdır; yani öğe tüm görüntü karesini doldurmalıdır.",
+      "FUNCTIONAL_ACTION": "Bu bir işlev/eylem fotoğrafıdır; yani öğe kullanımda veya açıkken, durumu görünecek şekilde çekilir."
     },
     "card": {
-      "instructionsTitle": "Bu fotoğrafı nasıl çekeceksin",
-      "instructionsSubtitle": "Çekerken buna uy.",
+      "instructionsTitle": "Bu talimatları izle",
       "requiredTitle": "Net görünmesi gereken öğeler",
       "requiredEmpty": "Bu fotoğrafla ilişkilendirilmiş özel bir öğe yok.",
       "referenceTitle": "Bu fotoğraf daha önce böyle çekildi",

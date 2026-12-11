@@ -41,11 +41,12 @@ Top to bottom, inside one card per shot (D-layout, operator-approved):
 1. **Header** — room, shot type chip, progress bar. Unchanged.
 2. **Preview** — the captured image, or the empty-camera placeholder. Unchanged.
 3. **Camera control + Next** — unchanged, and still adjacent, so the action stays where the thumb is.
-4. **Shooting instructions** — the shot-type label (`Wide Sweep` / `Close-up` / `Functional /
-   In-Action`), a one-line explanation of what that label means, then the shot's own
-   `instructions`. Sub-headed "How to approach this photo".
-5. **Required content** — "Assets that must be clearly visible in this photo", then the names of
-   the shot's linked assets.
+4. **Shooting instructions** — headed "Follow these instructions", then one sentence naming the
+   shot type and its meaning (`This is a close-up photo, which means…`), then the shot's own
+   `instructions`. The shot type is not a label of its own here; the chip in the header carries it.
+5. **Required content** — "Assets that must be clearly visible", then the **type** of each of the
+   shot's linked assets, translated through `asset_types.<code>` exactly as `ShotStudioFlow`
+   renders the same list. Asset *names* are not shown.
 6. **Previous reference photo** — "Here is how this photo was taken previously", with the signed
    image from the most recent earlier stay at this apartment that has a photo for this shot.
 

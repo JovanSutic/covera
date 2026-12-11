@@ -152,13 +152,12 @@
       "FUNCTIONAL_ACTION": "Functional / In-Action"
     },
     "typeExplanations": {
-      "SWEEP_ONLY": "A wide shot of the whole room, taken from the doorway.",
-      "CLOSEUP": "A close-up of the specific item, filling the frame.",
-      "FUNCTIONAL_ACTION": "The item in use or switched on, so its condition is visible."
+      "SWEEP_ONLY": "This is a wide sweep photo, which means one wide shot covering the whole area where the assets are placed, with all assets clearly visible.",
+      "CLOSEUP": "This is a close-up photo, which means the asset must fill the whole image frame.",
+      "FUNCTIONAL_ACTION": "This is a functional / in-action photo, which means the item is in use or switched on, so its condition is visible."
     },
     "card": {
-      "instructionsTitle": "How to approach this photo",
-      "instructionsSubtitle": "Follow this when framing the shot.",
+      "instructionsTitle": "Follow these instructions",
       "requiredTitle": "Assets that must be clearly visible",
       "requiredEmpty": "No specific assets are linked to this shot.",
       "referenceTitle": "Here is how this photo was taken previously",

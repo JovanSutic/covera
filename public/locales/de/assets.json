@@ -155,13 +155,12 @@
       "FUNCTIONAL_ACTION": "Funktional / In Aktion"
     },
     "typeExplanations": {
-      "SWEEP_ONLY": "Eine Weitaufnahme des ganzen Raums, von der Tür aus.",
-      "CLOSEUP": "Eine Nahaufnahme des Gegenstands, bildfüllend.",
-      "FUNCTIONAL_ACTION": "Der Gegenstand in Benutzung oder eingeschaltet, damit sein Zustand sichtbar ist."
+      "SWEEP_ONLY": "Das ist eine Weitaufnahme, das heißt: eine Aufnahme, die den gesamten Bereich zeigt, in dem die Gegenstände stehen, mit allen Gegenständen klar sichtbar.",
+      "CLOSEUP": "Das ist eine Nahaufnahme, das heißt: der Gegenstand muss das ganze Bild ausfüllen.",
+      "FUNCTIONAL_ACTION": "Das ist eine Funktions-/Aktionsaufnahme, das heißt: der Gegenstand ist in Benutzung oder eingeschaltet, damit sein Zustand sichtbar ist."
     },
     "card": {
-      "instructionsTitle": "So gehst du dieses Foto an",
-      "instructionsSubtitle": "Richte dich beim Aufnehmen danach.",
+      "instructionsTitle": "Folge dieser Anleitung",
       "requiredTitle": "Gegenstände, die klar erkennbar sein müssen",
       "requiredEmpty": "Für dieses Foto sind keine bestimmten Gegenstände verknüpft.",
       "referenceTitle": "So wurde dieses Foto zuvor aufgenommen",
