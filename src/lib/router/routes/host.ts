@@ -66,6 +66,10 @@ export const hostRoutes: SectionRoute = {
         // registry says "not on this navigation" (registry.ts).
         { resource: "inspection", params: () => null },
         { resource: "reservationPhotos", params: () => null },
+        // Declared for coverage, NOT prefetched — the same `params: () => null` shape
+        // the photo reads above use, because the section reads it eagerly on mount
+        // whether or not this navigation asked for it.
+        { resource: "shots", params: () => null },
       ],
       handle: { crumb: "reservationPage.title" },
     },

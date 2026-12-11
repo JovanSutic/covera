@@ -41,6 +41,39 @@ export function summarizeShotProofs(shots: ShotWithAssets[]): ShotProofSummary {
   return { photoCount, lastCapturedAt };
 }
 
+/**
+ * D13/D50 (feature 58): the shots of `apartmentShots` that have no active photo in
+ * `photos` — the reason the Approve button is disabled, and the same list the backend
+ * refuses with (`PHOTOS_INCOMPLETE`).
+ *
+ * `photos` is `GET /reservations/{id}/photos`, which returns ONLY shots that have an
+ * active image. That makes this a set difference over the apartment's full shot list,
+ * which is the only place the requirement is knowable: the photo read cannot report a
+ * shot it deliberately omits.
+ *
+ * The predicate is the same one `summarizeShotProofs` counts with, so the count above
+ * the button and the button's own enablement cannot disagree.
+ */
+export function missingProofShotIds(
+  apartmentShots: Array<{ id: string }>,
+  photos: ShotWithAssets[],
+): string[] {
+  const photographed = new Set<string>();
+
+  for (const shot of photos) {
+    for (const image of shot.images ?? []) {
+      if (image.status !== "active" || image.deletedAt) continue;
+
+      photographed.add(shot.id);
+      break;
+    }
+  }
+
+  return apartmentShots
+    .map((shot) => shot.id)
+    .filter((shotId) => !photographed.has(shotId));
+}
+
 export type ProofStatusTone =
   | "neutral"
   | "info"

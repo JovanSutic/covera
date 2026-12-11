@@ -1,5 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import {
   Camera,
   CheckCircle2,
@@ -8,11 +11,19 @@ import {
   TriangleAlert,
 } from "lucide-react";
 
+import { postReservationsByIdPhotosApprove } from "@/api/generated/requests/sdk.gen";
 import { Modal } from "@/components/Modal";
 import { ActionButton } from "@/components/shared/ActionButton";
 import { SectionCard } from "@/components/shared/SectionCard";
+import { withAuth } from "@/lib/api/api";
+import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 import { useReservationPhotos } from "@/lib/api/queries/reservationPhotos";
-import { proofStatusCopy, summarizeShotProofs } from "@/lib/helpers/proofSummary";
+import { useShots } from "@/lib/api/queries/shots";
+import {
+  missingProofShotIds,
+  proofStatusCopy,
+  summarizeShotProofs,
+} from "@/lib/helpers/proofSummary";
 import { cn } from "@/lib/utils";
 import type { ProofStatusTone } from "@/lib/helpers/proofSummary";
 import type { ProofWindowState } from "@/lib/helpers/proofWindow";
@@ -51,6 +62,61 @@ function ToneIcon({ tone }: { tone: ProofStatusTone }) {
 }
 
 /**
+ * D49: the approve call, defined HERE rather than in a query module for the same
+ * structural reason the inspection guide page defines its own hooks — `manifest.ts`
+ * throws at load if a `use…` export of a registered module does not resolve to a
+ * registered resource, and a mutation is not a resource.
+ *
+ * `apartmentId` is a parameter because this is module scope: the list key that renders the
+ * status chip is built from the apartment, which only the component holds.
+ *
+ * `onApproved` is how the confirmation dialog closes — called at the end of this hook's own
+ * `onSuccess`, never from an effect on `isSuccess`, which would also fire on a re-render
+ * after a remount and close a dialog the host had just opened.
+ */
+function useApprovePhotos(
+  reservationId: string,
+  apartmentId: string,
+  onApproved: () => void,
+) {
+  const { t } = useTranslation("host");
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    // `withAuth()` is configured with `throwOnError: true`, so a refusal rejects with the
+    // backend's own envelope and `onError` below reads its sentence (D33).
+    mutationFn: async () => {
+      const config = await withAuth();
+      const response = await postReservationsByIdPhotosApprove({
+        ...config,
+        path: { id: reservationId },
+      });
+
+      return response.data;
+    },
+    onSuccess: () => {
+      // D51: the status chip in the table and this section's own chip both read these two
+      // keys. Invariant 7 — a lock that does not re-read leaves a page that still offers
+      // the button it just used.
+      queryClient.invalidateQueries({
+        queryKey: [...QUERY_ACTIONS.RESERVATIONS_GET_ID, reservationId],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [...QUERY_ACTIONS.RESERVATIONS_GET_BY_APARTMENT, apartmentId],
+      });
+
+      toast.success(t("reservationPage.proof.approveSuccess"));
+      onApproved();
+    },
+    onError: (error: any) => {
+      toast.error(
+        error?.error?.message || t("reservationPage.proof.approveError"),
+      );
+    },
+  });
+}
+
+/**
  * Prep §4. The section HOLDS STILL: both controls render on every visit, in the
  * same place, and only their `disabled` state changes. The previous version hid
  * the take-proofs button whenever the window was not open and hid the photo
@@ -80,6 +146,7 @@ export function ReservationProofSection({
 }: ReservationProofSectionProps) {
   const { t } = useTranslation("host");
   const [isPhotosOpen, setIsPhotosOpen] = useState(false);
+  const [isApproveOpen, setIsApproveOpen] = useState(false);
 
   // Eager and unconditional: the read is scoped to the reservation, so it needs no
   // inspection to exist. That is the whole fix — `apartment_images` is keyed by
@@ -90,6 +157,10 @@ export function ReservationProofSection({
     isLoading: isPhotosLoading,
     isError: isPhotosError,
   } = useReservationPhotos(reservation.id);
+
+  // D13/D50: the apartment's FULL shot list — the only place "is anything missing" is
+  // knowable, because the photo read above returns only shots that have an image.
+  const { data: apartmentShots = [] } = useShots(reservation.apartmentId);
 
   const { photoCount, lastCapturedAt } = summarizeShotProofs(shots);
 
@@ -104,6 +175,23 @@ export function ReservationProofSection({
   // adds no request and no second clock.
   const canViewPhotos = photoCount > 0 || reservation.status === "COVERED";
   const canTakeProofs = window.canTakeShots;
+
+  // D50: `canTakeShots` IS the "before check-in" test — the window closes AT the effective
+  // check-in (D29), so `canTakeShots` is false exactly from that instant on. A collection
+  // cannot be complete before the window opens either, because the photos can only be taken
+  // inside it, which is why one flag answers both halves.
+  const missingShotIds = missingProofShotIds(apartmentShots, shots);
+  const canApprove =
+    !window.isApproved &&
+    window.canTakeShots &&
+    apartmentShots.length > 0 &&
+    missingShotIds.length === 0;
+
+  const approvePhotos = useApprovePhotos(
+    reservation.id,
+    reservation.apartmentId,
+    () => setIsApproveOpen(false),
+  );
 
   return (
     <SectionCard
@@ -128,6 +216,24 @@ export function ReservationProofSection({
           hoursUntilWindow: window.hoursUntilWindow,
         })}
       </p>
+
+      {/* D50: the ONE addition to this section's body copy, and the reason is that a
+          disabled Approve button is otherwise unexplained. It is absent once the
+          collection is approved, and the approved line takes its place rather than
+          stacking on top of it. */}
+      {window.isApproved ? (
+        <p className="mt-2 text-sm text-emerald-600 dark:text-emerald-400">
+          {t("reservationPage.proof.approvedNotice")}
+        </p>
+      ) : (
+        missingShotIds.length > 0 && (
+          <p className="mt-2 text-sm text-amber-600 dark:text-amber-400">
+            {t("reservationPage.proof.approveIncomplete", {
+              count: missingShotIds.length,
+            })}
+          </p>
+        )
+      )}
 
       {/* How many, and when the last one arrived (prep §4). `lastCaptured` takes a
           real Date: i18next's `datetime` formatter runs Intl's formatter, which
@@ -166,6 +272,18 @@ export function ReservationProofSection({
           disabled={!canViewPhotos}
           onClick={() => setIsPhotosOpen(true)}
         />
+
+        {/* D49/D50: the lock, and the third control the section's "holds still" contract
+            now carries. Disabled while anything is missing, after check-in, or once
+            approved — the body line above says which. */}
+        <ActionButton
+          variant="primary"
+          size="md"
+          icon={<CheckCircle2 className="w-4 h-4 shrink-0" />}
+          label={t("reservationPage.proof.approve")}
+          disabled={!canApprove}
+          onClick={() => setIsApproveOpen(true)}
+        />
       </div>
 
       {/* D7: one rendering of the photos, in a dialog. `Modal` brings the backdrop,
@@ -194,6 +312,37 @@ export function ReservationProofSection({
         ) : (
           <ReservationPhotoGallery shots={shots} />
         )}
+      </Modal>
+
+      {/* D49: the lock is one-way (D7), so it gets one confirming click. The dialog closes
+          through the hook's own `onSuccess` callback — an effect on `isSuccess` would also
+          fire on a re-render after a remount and close a dialog the host just opened. */}
+      <Modal
+        isOpen={isApproveOpen}
+        onClose={() => setIsApproveOpen(false)}
+        title={t("reservationPage.proof.approveConfirmTitle")}
+        bodyClassName="p-6"
+        footer={
+          <>
+            <ActionButton
+              variant="neutral"
+              size="md"
+              label={t("reservationPage.proof.approveCancel")}
+              onClick={() => setIsApproveOpen(false)}
+            />
+            <ActionButton
+              variant="primary"
+              size="md"
+              label={t("reservationPage.proof.approveConfirm")}
+              loading={approvePhotos.isPending}
+              onClick={() => approvePhotos.mutate()}
+            />
+          </>
+        }
+      >
+        <p className="text-sm text-gray-600 dark:text-gray-300">
+          {t("reservationPage.proof.approveConfirmBody")}
+        </p>
       </Modal>
     </SectionCard>
   );
