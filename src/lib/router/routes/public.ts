@@ -97,6 +97,12 @@ export const appRoutes: readonly RouteNode[] = [
     data: [
       { resource: "reservation", params: (params) => ({ id: String(params.reservationId) }) },
       { resource: "shots", params: (params) => ({ apartmentId: String(params.apartmentId) }) },
+      // Declared for coverage, NOT prefetched: `params: () => null` is how this
+      // registry says "this page reads it, but not on this navigation" (the same
+      // shape the reservation page uses for its photo reads). Prefetching it would
+      // run `useApartment`'s `withAuth()` fetch on a route that admits anonymous
+      // link holders, which is a 401 the page would then have to render around.
+      { resource: "apartment", params: () => null },
     ],
     handle: { crumb: "inspectionGuidePage.title" },
   },

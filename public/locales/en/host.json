@@ -226,8 +226,8 @@
     "guest": {
       "canSubmit": "You are collecting these photos for the host. Take each one, then submit them when the set is complete."
     },
-    "title": "Inspection guide",
-    "subtitle": "Photo proofs for {{guestName}}",
+    "title": "Photos",
+    "subtitle": "Collecting pre-reservation photos for {{apartmentName}}",
     "loading": "Loading the guide…",
     "backToReservation": "Back to reservation",
     "notFound": {

@@ -327,8 +327,8 @@
     "guest": {
       "canSubmit": "Bu fotoğrafları ev sahibi için topluyorsunuz. Her birini çekin, set tamamlandığında gönderin."
     },
-    "title": "İnceleme kılavuzu",
-    "subtitle": "{{guestName}} için fotoğraflı provalar",
+    "title": "Fotoğraflar",
+    "subtitle": "{{apartmentName}} için rezervasyon öncesi fotoğraflar toplanıyor",
     "loading": "Kılavuz yükleniyor…",
     "backToReservation": "Rezervasyona geri dön",
     "notFound": {

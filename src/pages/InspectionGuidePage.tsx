@@ -7,15 +7,14 @@ import { toast } from "sonner";
 import PageLayout from "@/components/layout/PageLayout";
 import PageTitle from "@/components/PageTitle";
 import { InspectionGuideFlow } from "@/components/host/guide/InspectionGuideFlow";
-import { ReservationPhotoGallery } from "@/components/host/ReservationPhotoGallery";
 import { BackLink } from "@/components/shared/BackLink";
-import { SectionCard } from "@/components/shared/SectionCard";
+import { useApartment } from "@/lib/api/queries/apartment";
 import { useReservation } from "@/lib/api/queries/reservation";
 import { useShots } from "@/lib/api/queries/shots";
 import { PREFETCH_STALE_TIME_MS } from "@/lib/api/queries/shared";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 import {
-  fetchReservationPhotosWithAccess,
+  fetchApartmentWithAccess,
   fetchReservationWithAccess,
   fetchShotsWithAccess,
 } from "@/lib/api/specialAccess";
@@ -80,16 +79,6 @@ const guestShotsKey = (
   apartmentId ?? "",
 ];
 
-const guestPhotosKey = (
-  accessId: string | null,
-  reservationId: string | undefined,
-) => [
-  ...QUERY_ACTIONS.RESERVATIONS_GET_PHOTOS,
-  "access",
-  accessId ?? "",
-  reservationId ?? "",
-];
-
 function useReservationWithAccess(
   reservationId: string | undefined,
   accessId: string | null,
@@ -103,6 +92,15 @@ function useReservationWithAccess(
   });
 }
 
+function useApartmentWithAccess(apartmentId: string | undefined, accessId: string | null) {
+  return useQuery({
+    queryKey: [...QUERY_ACTIONS.APARTMENTS_GET_ID, "access", accessId ?? "", apartmentId ?? ""],
+    queryFn: ({ signal }) => fetchApartmentWithAccess(apartmentId!, accessId!, signal),
+    enabled: Boolean(apartmentId) && Boolean(accessId),
+    staleTime: PREFETCH_STALE_TIME_MS,
+  });
+}
+
 function useShotsWithAccess(
   apartmentId: string | undefined,
   accessId: string | null,
@@ -111,19 +109,6 @@ function useShotsWithAccess(
     queryKey: guestShotsKey(accessId, apartmentId),
     queryFn: ({ signal }) => fetchShotsWithAccess(apartmentId!, accessId!, signal),
     enabled: Boolean(apartmentId) && Boolean(accessId),
-    staleTime: PREFETCH_STALE_TIME_MS,
-  });
-}
-
-function useReservationPhotosWithAccess(
-  reservationId: string | undefined,
-  accessId: string | null,
-) {
-  return useQuery({
-    queryKey: guestPhotosKey(accessId, reservationId),
-    queryFn: ({ signal }) =>
-      fetchReservationPhotosWithAccess(reservationId!, accessId!, signal),
-    enabled: Boolean(reservationId) && Boolean(accessId),
     staleTime: PREFETCH_STALE_TIME_MS,
   });
 }
@@ -159,13 +144,15 @@ export default function InspectionGuidePage() {
     isGuest ? undefined : apartmentId,
   );
 
+  const { data: apartment } = useApartment(isGuest ? undefined : apartmentId);
+
   const guestReservation = useReservationWithAccess(
     isGuest ? reservationId : undefined,
     accessId,
   );
   const guestShots = useShotsWithAccess(isGuest ? apartmentId : undefined, accessId);
-  const guestPhotos = useReservationPhotosWithAccess(
-    isGuest ? reservationId : undefined,
+  const guestApartment = useApartmentWithAccess(
+    isGuest ? apartmentId : undefined,
     accessId,
   );
 
@@ -190,6 +177,9 @@ export default function InspectionGuidePage() {
     }),
     i18n.language,
   );
+
+  const apartmentName = apartment?.name;
+  const guestApartmentName = guestApartment.data?.name;
 
   const submitMutation = useMutation({
     mutationFn: (completedShots: CapturedApartmentShot[]) =>
@@ -221,9 +211,6 @@ export default function InspectionGuidePage() {
       if (isGuest) {
         queryClient.invalidateQueries({
           queryKey: guestReservationKey(accessId, reservationId),
-        });
-        queryClient.invalidateQueries({
-          queryKey: guestPhotosKey(accessId, reservationId),
         });
         queryClient.invalidateQueries({
           queryKey: guestShotsKey(accessId, apartmentId),
@@ -263,7 +250,7 @@ export default function InspectionGuidePage() {
    *   question; a guest reading an already-submitted stay must still be able to look.
    */
   if (isGuest) {
-    if (guestReservation.isLoading) {
+    if (guestReservation.isLoading || guestApartment.isLoading) {
       return (
         <PageLayout size="lg">
           <PageTitle title={t("inspectionGuidePage.title")} />
@@ -289,16 +276,17 @@ export default function InspectionGuidePage() {
       );
     }
 
-    const guestShotsList = guestShotsData ?? [];
-    const guestPhotoList = guestPhotos.data ?? [];
-
     return (
       <PageLayout size="lg">
         <PageTitle
           title={t("inspectionGuidePage.title")}
-          subtitle={t("inspectionGuidePage.subtitle", {
-            guestName: guestReservation.data.guestName,
-          })}
+          subtitle={
+            (isGuest ? guestApartmentName : apartmentName)
+              ? t("inspectionGuidePage.subtitle", {
+                  apartmentName: isGuest ? guestApartmentName : apartmentName,
+                })
+              : undefined
+          }
         />
 
         {/* D3/D39: the honest statement of what this reader may do. The guest collects
@@ -308,61 +296,14 @@ export default function InspectionGuidePage() {
           {t("inspectionGuidePage.guest.canSubmit")}
         </p>
 
-        <div className="space-y-6">
-          {/* D3: the same flow the host runs, fed by the guest's own reads. The shots are
-              the link's answer to "what does this stay's proof set consist of", never the
-              authed hook's — a guest holds no session for it to read with. */}
-          <InspectionGuideFlow
-            initialShots={preparedGuestShots}
-            isSubmitting={submitMutation.isPending}
-            onSubmit={(completedShots) => submitMutation.mutate(completedShots)}
-          />
-
-          {/* The shot plan: what the stay's proofs consist of. Read-only — the guest is
-              collecting them for the host, not editing the apartment's configuration. */}
-          <SectionCard title={t("assets:shotGuide.strip.ariaLabel")}>
-            {guestShotsList.length === 0 ? (
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                {t("assets:shotGuide.noShots")}
-              </p>
-            ) : (
-              <ul className="space-y-2">
-                {guestShotsList.map((shot) => (
-                  <li
-                    key={shot.id}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 px-3 py-2 dark:border-gray-800"
-                  >
-                    <span className="min-w-0 truncate text-sm font-medium text-gray-900 dark:text-gray-100">
-                      {shot.title}
-                    </span>
-                    <span className="shrink-0 text-xs text-gray-500 dark:text-gray-400">
-                      {t(`assets:roomLocations.${shot.roomLocation}`, {
-                        defaultValue: shot.roomLocation,
-                      })}{" "}
-                      ·{" "}
-                      {t(`assets:shotGuide.shotTypes.${shot.shotType}`, {
-                        defaultValue: shot.shotType,
-                      })}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </SectionCard>
-
-          {/* The before photos, rendered by the same read-only gallery the host's own
-              reservation page uses (`mode="host"`), so a guest and a host looking at the
-              same proofs see the same thing. */}
-          <SectionCard title={t("incidentProofsPage.before.title")}>
-            {guestPhotoList.length === 0 ? (
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                {t("reservationPage.proof.photosEmpty")}
-              </p>
-            ) : (
-              <ReservationPhotoGallery shots={guestPhotoList} />
-            )}
-          </SectionCard>
-        </div>
+        {/* D3: the same flow the host runs, fed by the guest's own reads. The shots are
+            the link's answer to "what does this stay's proof set consist of", never the
+            authed hook's — a guest holds no session for it to read with. */}
+        <InspectionGuideFlow
+          initialShots={preparedGuestShots}
+          isSubmitting={submitMutation.isPending}
+          onSubmit={(completedShots) => submitMutation.mutate(completedShots)}
+        />
       </PageLayout>
     );
   }
@@ -428,9 +369,13 @@ export default function InspectionGuidePage() {
     <PageLayout size="lg">
       <PageTitle
         title={t("inspectionGuidePage.title")}
-        subtitle={t("inspectionGuidePage.subtitle", {
-          guestName: reservation.guestName,
-        })}
+        subtitle={
+          (isGuest ? guestApartmentName : apartmentName)
+            ? t("inspectionGuidePage.subtitle", {
+                apartmentName: isGuest ? guestApartmentName : apartmentName,
+              })
+            : undefined
+        }
       />
 
       <div className="mb-6">{backToReservation}</div>

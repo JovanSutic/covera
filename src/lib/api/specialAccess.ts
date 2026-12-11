@@ -1,6 +1,7 @@
 import {
   deleteSpecialAccessByAccessId,
   getApartmentShotsApartmentByApartmentId,
+  getApartmentsById,
   getAssetsApartmentByApartmentId,
   getIncidentsById,
   getReservationsById,
@@ -168,6 +169,28 @@ export async function fetchAssetsWithAccess(
   });
 
   return response.data ?? [];
+}
+
+/**
+ * The apartment itself, for a guest holding a link (D36).
+ *
+ * `GET /apartments/{id}` already mounts `specialAccessGuard` with NO `roles`, so it
+ * accepts `?accessId=` today and a `guest` can read it — the only thing missing was
+ * this fetcher. The guide page needs it for one string: the apartment's name in the
+ * page subtitle.
+ */
+export async function fetchApartmentWithAccess(
+  apartmentId: string,
+  accessId: string,
+  signal?: AbortSignal,
+) {
+  const response = await getApartmentsById({
+    ...publicApi(signal ? { signal } : {}),
+    path: { id: apartmentId },
+    query: accessQuery(accessId),
+  });
+
+  return response.data;
 }
 
 /**

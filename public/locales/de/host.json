@@ -327,8 +327,8 @@
     "guest": {
       "canSubmit": "Sie sammeln diese Fotos für den Gastgeber. Nehmen Sie jedes einzelne auf und übermitteln Sie sie, wenn die Serie vollständig ist."
     },
-    "title": "Inspektionsleitfaden",
-    "subtitle": "Fotonachweise für {{guestName}}",
+    "title": "Fotos",
+    "subtitle": "Fotos vor der Reservierung für {{apartmentName}} werden gesammelt",
     "loading": "Leitfaden wird geladen…",
     "backToReservation": "Zurück zur Reservierung",
     "notFound": {

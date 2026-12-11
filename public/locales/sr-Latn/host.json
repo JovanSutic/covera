@@ -327,8 +327,8 @@
     "guest": {
       "canSubmit": "Ove fotografije prikupljate za domaćina. Uslikajte svaku, a zatim ih pošaljite kada komplet bude gotov."
     },
-    "title": "Vodič za inspekciju",
-    "subtitle": "Probe fotografija za {{guestName}}",
+    "title": "Fotografije",
+    "subtitle": "Prikupljanje fotografija pre rezervacije za {{apartmentName}}",
     "loading": "Učitavanje vodiča…",
     "backToReservation": "Nazad na rezervaciju",
     "notFound": {
