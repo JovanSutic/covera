@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import type { ShotWithAssets } from "@/api/generated/requests/types.gen";
-import { proofStatusCopy, summarizeShotProofs } from "./proofSummary";
+import { proofStatusCopy, summarizeShotProofs, missingProofShotIds } from "./proofSummary";
 
 /** The four fields `summarizeShotProofs` reads; the rest of the shape is noise. */
 function shot(
@@ -91,6 +91,57 @@ describe("summarizeShotProofs", () => {
   });
 });
 
+describe("missingProofShotIds", () => {
+  /** The apartment's shot list is `Array<{ id }>`; the photo read carries the ids too. */
+  const apartmentShots = (...ids: string[]) => ids.map((id) => ({ id }));
+
+  /** A photo read's shot, with the id the join is on. */
+  const photographed = (
+    id: string,
+    images: Array<{ status: string; deletedAt: string | null; uploadedAt: string }>,
+  ) => ({ id, images }) as unknown as ShotWithAssets;
+
+  it("returns nothing when every shot has an active photo", () => {
+    expect(
+      missingProofShotIds(
+        apartmentShots("a", "b"),
+        [
+          photographed("a", [active("2026-01-01T10:00:00.000Z")]),
+          photographed("b", [active("2026-01-01T10:00:00.000Z")]),
+        ],
+      ),
+    ).toEqual([]);
+  });
+
+  it("names the one shot of three that has no photo", () => {
+    expect(
+      missingProofShotIds(
+        apartmentShots("a", "b", "c"),
+        [
+          photographed("a", [active("2026-01-01T10:00:00.000Z")]),
+          photographed("c", [active("2026-01-01T10:00:00.000Z")]),
+        ],
+      ),
+    ).toEqual(["b"]);
+  });
+
+  it("counts a shot whose only image is soft-deleted as missing", () => {
+    expect(
+      missingProofShotIds(
+        apartmentShots("a", "b"),
+        [
+          photographed("a", [softDeleted("2026-01-01T10:00:00.000Z")]),
+          photographed("b", [active("2026-01-01T10:00:00.000Z")]),
+        ],
+      ),
+    ).toEqual(["a"]);
+  });
+
+  it("returns nothing for an apartment with no shots", () => {
+    expect(missingProofShotIds([], [])).toEqual([]);
+  });
+});
+
 describe("proofStatusCopy", () => {
   it("reuses the table's status label rather than a second set of strings", () => {
     expect(proofStatusCopy({ state: "OPEN", status: "PENDING_PROOF" }).statusKey).toBe(
@@ -130,10 +181,10 @@ describe("proofStatusCopy", () => {
   });
 
   it("maps each remaining window state to its own line and tone", () => {
-    expect(proofStatusCopy({ state: "ALREADY_SUBMITTED", status: "COVERED" })).toEqual({
+    expect(proofStatusCopy({ state: "APPROVED", status: "COVERED" })).toEqual({
       tone: "success",
       statusKey: "apartmentReservationsManager.status.COVERED",
-      bodyKey: "reservationPage.proof.status.submitted",
+      bodyKey: "reservationPage.proof.status.approved",
     });
     expect(proofStatusCopy({ state: "TOO_EARLY", status: "PENDING_PROOF" }).bodyKey).toBe(
       "reservationPage.proof.status.tooEarly",
@@ -157,7 +208,7 @@ describe("proofStatusCopy", () => {
     "TOO_EARLY",
     "OPEN",
     "EXPIRED",
-    "ALREADY_SUBMITTED",
+    "APPROVED",
   ] as const;
 
   const EVERY_STATUS = [
@@ -184,7 +235,7 @@ describe("proofStatusCopy", () => {
         "reservationPage.proof.status.notStarted",
         "reservationPage.proof.status.open",
         "reservationPage.proof.status.settled",
-        "reservationPage.proof.status.submitted",
+        "reservationPage.proof.status.approved",
         "reservationPage.proof.status.tooEarly",
       ].sort(),
     );

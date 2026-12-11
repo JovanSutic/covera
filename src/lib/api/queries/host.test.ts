@@ -138,21 +138,23 @@ describe("the reservation page declares the claim list it renders", () => {
     { id: VALID_UUID, reservationId: VALID_UUID },
   );
 
-  it("keeps the four declarations it had, and adds the reservations read", () => {
-    // The raw declarations, not the resolved keys: `inspection` and `reservationPhotos`
-    // are declared-but-null (D10/D12), so `keys()` drops them by design. The route's
-    // own list is where "kept" is visible.
+  it("keeps the four declarations it had, and adds the reservations and shots reads", () => {
+    // The raw declarations, not the resolved keys: `inspection`, `reservationPhotos` and
+    // `shots` are declared-but-null (D10/D12, and p8's apartment shot list, which the proof
+    // section reads eagerly), so `keys()` drops them by design. The route's own list is
+    // where "kept" is visible.
     const heads = dataOf(
       hostRoutes as Declaring,
       "apartments/:id/reservations/:reservationId",
     ).map((request) => request.resource);
 
-    expect(heads).toHaveLength(5);
+    expect(heads).toHaveLength(6);
     expect(heads).toContain("reservation");
     expect(heads).toContain("incidents");
     expect(heads).toContain("reservations");
     expect(heads).toContain("inspection");
     expect(heads).toContain("reservationPhotos");
+    expect(heads).toContain("shots");
   });
 
   it("keys the incidents read by the APARTMENT id, not the reservation id", () => {

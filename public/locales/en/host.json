@@ -40,7 +40,7 @@
       "createError": "Failed to create guest inspection. Please try again."
     },
     "tooltip": {
-      "hasSubmittedProofs": "Inspection photos have already been submitted",
+      "photosApproved": "The photos for this reservation have already been approved",
       "isTooLate": "Inspection window has closed (expired 1 hour past check-in)",
       "isTooEarly": "Inspection window opens {{windowHours}}h before check-in (in ~{{hoursUntilWindow}}h)",
       "active": "Inspection window active! Click to capture photo proof",
@@ -148,10 +148,19 @@
       "lastCapturedNever": "No photos captured yet",
       "noInspection": "No guest inspection has been created for this reservation yet, so there are no photos to check.",
       "viewProofs": "Check out the photo proofs",
+      "approve": "Approve photos",
+      "approveIncomplete": "{{count}} shots still need a photo before you can approve.",
+      "approvedNotice": "You approved these photos, so they can no longer be changed.",
+      "approveConfirmTitle": "Approve these photos?",
+      "approveConfirmBody": "The reservation becomes covered and the photos can no longer be retaken. This cannot be undone.",
+      "approveConfirm": "Approve",
+      "approveCancel": "Cancel",
+      "approveSuccess": "Photos approved",
+      "approveError": "Could not approve the photos. Please try again.",
       "status": {
         "open": "The proof window is open — you can take the photos now.",
         "tooEarly": "The proof window opens {{windowHours}}h before check-in, in about {{hoursUntilWindow}}h.",
-        "submitted": "The photo proofs for this reservation have been submitted.",
+        "approved": "The host has approved the photo proofs for this reservation.",
         "expired": "The proof window has closed and no photos were submitted in time.",
         "notStarted": "This reservation has no check-in date, so the proof window cannot be calculated.",
         "disputed": "This reservation is under dispute. Review the photos before your stay is settled.",
@@ -226,8 +235,8 @@
     "guest": {
       "canSubmit": "You are collecting these photos for the host. Take each one, then submit them when the set is complete."
     },
-    "title": "Inspection guide",
-    "subtitle": "Photo proofs for {{guestName}}",
+    "title": "Photos",
+    "subtitle": "Collecting pre-reservation photos for {{apartmentName}}",
     "loading": "Loading the guide…",
     "backToReservation": "Back to reservation",
     "notFound": {

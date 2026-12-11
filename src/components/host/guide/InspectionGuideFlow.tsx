@@ -3,13 +3,19 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import Typography from "@/components/Typography";
+import type {
+  Asset,
+  ReferencePhoto,
+} from "@/api/generated/requests/types.gen";
 import { useGuideExitGuard } from "@/hooks/useGuideExitGuard";
 import type { CapturedApartmentShot } from "@/lib/api/submitPhotoProofs";
 import { canLeaveGuide } from "@/lib/helpers/guideExit";
+import { shotRequiredAssets } from "@/lib/helpers/shotAssets";
 import {
   advanceCursor,
   capturedCount,
   confirmationIndex,
+  dirtyCount,
   initialCursorIndex,
   inspectionGuideSteps,
   isCaptured,
@@ -27,6 +33,10 @@ interface InspectionGuideFlowProps {
   isSubmitting?: boolean;
   onSubmit: (shots: CapturedApartmentShot[]) => void;
   renderCamera?: (onCapture: (url: string, file: File) => void) => ReactNode;
+  /** D37: the apartment's assets, joined per shot by `shotRequiredAssets`. */
+  assets: Asset[];
+  /** D23: last stay's photo per shot, keyed by `shotId` inside. */
+  referencePhotos: ReferencePhoto[];
 }
 
 export function InspectionGuideFlow({
@@ -34,6 +44,8 @@ export function InspectionGuideFlow({
   isSubmitting = false,
   onSubmit,
   renderCamera,
+  assets,
+  referencePhotos,
 }: InspectionGuideFlowProps) {
   const { t } = useTranslation("assets");
   const { shots, capture } = useCapturedShots(initialShots);
@@ -57,6 +69,7 @@ export function InspectionGuideFlow({
   const shot = isOnConfirmation ? undefined : shots[viewedIndex];
   const isViewing = isViewingEarlierStep(cursorIndex, viewedIndex);
   const completed = capturedCount(shots);
+  const referenceByShotId = new Map(referencePhotos.map((r) => [r.shotId, r]));
 
   const openStep = (index: number) => {
     setViewedIndex(selectStep(shots, index, cursorIndex));
@@ -88,6 +101,7 @@ export function InspectionGuideFlow({
       {isOnConfirmation ? (
         <GuideReviewScreen
           totalCount={shots.length}
+          dirtyCount={dirtyCount(shots)}
           isSubmitting={isSubmitting}
           onSubmit={() => onSubmit(shots)}
         />
@@ -114,6 +128,8 @@ export function InspectionGuideFlow({
           onNext={handleNext}
           onGoToCurrent={handleGoToCurrent}
           renderCamera={renderCamera}
+          requiredAssets={shotRequiredAssets(shot as CapturedApartmentShot, assets)}
+          referencePhoto={referenceByShotId.get((shot as CapturedApartmentShot).id)}
         />
       )}
 

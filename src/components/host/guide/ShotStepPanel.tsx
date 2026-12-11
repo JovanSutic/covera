@@ -3,7 +3,10 @@ import type { ChangeEvent, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import Typography from "@/components/Typography";
-import { DescriptionTooltip } from "@/components/shared/DescriptionTooltip";
+import type {
+  Asset,
+  ReferencePhoto,
+} from "@/api/generated/requests/types.gen";
 import type { CapturedApartmentShot } from "@/lib/api/submitPhotoProofs";
 import { cn } from "@/lib/utils";
 import { ShotStepActions } from "./ShotStepActions";
@@ -34,6 +37,10 @@ interface ShotStepPanelProps {
    * `onCancel`: a native picker is dismissed by the OS, so there is no in-app state to undo.
    */
   renderCamera?: (onCapture: (url: string, file: File) => void) => ReactNode;
+  /** D37: the assets that must be legible in this shot, already resolved (step 6.1). */
+  requiredAssets: Asset[];
+  /** D23: last stay's photo for this shot, or undefined when there is none. */
+  referencePhoto?: ReferencePhoto;
 }
 
 /**
@@ -60,6 +67,8 @@ export function ShotStepPanel({
   onNext,
   onGoToCurrent,
   renderCamera,
+  requiredAssets,
+  referencePhoto,
 }: ShotStepPanelProps) {
   const { t } = useTranslation("assets");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -130,17 +139,6 @@ export function ShotStepPanel({
               >
                 {shot.title}
               </Typography>
-
-              {shot.instructions ? (
-                <DescriptionTooltip
-                  content={shot.instructions}
-                  label={t("shotGuide.instructions.trigger")}
-                />
-              ) : (
-                <span className="text-xs text-gray-500 dark:text-gray-400">
-                  {t("shotGuide.instructions.empty")}
-                </span>
-              )}
             </div>
             <span className="shrink-0 rounded-full border border-gray-200 bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
               {t(`shotGuide.shotTypes.${shot.shotType}`, { defaultValue: shot.shotType })}
@@ -203,6 +201,61 @@ export function ShotStepPanel({
           onNext={onNext}
           onGoToCurrent={onGoToCurrent}
         />
+
+        {/* D41/D42: the shooting instructions, as a section rather than a tooltip. */}
+        <div className="space-y-1 border-t border-gray-100 pt-4 dark:border-gray-800">
+          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+            {t("shotGuide.card.instructionsTitle")}
+          </p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">
+            {t("shotGuide.card.instructionsSubtitle")}
+          </p>
+          <p className="pt-2 text-sm font-semibold text-gray-900 dark:text-gray-100">
+            {t(`shotGuide.shotTypes.${shot.shotType}`, { defaultValue: shot.shotType })}
+          </p>
+          <p className="text-sm text-gray-600 dark:text-gray-300">
+            {t(`shotGuide.typeExplanations.${shot.shotType}`)}
+          </p>
+          <p className="text-sm text-gray-600 dark:text-gray-300">
+            {shot.instructions || t("shotGuide.instructions.empty")}
+          </p>
+        </div>
+
+        {/* D37/D38: what has to be legible in this photo. */}
+        <div className="space-y-1 border-t border-gray-100 pt-4 dark:border-gray-800">
+          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+            {t("shotGuide.card.requiredTitle")}
+          </p>
+          {requiredAssets.length > 0 ? (
+            <ul className="list-disc space-y-1 pl-5 text-sm text-gray-600 dark:text-gray-300">
+              {requiredAssets.map((asset) => (
+                <li key={asset.id}>{asset.name}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              {t("shotGuide.card.requiredEmpty")}
+            </p>
+          )}
+        </div>
+
+        {/* D23/D40: last stay's photo for this shot, its signed URL used as-is. */}
+        <div className="space-y-1 border-t border-gray-100 pt-4 dark:border-gray-800">
+          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+            {t("shotGuide.card.referenceTitle")}
+          </p>
+          {referencePhoto ? (
+            <img
+              src={referencePhoto.downloadUrl}
+              alt={t("shotGuide.card.referenceAlt", { title: shot.title })}
+              className="w-full rounded-xl border border-gray-200 object-cover dark:border-gray-700"
+            />
+          ) : (
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              {t("shotGuide.card.referenceEmpty")}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

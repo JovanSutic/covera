@@ -151,6 +151,20 @@
       "CLOSEUP": "Close-up",
       "FUNCTIONAL_ACTION": "Functional / In-Action"
     },
+    "typeExplanations": {
+      "SWEEP_ONLY": "A wide shot of the whole room, taken from the doorway.",
+      "CLOSEUP": "A close-up of the specific item, filling the frame.",
+      "FUNCTIONAL_ACTION": "The item in use or switched on, so its condition is visible."
+    },
+    "card": {
+      "instructionsTitle": "How to approach this photo",
+      "instructionsSubtitle": "Follow this when framing the shot.",
+      "requiredTitle": "Assets that must be clearly visible",
+      "requiredEmpty": "No specific assets are linked to this shot.",
+      "referenceTitle": "Here is how this photo was taken previously",
+      "referenceEmpty": "No previous photo for this shot yet.",
+      "referenceAlt": "Previous photo: {{title}}"
+    },
     "noShots": "No shots required for this apartment",
     "instructions": {
       "trigger": "View shot instructions",
@@ -191,6 +205,7 @@
     "review": {
       "title": "All photos collected",
       "description": "You have taken all {{total}} photos for this stay.",
+      "retakeOnly": "Only the {{count}} photos you retook will be uploaded.",
       "checklist": "Check the photo list above before you submit. Once submitted, the proofs are recorded against this reservation and cannot be changed.",
       "submit": "Submit photos"
     },

@@ -20,13 +20,12 @@ function subject(overrides: Partial<ProofWindowSubject> = {}): ProofWindowSubjec
     checkInDatetime: CHECK_IN,
     alternativeCheckInDatetime: null,
     proofWindowHours: 4,
-    hasPhotoProof: false,
     status: "PENDING_PROOF",
     ...overrides,
   };
 }
 
-describe("getProofWindowState — the four window states", () => {
+describe("getProofWindowState — the five window states", () => {
   it("TOO_EARLY before check-in minus the window, and reports the hours remaining", () => {
     // 6h before check-in, with a 4h window: the window opens in 2h.
     const state = getProofWindowState(subject(), at(-6 * HOUR));
@@ -35,43 +34,55 @@ describe("getProofWindowState — the four window states", () => {
     expect(state.canTakeShots).toBe(false);
     expect(state.hoursUntilWindow).toBe(2);
     expect(state.windowStartTime).toBe(at(-4 * HOUR));
-    expect(state.windowEndTime).toBe(at(HOUR));
+    // D29: the window closes AT check-in, not an hour after it.
+    expect(state.windowEndTime).toBe(at(0));
   });
 
-  it("OPEN on the opening instant itself, and for the whole window", () => {
+  it("OPEN on the opening instant itself, and up to the last millisecond before check-in", () => {
     expect(getProofWindowState(subject(), at(-4 * HOUR)).state).toBe("OPEN");
-    expect(getProofWindowState(subject(), at(0)).state).toBe("OPEN");
-    expect(getProofWindowState(subject(), at(HOUR)).state).toBe("OPEN");
+    expect(getProofWindowState(subject(), at(-1)).state).toBe("OPEN");
   });
 
-  it("EXPIRED one millisecond past check-in plus the grace hour", () => {
-    const state = getProofWindowState(subject(), at(HOUR + 1));
+  it("EXPIRED AT check-in, not after it", () => {
+    const state = getProofWindowState(subject(), at(0));
 
+    // `>=`, not `>`: the grace hour is gone (D29), so the closing instant itself is
+    // already closed. The old bound was check-in + 1h and used `>`, which made its
+    // exact instant open.
     expect(state.state).toBe("EXPIRED");
     expect(state.canTakeShots).toBe(false);
     expect(state.hoursUntilWindow).toBe(0);
   });
 
-  it("ALREADY_SUBMITTED wins over the window bounds, in both directions", () => {
-    // Covered AND inside the window.
+  it("APPROVED wins over the window bounds, in both directions", () => {
+    // Approved AND inside the window.
     expect(
-      getProofWindowState(subject({ status: "COVERED" }), at(0)).state,
-    ).toBe("ALREADY_SUBMITTED");
+      getProofWindowState(subject({ photosApproved: true }), at(0)).state,
+    ).toBe("APPROVED");
 
-    // Covered AND past the close — still reported as already submitted, not expired.
+    // Approved AND past the close — still reported as approved, not expired.
     expect(
-      getProofWindowState(subject({ status: "COVERED" }), at(48 * HOUR)).state,
-    ).toBe("ALREADY_SUBMITTED");
-
-    // The flag alone, with a pending status, is enough.
-    expect(
-      getProofWindowState(subject({ hasPhotoProof: true }), at(0)).state,
-    ).toBe("ALREADY_SUBMITTED");
+      getProofWindowState(subject({ photosApproved: true }), at(48 * HOUR)).state,
+    ).toBe("APPROVED");
 
     // Even before the window would have opened.
     expect(
-      getProofWindowState(subject({ status: "COVERED" }), at(-99 * HOUR)).state,
-    ).toBe("ALREADY_SUBMITTED");
+      getProofWindowState(subject({ photosApproved: true }), at(-99 * HOUR)).state,
+    ).toBe("APPROVED");
+  });
+
+  it("does NOT read the approval out of status or hasPhotoProof (D28)", () => {
+    // The case that fails if anyone reintroduces the old predicate. `hasPhotoProof`
+    // is no longer part of `ProofWindowSubject`, so the assertion is what lets the
+    // field be present at all — and it catches the reintroduction of BOTH halves:
+    // the field on the type, and the `status === "COVERED"` fallback.
+    const stale = subject({
+      status: "COVERED",
+      hasPhotoProof: true,
+    } as Partial<ProofWindowSubject>);
+
+    expect(getProofWindowState(stale, at(-HOUR)).state).toBe("OPEN");
+    expect(getProofWindowState(stale, at(HOUR)).isApproved).toBe(false);
   });
 });
 
@@ -101,7 +112,8 @@ describe("getProofWindowState — the effective check-in", () => {
       );
 
       expect(state.effectiveCheckInDatetime, String(value)).toBe(CHECK_IN);
-      expect(state.state, String(value)).toBe("OPEN");
+      // The clock is the check-in instant itself, which D29's `>=` closes.
+      expect(state.state, String(value)).toBe("EXPIRED");
     }
   });
 });
@@ -122,7 +134,7 @@ describe("getProofWindowState — the hours default and degenerate input", () =>
   });
 
   it("honours a non-default proofWindowHours", () => {
-    const state = getProofWindowState(subject({ proofWindowHours: 12 }), at(0));
+    const state = getProofWindowState(subject({ proofWindowHours: 12 }), at(-HOUR));
 
     expect(state.windowHours).toBe(12);
     expect(state.windowStartTime).toBe(at(-12 * HOUR));
@@ -193,19 +205,19 @@ describe("isPast and isPastEnd — has the stay ended", () => {
   });
 
   it("stays independent of the window state, in both directions", () => {
-    // Both have proofs submitted, so both report ALREADY_SUBMITTED — the window answer must
+    // Both have approved photos, so both report APPROVED — the window answer must
     // not shadow the past answer, and the past answer must not shadow the window's.
     const past = getProofWindowState(
-      subject({ checkOutDatetime: new Date(at(2 * HOUR)).toISOString(), hasPhotoProof: true }),
+      subject({ checkOutDatetime: new Date(at(2 * HOUR)).toISOString(), photosApproved: true }),
       at(3 * HOUR),
     );
     const upcoming = getProofWindowState(
-      subject({ checkOutDatetime: new Date(at(24 * HOUR)).toISOString(), hasPhotoProof: true }),
+      subject({ checkOutDatetime: new Date(at(24 * HOUR)).toISOString(), photosApproved: true }),
       at(HOUR),
     );
 
-    expect(past.state).toBe("ALREADY_SUBMITTED");
-    expect(upcoming.state).toBe("ALREADY_SUBMITTED");
+    expect(past.state).toBe("APPROVED");
+    expect(upcoming.state).toBe("APPROVED");
     expect(past.isPast).toBe(true);
     expect(upcoming.isPast).toBe(false);
   });

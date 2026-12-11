@@ -10,6 +10,7 @@ export const QUERY_ACTIONS = {
   RESERVATIONS_GET_BY_APARTMENT: ["reservations", "getByApartment"],
   RESERVATIONS_GET_ID: ["reservations", "getId"],
   RESERVATIONS_GET_PHOTOS: ["reservations", "getPhotos"],
+  RESERVATIONS_GET_REFERENCE_PHOTOS: ["reservations", "getReferencePhotos"],
   INSPECTION_GET_BY_ID: ["inspections", "getById"],
   // D8: the incident list and its detail, mirroring the reservations pair. There is
   // deliberately no INCIDENTS_GET_BY_RESERVATION — the API has no such filter

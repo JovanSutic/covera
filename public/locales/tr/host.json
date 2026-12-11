@@ -40,7 +40,7 @@
       "createError": "Misafir incelemesi oluşturulamadı. Lütfen tekrar deneyin."
     },
     "tooltip": {
-      "hasSubmittedProofs": "Muayene fotoğrafları zaten gönderildi",
+      "photosApproved": "Bu rezervasyonun fotoğrafları zaten onaylandı",
       "isTooLate": "Denetim penceresi kapandı (girişten 1 saat sonra sona erdi)",
       "isTooEarly": "Denetim penceresi check-in işleminden {{windowHours}}h önce açılıyor (~{{hoursUntilWindow}}h içinde)",
       "active": "Denetim penceresi etkin! Fotoğraf kanıtı yakalamak için tıklayın",
@@ -228,10 +228,19 @@
       "lastCapturedNever": "Henüz fotoğraf çekilmedi",
       "noInspection": "Bu rezervasyon için henüz misafir incelemesi oluşturulmadığından kontrol edilecek fotoğraf yok.",
       "viewProofs": "Fotoğraf provalarına göz atın",
+      "approve": "Fotoğrafları onayla",
+      "approveIncomplete": "Onaylamadan önce {{count}} çekim için hâlâ fotoğraf gerekiyor.",
+      "approvedNotice": "Bu fotoğrafları onayladın, artık değiştirilemezler.",
+      "approveConfirmTitle": "Bu fotoğraflar onaylansın mı?",
+      "approveConfirmBody": "Rezervasyon kapsanmış olur ve fotoğraflar yeniden çekilemez. Bu işlem geri alınamaz.",
+      "approveConfirm": "Onayla",
+      "approveCancel": "İptal",
+      "approveSuccess": "Fotoğraflar onaylandı",
+      "approveError": "Fotoğraflar onaylanamadı. Lütfen tekrar dene.",
       "status": {
         "open": "Prova penceresi açık — şimdi fotoğraf çekebilirsiniz.",
         "tooEarly": "Prova penceresi check-in işleminden {{windowHours}}h önce, yaklaşık {{hoursUntilWindow}}h içinde açılıyor.",
-        "submitted": "Bu rezervasyonun fotoğraflı provaları gönderildi.",
+        "approved": "Ev sahibi bu rezervasyonun fotoğraf kanıtlarını onayladı.",
         "expired": "Prova penceresi kapandı ve hiçbir fotoğraf zamanında gönderilmedi.",
         "notStarted": "Bu rezervasyonun giriş tarihi yoktur, dolayısıyla prova penceresi hesaplanamaz.",
         "disputed": "Bu rezervasyona itiraz ediliyor. Konaklamanız kararlaştırılmadan önce fotoğrafları inceleyin.",
@@ -327,8 +336,8 @@
     "guest": {
       "canSubmit": "Bu fotoğrafları ev sahibi için topluyorsunuz. Her birini çekin, set tamamlandığında gönderin."
     },
-    "title": "İnceleme kılavuzu",
-    "subtitle": "{{guestName}} için fotoğraflı provalar",
+    "title": "Fotoğraflar",
+    "subtitle": "{{apartmentName}} için rezervasyon öncesi fotoğraflar toplanıyor",
     "loading": "Kılavuz yükleniyor…",
     "backToReservation": "Rezervasyona geri dön",
     "notFound": {

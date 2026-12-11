@@ -6,9 +6,11 @@ import {
   capturedCount,
   confirmationIndex,
   confirmationProgress,
+  dirtyCount,
   initialCursorIndex,
   inspectionGuideSteps,
   isCaptured,
+  isDirty,
   isFlowComplete,
   isViewingEarlierStep,
   nextPendingIndex,
@@ -288,5 +290,40 @@ describe("confirmationProgress", () => {
       completed: 2,
       total: 3,
     });
+  });
+});
+
+describe("isDirty / dirtyCount", () => {
+  it("is true for a shot this session took — a rawFile, whatever else it carries", () => {
+    const [shot] = threePending();
+
+    expect(
+      isDirty({
+        ...shot,
+        rawFile: new File([], "retake.jpg"),
+        capturedImageUrl: "blob:preview",
+      }),
+    ).toBe(true);
+  });
+
+  it("is FALSE for a prepopulated shot — a capturedImageUrl and no rawFile (D43)", () => {
+    const [shot] = threePending();
+
+    expect(isDirty({ ...shot, capturedImageUrl: "https://cdn.example/key.jpg" })).toBe(false);
+  });
+
+  it("is false for a shot with neither", () => {
+    const [shot] = threePending();
+
+    expect(isDirty(shot)).toBe(false);
+    expect(isDirty(undefined)).toBe(false);
+  });
+
+  it("counts only the dirty shots of a mixed array", () => {
+    const shots = threePending().map((shot, index) =>
+      index === 1 ? { ...shot, rawFile: new File([], "retake.jpg") } : shot,
+    );
+
+    expect(dirtyCount(shots)).toBe(1);
   });
 });

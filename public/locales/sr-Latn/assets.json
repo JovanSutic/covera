@@ -154,6 +154,20 @@
       "CLOSEUP": "Krupni plan",
       "FUNCTIONAL_ACTION": "Funkcionalno / u akciji"
     },
+    "typeExplanations": {
+      "SWEEP_ONLY": "Široki snimak cele sobe, snimljen sa vrata.",
+      "CLOSEUP": "Krupni plan predmeta koji ispunjava kadar.",
+      "FUNCTIONAL_ACTION": "Predmet u upotrebi ili uključen, da se stanje vidi."
+    },
+    "card": {
+      "instructionsTitle": "Kako pristupiti ovoj fotografiji",
+      "instructionsSubtitle": "Pridržavaj se ovoga pri snimanju.",
+      "requiredTitle": "Predmeti koji moraju biti jasno vidljivi",
+      "requiredEmpty": "Sa ovom fotografijom nisu povezani posebni predmeti.",
+      "referenceTitle": "Ovako je ova fotografija ranije snimljena",
+      "referenceEmpty": "Za ovu fotografiju još nema prethodne slike.",
+      "referenceAlt": "Prethodna fotografija: {{title}}"
+    },
     "noShots": "Za ovaj stan nisu potrebni snimci",
     "instructions": {
       "trigger": "View shot instructions",
@@ -194,6 +208,7 @@
     "review": {
       "title": "Sve fotografije su prikupljene",
       "description": "Proverite gornju listu fotografija pre nego što pošaljete. Kada se predaju, dokazi se evidentiraju uz ovu rezervu i ne mogu se menjati.",
+      "retakeOnly": "Biće otpremljeno samo {{count}} ponovo snimljenih fotografija.",
       "checklist": "Pošaljite fotografije",
       "submit": "Želite da napustite vodič?"
     },

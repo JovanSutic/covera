@@ -154,6 +154,20 @@
       "CLOSEUP": "Yakın çekim",
       "FUNCTIONAL_ACTION": "İşlevsel / Eylem Halinde"
     },
+    "typeExplanations": {
+      "SWEEP_ONLY": "Kapıdan çekilen, tüm odayı gösteren geniş açı.",
+      "CLOSEUP": "Öğeyi kadrajı dolduracak şekilde yakından çekim.",
+      "FUNCTIONAL_ACTION": "Öğenin kullanımda veya açık hâli, durumu görünsün diye."
+    },
+    "card": {
+      "instructionsTitle": "Bu fotoğrafı nasıl çekeceksin",
+      "instructionsSubtitle": "Çekerken buna uy.",
+      "requiredTitle": "Net görünmesi gereken öğeler",
+      "requiredEmpty": "Bu fotoğrafla ilişkilendirilmiş özel bir öğe yok.",
+      "referenceTitle": "Bu fotoğraf daha önce böyle çekildi",
+      "referenceEmpty": "Bu fotoğraf için henüz önceki bir görsel yok.",
+      "referenceAlt": "Önceki fotoğraf: {{title}}"
+    },
     "noShots": "Bu daire için çekime gerek yok",
     "instructions": {
       "trigger": "View shot instructions",
@@ -194,6 +208,7 @@
     "review": {
       "title": "Tüm fotoğraflar toplandı",
       "description": "Bu konaklama için tüm {{total}} fotoğraflarını çektiniz.",
+      "retakeOnly": "Yalnızca yeniden çektiğin {{count}} fotoğraf yüklenecek.",
       "checklist": "Göndermeden önce yukarıdaki fotoğraf listesini kontrol edin. Kanıtlar gönderildikten sonra bu rezervasyona göre kaydedilir ve değiştirilemez.",
       "submit": "Fotoğrafları gönderin"
     },
