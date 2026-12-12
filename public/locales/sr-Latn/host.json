@@ -40,7 +40,7 @@
       "createError": "Kreiranje inspekcije gostiju nije uspelo. Pokušajte ponovo."
     },
     "tooltip": {
-      "hasSubmittedProofs": "Fotografije sa inspekcije su već poslate",
+      "photosApproved": "Fotografije za ovu rezervaciju su već odobrene",
       "isTooLate": "Prozor za inspekciju je zatvoren (istekao 1 sat nakon prijave)",
       "isTooEarly": "Prozor za inspekciju se otvara {{windowHours}}h pre prijave (za ~{{hoursUntilWindow}}h)",
       "active": "Prozor za inspekciju je aktivan! Kliknite da snimite dokaz fotografije",
@@ -228,10 +228,19 @@
       "lastCapturedNever": "Još nema snimljenih fotografija",
       "noInspection": "Još uvek nije napravljena inspekcija gostiju za ovu rezervaciju, tako da nema slika za proveru.",
       "viewProofs": "Pogledajte dokaze fotografija",
+      "approve": "Odobri fotografije",
+      "approveIncomplete": "{{count}} snimaka još uvek nemaju fotografiju pre odobravanja.",
+      "approvedNotice": "Odobrili ste ove fotografije, pa se više ne mogu menjati.",
+      "approveConfirmTitle": "Odobriti ove fotografije?",
+      "approveConfirmBody": "Rezervacija postaje pokrivena i fotografije se više ne mogu ponovo snimiti. Ovo se ne može opozvati.",
+      "approveConfirm": "Odobri",
+      "approveCancel": "Otkaži",
+      "approveSuccess": "Fotografije odobrene",
+      "approveError": "Fotografije nisu mogle biti odobrene. Pokušajte ponovo.",
       "status": {
         "open": "Prozor za probu je otvoren — sada možete da snimite fotografije.",
         "tooEarly": "Prozor za proveru se otvara {{windowHours}}h pre prijave, za oko {{hoursUntilWindow}}h.",
-        "submitted": "Dostavljeni su foto dokazi za ovu rezervaciju.",
+        "approved": "Domaćin je odobrio foto dokaze za ovu rezervaciju.",
         "expired": "Prozor za proveru je zatvoren i nijedna fotografija nije poslata na vreme.",
         "notStarted": "Ova rezervacija nema datum prijave, tako da se prozor za proveru ne može izračunati.",
         "disputed": "Ova rezervacija je sporna. Pregledajte fotografije pre nego što se vaš boravak reši.",
@@ -327,8 +336,8 @@
     "guest": {
       "canSubmit": "Ove fotografije prikupljate za domaćina. Uslikajte svaku, a zatim ih pošaljite kada komplet bude gotov."
     },
-    "title": "Vodič za inspekciju",
-    "subtitle": "Probe fotografija za {{guestName}}",
+    "title": "Fotografije",
+    "subtitle": "Prikupljanje fotografija pre rezervacije za {{apartmentName}}",
     "loading": "Učitavanje vodiča…",
     "backToReservation": "Nazad na rezervaciju",
     "notFound": {
@@ -341,10 +350,13 @@
     },
     "unavailable": {
       "title": "Provere se trenutno ne mogu uzeti",
-      "alreadySubmitted": "Probe fotografija su već poslate za ovu rezervaciju. Možete ih pogledati na stranici za rezervacije.",
-      "expired": "Prozor za proveru je zatvoren. Foto dokazi se više ne mogu slati.",
       "notStarted": "Ova rezervacija nema datum prijave, tako da se prozor za proveru ne može izračunati.",
       "tooEarly": "Prozor za proveru još nije otvoren. Vrati se bliže da se prijaviš."
+    },
+    "inactive": {
+      "title": "Fotografije više nisu potrebne",
+      "approved": "Domaćin je odobrio fotografije za ovu rezervaciju.",
+      "expired": "Prijava je već počela, pa se fotografije više ne mogu poslati."
     },
     "toast": {
       "submitSuccess": "Dostavljeni dokazi fotografija",

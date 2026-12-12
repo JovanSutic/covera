@@ -207,15 +207,16 @@ export default function ReservationPage() {
           alternativeCheckInDatetime={reservation.alternativeCheckInDatetime}
           alternativeCheckOutDatetime={reservation.alternativeCheckOutDatetime}
           // The editor is for recording a late arrival, so it is offered exactly while that
-          // is still the host's job: the proof is still PENDING (`hasSubmittedProofs` is the
-          // window helper's own answer, not a second derivation), and the arrival day has not
-          // ended. Past midnight the reservation belongs to the next day's stay, and once the
-          // proofs are in there is nothing left for these two fields to change.
+          // is still the host's job: the collection is not yet approved (`isApproved` is the
+          // window helper's own answer, not a second derivation — feature 58's D28 moved it
+          // from `hasPhotoProof` to `photosApproved`), and the arrival day has not ended.
+          // Past midnight the reservation belongs to the next day's stay, and once the host
+          // has approved the photos there is nothing left for these two fields to change.
           //
           // The day is the BOOKED check-in's, not the effective one's: the alternative is
           // composed against that date (`localDateFrom(checkInDatetime)`), so anchoring here
           // keeps the bound from moving under the very edit being made.
-          canEdit={!proofWindow.hasSubmittedProofs && checkInDayEnd !== null && now <= checkInDayEnd}
+          canEdit={!proofWindow.isApproved && checkInDayEnd !== null && now <= checkInDayEnd}
         />
 
         <SectionCard title={t("reservationPage.other.title")}>

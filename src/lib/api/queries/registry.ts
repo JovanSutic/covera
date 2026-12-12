@@ -5,6 +5,7 @@ import { shotsResource } from "./shots";
 import { reservationsResource } from "./reservations";
 import { reservationResource } from "./reservation";
 import { reservationPhotosResource } from "./reservationPhotos";
+import { referencePhotosResource } from "./referencePhotos";
 import { inspectionResource } from "./inspection";
 import { incidentResource } from "./incident";
 import { incidentsResource } from "./incidents";
@@ -31,6 +32,7 @@ export const QUERY_RESOURCES = {
   reservations: reservationsResource,
   reservation: reservationResource,
   reservationPhotos: reservationPhotosResource,
+  referencePhotos: referencePhotosResource,
   inspection: inspectionResource,
   incident: incidentResource,
   incidents: incidentsResource,

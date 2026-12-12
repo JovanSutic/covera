@@ -151,6 +151,19 @@
       "CLOSEUP": "Close-up",
       "FUNCTIONAL_ACTION": "Functional / In-Action"
     },
+    "typeExplanations": {
+      "SWEEP_ONLY": "This is a wide sweep photo, which means one wide shot covering the whole area where the assets are placed, with all assets clearly visible.",
+      "CLOSEUP": "This is a close-up photo, which means the asset must fill the whole image frame.",
+      "FUNCTIONAL_ACTION": "This is a functional / in-action photo, which means the item is in use or switched on, so its condition is visible."
+    },
+    "card": {
+      "instructionsTitle": "Follow these instructions",
+      "requiredTitle": "Assets that must be clearly visible",
+      "requiredEmpty": "No specific assets are linked to this shot.",
+      "referenceTitle": "Here is how this photo was taken previously",
+      "referenceEmpty": "No previous photo for this shot yet.",
+      "referenceAlt": "Previous photo: {{title}}"
+    },
     "noShots": "No shots required for this apartment",
     "instructions": {
       "trigger": "View shot instructions",
@@ -189,10 +202,14 @@
       "confirmTitle": "Review"
     },
     "review": {
-      "title": "All photos collected",
-      "description": "You have taken all {{total}} photos for this stay.",
-      "checklist": "Check the photo list above before you submit. Once submitted, the proofs are recorded against this reservation and cannot be changed.",
-      "submit": "Submit photos"
+      "title": "Review your photos",
+      "retakeOnly": "{{count}} of the {{total}} photos are new. Only the new ones will be uploaded.",
+      "checklist": "Check the photo list above before you submit.",
+      "submit": "Submit photos",
+      "instructions": "Check that every photo is good quality and follows the instructions for its shot.",
+      "unchanged": "Nothing has changed yet. Retake a photo to enable submitting.",
+      "submitted": "Your photos have been submitted. The host reviews them next.",
+      "leave": "Leave this page"
     },
     "leave": {
       "title": "Leave the guide?",

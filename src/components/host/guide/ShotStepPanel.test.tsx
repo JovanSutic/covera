@@ -3,6 +3,10 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
+import type {
+  Asset,
+  ReferencePhoto,
+} from "@/api/generated/requests/types.gen";
 import type { CapturedApartmentShot } from "@/lib/api/submitPhotoProofs";
 import {
   advanceCursor,
@@ -38,7 +42,15 @@ function threePending(): CapturedApartmentShot[] {
  * control is the native camera's trigger, so the injected stub below replaces that control
  * rather than standing in for a screen the flow switches to.
  */
-function Harness({ initial }: { initial: CapturedApartmentShot[] }) {
+function Harness({
+  initial,
+  requiredAssets = [],
+  referencePhoto,
+}: {
+  initial: CapturedApartmentShot[];
+  requiredAssets?: Asset[];
+  referencePhoto?: ReferencePhoto;
+}) {
   const { shots, capture } = useCapturedShots(initial);
   const [cursorIndex, setCursorIndex] = useState(0);
   const [viewedIndex, setViewedIndex] = useState(0);
@@ -95,6 +107,8 @@ function Harness({ initial }: { initial: CapturedApartmentShot[] }) {
               stub-shutter
             </button>
           )}
+          requiredAssets={requiredAssets}
+          referencePhoto={referencePhoto}
         />
       )}
     </div>
@@ -269,36 +283,93 @@ describe("the step's capture state", () => {
   });
 });
 
-describe("the shot instruction (prep §2)", () => {
-  it("shows the instruction behind a trigger, not as a paragraph", () => {
-    render(<Harness initial={threePending()} />);
+const asset = (name: string, code: string) =>
+  ({ id: name, name, isActive: true, asset_type: { code } }) as Asset;
 
-    // The trigger is a real button with the label key as its accessible name.
-    const trigger = screen.getByRole("button", {
-      name: "shotGuide.instructions.trigger",
-    });
-
-    expect(trigger).toBeInTheDocument();
-
-    // And the instruction text is NOT loose in the panel. `threePending` gives shot 0 the
-    // instructions "Instructions 0", which the tooltip renders — so it is in the document
-    // exactly once, inside the trigger's panel, and never as a sibling paragraph.
-    trigger.focus();
-
-    expect(screen.getAllByText("Instructions 0")).toHaveLength(1);
-  });
-
-  it("shows the empty-state text, and no trigger, when the shot has no instructions", () => {
+describe("the unified shot card (D37–D42)", () => {
+  it("renders the shot's instructions as text, not behind a trigger", () => {
     const shots = threePending();
-    shots[0] = { ...shots[0], instructions: "" };
+    shots[0] = { ...shots[0], instructions: "Stand at the door" };
 
-    render(<Harness initial={shots} />);
+    const { unmount } = render(<Harness initial={shots} />);
+
+    // The text is a section of the card now. The `DescriptionTooltip` that used to hold
+    // it — and the trigger it rendered — are gone, which is what this case pins.
+    expect(screen.getByText("Stand at the door")).toBeInTheDocument();
+    expect(screen.queryByLabelText(/instructions/i)).not.toBeInTheDocument();
+
+    // The head of the section is the instruction to follow it, and the shot type's own
+    // sentence sits between that head and the shot's text. The old label/subtitle pair is
+    // gone: `instructionsSubtitle` must not be rendered, and its key no longer exists in
+    // any locale, so the lookup below would fail on the component, not on the mock.
+    expect(screen.getByText("shotGuide.card.instructionsTitle")).toBeInTheDocument();
+    expect(
+      screen.queryByText("shotGuide.card.instructionsSubtitle"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText("shotGuide.typeExplanations.SWEEP_ONLY"),
+    ).toBeInTheDocument();
+
+    // The empty state moved here with the text: the key stays, its home is the section.
+    unmount();
+    const blank = threePending();
+    blank[0] = { ...blank[0], instructions: "" };
+    render(<Harness initial={blank} />);
 
     expect(screen.getByText("shotGuide.instructions.empty")).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", {
-        name: "shotGuide.instructions.trigger",
-      }),
-    ).not.toBeInTheDocument();
+  });
+
+  it("lists the required assets by their translated TYPE, not by name, and says so when none are linked", () => {
+    const { unmount } = render(
+      <Harness
+        initial={threePending()}
+        requiredAssets={[
+          asset("Ikea Kivik 3-seat grey", "SOFA_COUCH"),
+          asset("Persian runner", "CARPET_RUG"),
+        ]}
+      />,
+    );
+
+    // The key is asserted, not the English: `test-setup.ts` mocks `t` to return its key, so
+    // these two lines are what pins the lookup to `asset_types.<asset_type.code>` — the same
+    // lookup `ShotStudioFlow` makes. The asset's own name must not appear: a photographer
+    // reads "Sofa & Couch", which means something, not a product name that does not.
+    expect(screen.getByText("asset_types.SOFA_COUCH")).toBeInTheDocument();
+    expect(screen.getByText("asset_types.CARPET_RUG")).toBeInTheDocument();
+    expect(screen.queryByText("Ikea Kivik 3-seat grey")).not.toBeInTheDocument();
+    expect(screen.queryByText("Persian runner")).not.toBeInTheDocument();
+
+    // An empty list is a statement about the shot, not a failure to load — the page owns
+    // the loading and error branches, and this component must not grow one.
+    unmount();
+    render(<Harness initial={threePending()} requiredAssets={[]} />);
+
+    expect(screen.getByText("shotGuide.card.requiredEmpty")).toBeInTheDocument();
+  });
+
+  it("renders the reference photo's signed URL verbatim, and says so when there is none", () => {
+    const referencePhoto: ReferencePhoto = {
+      shotId: "shot-0",
+      storageKey: "proofs/last-stay.jpg",
+      downloadUrl: "https://r2.example.com/proofs/last-stay.jpg?sig=abc",
+    };
+
+    const { unmount } = render(
+      <Harness initial={threePending()} referencePhoto={referencePhoto} />,
+    );
+
+    const img = screen.getByRole("img", { name: "shotGuide.card.referenceAlt" });
+
+    // D40: `downloadUrl` is a signed absolute URL and is used AS-IS. Prefixing it with
+    // the bucket base — the pattern for a bare `storageKey` — would break the signature.
+    expect(img).toHaveAttribute("src", referencePhoto.downloadUrl);
+    expect(img.getAttribute("src")).not.toBe(
+      `${import.meta.env.VITE_R2_IMAGE_URL}/${referencePhoto.storageKey}`,
+    );
+
+    unmount();
+    render(<Harness initial={threePending()} />);
+
+    expect(screen.getByText("shotGuide.card.referenceEmpty")).toBeInTheDocument();
   });
 });

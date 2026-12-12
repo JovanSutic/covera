@@ -87,6 +87,7 @@ function reservation(overrides: Partial<ReservationWithInspection> = {}): Reserv
     alternativeCheckInDatetime: null,
     alternativeCheckOutDatetime: null,
     hasPhotoProof: false,
+    photosApproved: false,
     status: "PENDING_PROOF",
     proofWindowHours: 4,
     createdAt: "2026-01-01T00:00:00.000Z",

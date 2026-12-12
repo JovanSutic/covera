@@ -40,7 +40,7 @@
       "createError": "Gastbesichtigung konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
     },
     "tooltip": {
-      "hasSubmittedProofs": "Inspektionsfotos wurden bereits eingereicht",
+      "photosApproved": "Die Fotos für diese Reservierung wurden bereits freigegeben",
       "isTooLate": "Das Kontrollfenster ist geschlossen (eine Stunde nach dem Check-in abgelaufen)",
       "isTooEarly": "Das Inspektionsfenster öffnet sich {{windowHours}}h vor dem Check-in (in ~{{hoursUntilWindow}}h)",
       "active": "Sichtfenster aktiv! Klicken Sie hier, um einen Fotobeweis aufzunehmen",
@@ -228,10 +228,19 @@
       "lastCapturedNever": "Noch keine Fotos aufgenommen",
       "noInspection": "Für diese Reservierung wurde noch keine Gästebesichtigung erstellt, daher gibt es keine zu überprüfenden Fotos.",
       "viewProofs": "Schauen Sie sich die Foto-Proofe an",
+      "approve": "Fotos freigeben",
+      "approveIncomplete": "{{count}} Aufnahmen brauchen noch ein Foto, bevor du freigeben kannst.",
+      "approvedNotice": "Du hast diese Fotos freigegeben, sie können nicht mehr geändert werden.",
+      "approveConfirmTitle": "Diese Fotos freigeben?",
+      "approveConfirmBody": "Die Reservierung gilt als abgedeckt und die Fotos können nicht mehr neu aufgenommen werden. Das lässt sich nicht rückgängig machen.",
+      "approveConfirm": "Freigeben",
+      "approveCancel": "Abbrechen",
+      "approveSuccess": "Fotos freigegeben",
+      "approveError": "Die Fotos konnten nicht freigegeben werden. Bitte versuche es erneut.",
       "status": {
         "open": "Das Proof-Fenster ist geöffnet – Sie können jetzt die Fotos machen.",
         "tooEarly": "Das Proof-Fenster öffnet sich {{windowHours}}h vor dem Einchecken, also etwa {{hoursUntilWindow}}h.",
-        "submitted": "Die Fotonachweise für diese Reservierung wurden eingereicht.",
+        "approved": "Der Gastgeber hat die Fotonachweise für diese Reservierung freigegeben.",
         "expired": "Das Proof-Fenster wurde geschlossen und es wurden keine Fotos rechtzeitig eingereicht.",
         "notStarted": "Diese Reservierung hat kein Check-in-Datum, daher kann das Nachweisfenster nicht berechnet werden.",
         "disputed": "Diese Reservierung ist umstritten. Sehen Sie sich die Fotos noch einmal an, bevor Sie Ihren Aufenthalt buchen.",
@@ -327,8 +336,8 @@
     "guest": {
       "canSubmit": "Sie sammeln diese Fotos für den Gastgeber. Nehmen Sie jedes einzelne auf und übermitteln Sie sie, wenn die Serie vollständig ist."
     },
-    "title": "Inspektionsleitfaden",
-    "subtitle": "Fotonachweise für {{guestName}}",
+    "title": "Fotos",
+    "subtitle": "Fotos vor der Reservierung für {{apartmentName}} werden gesammelt",
     "loading": "Leitfaden wird geladen…",
     "backToReservation": "Zurück zur Reservierung",
     "notFound": {
@@ -341,10 +350,13 @@
     },
     "unavailable": {
       "title": "Es können derzeit keine Nachweise erstellt werden.",
-      "alreadySubmitted": "Für diese Reservierung wurden bereits Fotonachweise eingereicht. Sie können diese auf der Reservierungsseite einsehen.",
-      "expired": "Das Proof-Fenster wurde geschlossen. Fotonachweise können nicht mehr eingereicht werden.",
       "notStarted": "Diese Reservierung hat kein Check-in-Datum, daher kann das Nachweisfenster nicht berechnet werden.",
       "tooEarly": "Das Proof-Fenster wurde noch nicht geöffnet. Kommen Sie näher zum Check-in zurück."
+    },
+    "inactive": {
+      "title": "Fotos werden nicht mehr benötigt",
+      "approved": "Der Gastgeber hat die Fotos für diese Reservierung freigegeben.",
+      "expired": "Der Check-in hat bereits begonnen, daher können keine Fotos mehr gesendet werden."
     },
     "toast": {
       "submitSuccess": "Fotonachweise übermittelt",

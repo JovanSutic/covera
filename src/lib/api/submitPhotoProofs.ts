@@ -5,6 +5,7 @@ import {
   patchReservationsById,
 } from "@/api/generated/requests/services.gen";
 import type { ApartmentShot } from "@/api/generated/requests/types.gen";
+import { isDirty } from "@/lib/helpers/guideFlow";
 import { publicApi, withAuth } from "./api";
 
 export type CapturedApartmentShot = ApartmentShot & {
@@ -32,13 +33,16 @@ export async function submitInspectionPhotos({
   type = "checkin_state",
   accessId,
 }: UploadParams) {
+  // D43/D46: only the shots THIS SESSION took travel. A prepopulated shot carries a
+  // `capturedImageUrl` and no `rawFile`, so it is already stored and re-sending it
+  // would be a pointless round trip and a pointless R2 write.
   const completedShots = shots.filter(
     (shot): shot is CapturedApartmentShot & { rawFile: File } =>
-      Boolean(shot.rawFile && shot.capturedImageUrl),
+      isDirty(shot) && Boolean(shot.capturedImageUrl),
   );
 
   if (completedShots.length === 0) {
-    throw new Error("No photos to upload.");
+    throw new Error("No new photos to upload.");
   }
 
   // D11: the token path and the session path are mutually exclusive, and the presence of an
@@ -115,13 +119,15 @@ export async function submitInspectionPhotos({
   }
 
   // 4. Update reservation status
+  // D46: `hasPhotoProof` alone. `status: "COVERED"` used to travel here and no longer
+  // may — the host's approval is the only path to COVERED (backend D12/D17), and an
+  // access link sending it now gets a 400.
   const patchRes = await patchReservationsById({
     ...config,
     path: { id: reservationId },
     query: accessId ? { accessId } : undefined,
     body: {
       hasPhotoProof: true,
-      status: "COVERED",
     },
   });
 

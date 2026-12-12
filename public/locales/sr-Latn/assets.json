@@ -154,6 +154,19 @@
       "CLOSEUP": "Krupni plan",
       "FUNCTIONAL_ACTION": "Funkcionalno / u akciji"
     },
+    "typeExplanations": {
+      "SWEEP_ONLY": "Ovo je široki snimak, što znači: jedan široki kadar koji obuhvata ceo prostor u kojem se nalaze predmeti, sa svim predmetima jasno vidljivim.",
+      "CLOSEUP": "Ovo je krupni plan, što znači: predmet mora da ispuni ceo kadar.",
+      "FUNCTIONAL_ACTION": "Ovo je snimak funkcije/u upotrebi, što znači: predmet je u upotrebi ili uključen, da se njegovo stanje vidi."
+    },
+    "card": {
+      "instructionsTitle": "Prati ova uputstva",
+      "requiredTitle": "Predmeti koji moraju biti jasno vidljivi",
+      "requiredEmpty": "Sa ovom fotografijom nisu povezani posebni predmeti.",
+      "referenceTitle": "Ovako je ova fotografija ranije slikana",
+      "referenceEmpty": "Za ovu fotografiju još nema prethodne slike.",
+      "referenceAlt": "Prethodna fotografija: {{title}}"
+    },
     "noShots": "Za ovaj stan nisu potrebni snimci",
     "instructions": {
       "trigger": "View shot instructions",
@@ -170,7 +183,7 @@
       "warning": "Ostavite ovu karticu otvorenom dok se otpremanje ne završi."
     },
     "camera": {
-      "noPhoto": "Još uvek nije snimljena nijedna fotografija.",
+      "noPhoto": "Još uvek nije slikana nijedna fotografija.",
       "retakePhoto": "Ponovo snimi fotografiju",
       "openCamera": "Otvori kameru"
     },
@@ -184,18 +197,22 @@
     },
     "strip": {
       "ariaLabel": "Slike za snimanje",
-      "pendingItem": "Fotografija {{index}} od {{total}}, još nije snimljena",
-      "capturedItem": "Slika {{index}} od {{total}}, snimljeno — pogledajte je",
+      "pendingItem": "Fotografija {{index}} od {{total}}, još nije slikana",
+      "capturedItem": "Slika {{index}} od {{total}}, slikano — pogledajte je",
       "currentItem": "Trenutni korak",
       "activeItem": "Viewing",
       "confirmItem": "Confirmation",
       "confirmTitle": "Review"
     },
     "review": {
-      "title": "Sve fotografije su prikupljene",
-      "description": "Proverite gornju listu fotografija pre nego što pošaljete. Kada se predaju, dokazi se evidentiraju uz ovu rezervu i ne mogu se menjati.",
-      "checklist": "Pošaljite fotografije",
-      "submit": "Želite da napustite vodič?"
+      "title": "Pregledaj svoje fotografije",
+      "retakeOnly": "{{count}} od {{total}} fotografija su nove. Samo nove će biti poslate.",
+      "checklist": "Pogledaj listu fotografija iznad pre slanja.",
+      "submit": "Pošaljite fotografije",
+      "instructions": "Proveri da je svaka fotografija dobrog kvaliteta i da prati uputstva za svoj snimak.",
+      "unchanged": "Još ništa nije promenjeno. Ponovo snimi neku fotografiju da bi slanje bilo omogućeno.",
+      "submitted": "Tvoje fotografije su poslate. Domaćin ih zatim pregleda.",
+      "leave": "Napusti ovu stranicu"
     },
     "leave": {
       "title": "Imate fotografije koje još uvek nisu poslate. Ako sada odete, oni će biti izgubljeni.",

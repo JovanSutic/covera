@@ -430,6 +430,9 @@ export const ReservationWithInspectionSchema = {
         hasPhotoProof: {
             type: 'boolean'
         },
+        photosApproved: {
+            type: 'boolean'
+        },
         status: {
             type: 'string',
             enum: [
@@ -468,6 +471,7 @@ export const ReservationWithInspectionSchema = {
         'alternativeCheckInDatetime',
         'alternativeCheckOutDatetime',
         'hasPhotoProof',
+        'photosApproved',
         'status',
         'proofWindowHours',
         'createdAt',
@@ -874,6 +878,42 @@ export const AssetTypeSchema = {
     ]
 } as const;
 
+export const ReferencePhotosSchema = {
+    type: 'object',
+    properties: {
+        photos: {
+            type: 'array',
+            items: {
+                $ref: '#/components/schemas/ReferencePhoto'
+            }
+        }
+    },
+    required: [
+        'photos'
+    ]
+} as const;
+
+export const ReferencePhotoSchema = {
+    type: 'object',
+    properties: {
+        shotId: {
+            type: 'string',
+            format: 'uuid'
+        },
+        storageKey: {
+            type: 'string'
+        },
+        downloadUrl: {
+            type: 'string'
+        }
+    },
+    required: [
+        'shotId',
+        'storageKey',
+        'downloadUrl'
+    ]
+} as const;
+
 export const ReservationSchema = {
     type: 'object',
     properties: {
@@ -920,6 +960,9 @@ export const ReservationSchema = {
         hasPhotoProof: {
             type: 'boolean'
         },
+        photosApproved: {
+            type: 'boolean'
+        },
         status: {
             type: 'string',
             enum: [
@@ -955,6 +998,7 @@ export const ReservationSchema = {
         'alternativeCheckInDatetime',
         'alternativeCheckOutDatetime',
         'hasPhotoProof',
+        'photosApproved',
         'status',
         'proofWindowHours',
         'createdAt',
@@ -1004,6 +1048,9 @@ export const CreateReservationSchema = {
             format: 'date-time'
         },
         hasPhotoProof: {
+            type: 'boolean'
+        },
+        photosApproved: {
             type: 'boolean'
         },
         status: {
@@ -1072,6 +1119,9 @@ export const UpdateReservationSchema = {
             format: 'date-time'
         },
         hasPhotoProof: {
+            type: 'boolean'
+        },
+        photosApproved: {
             type: 'boolean'
         },
         status: {
@@ -1663,6 +1713,9 @@ export const DetailedInspectionSchema = {
                         hasPhotoProof: {
                             type: 'boolean'
                         },
+                        photosApproved: {
+                            type: 'boolean'
+                        },
                         status: {
                             type: 'string',
                             enum: [
@@ -1698,6 +1751,7 @@ export const DetailedInspectionSchema = {
                         'alternativeCheckInDatetime',
                         'alternativeCheckOutDatetime',
                         'hasPhotoProof',
+                        'photosApproved',
                         'status',
                         'proofWindowHours',
                         'createdAt',
