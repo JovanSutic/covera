@@ -350,10 +350,13 @@
     },
     "unavailable": {
       "title": "Provere se trenutno ne mogu uzeti",
-      "alreadySubmitted": "Probe fotografija su već poslate za ovu rezervaciju. Možete ih pogledati na stranici za rezervacije.",
-      "expired": "Prozor za proveru je zatvoren. Foto dokazi se više ne mogu slati.",
       "notStarted": "Ova rezervacija nema datum prijave, tako da se prozor za proveru ne može izračunati.",
       "tooEarly": "Prozor za proveru još nije otvoren. Vrati se bliže da se prijaviš."
+    },
+    "inactive": {
+      "title": "Fotografije više nisu potrebne",
+      "approved": "Domaćin je odobrio fotografije za ovu rezervaciju.",
+      "expired": "Prijava je već počela, pa se fotografije više ne mogu poslati."
     },
     "toast": {
       "submitSuccess": "Dostavljeni dokazi fotografija",

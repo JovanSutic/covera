@@ -249,10 +249,13 @@
     },
     "unavailable": {
       "title": "Proofs cannot be taken right now",
-      "alreadySubmitted": "Photo proofs have already been submitted for this reservation. You can view them on the reservation page.",
-      "expired": "The proof window has closed. Photo proofs can no longer be submitted.",
       "notStarted": "This reservation has no check-in date, so the proof window cannot be calculated.",
       "tooEarly": "The proof window has not opened yet. Come back closer to check-in."
+    },
+    "inactive": {
+      "title": "Photos are no longer needed",
+      "approved": "The host has approved the photos for this reservation.",
+      "expired": "Check-in has already started, so photos can no longer be submitted."
     },
     "toast": {
       "submitSuccess": "Photo proofs submitted",

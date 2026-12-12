@@ -16,6 +16,7 @@ import {
   capturedCount,
   confirmationIndex,
   dirtyCount,
+  hasPendingChanges,
   initialCursorIndex,
   inspectionGuideSteps,
   isCaptured,
@@ -31,7 +32,10 @@ import { useCapturedShots } from "./useCapturedShots";
 interface InspectionGuideFlowProps {
   initialShots: CapturedApartmentShot[];
   isSubmitting?: boolean;
-  onSubmit: (shots: CapturedApartmentShot[]) => void;
+  /** Resolves when the upload has landed. The flow reveals the way out, and clears the
+      session's pending marker, only then (D25). */
+  onSubmit: (shots: CapturedApartmentShot[]) => Promise<void>;
+  onLeave: () => void;
   renderCamera?: (onCapture: (url: string, file: File) => void) => ReactNode;
   /** D37: the apartment's assets, joined per shot by `shotRequiredAssets`. */
   assets: Asset[];
@@ -43,15 +47,17 @@ export function InspectionGuideFlow({
   initialShots,
   isSubmitting = false,
   onSubmit,
+  onLeave,
   renderCamera,
   assets,
   referencePhotos,
 }: InspectionGuideFlowProps) {
   const { t } = useTranslation("assets");
-  const { shots, capture } = useCapturedShots(initialShots);
+  const { shots, capture, markClean } = useCapturedShots(initialShots);
 
   const [cursorIndex, setCursorIndex] = useState(() => initialCursorIndex(initialShots));
   const [viewedIndex, setViewedIndex] = useState(() => initialCursorIndex(initialShots));
+  const [hasSubmitted, setHasSubmitted] = useState(false);
 
   const canLeave = canLeaveGuide(shots, isSubmitting);
   const blocker = useGuideExitGuard(canLeave);
@@ -90,6 +96,23 @@ export function InspectionGuideFlow({
     setViewedIndex(cursorIndex);
   };
 
+  /**
+   * D25/D26 (feature/59): the flow learns that the upload landed from the promise, not from a
+   * prop — no revision counter, no effect. On success it clears the session's pending marker,
+   * which is what puts Submit back to disabled, and reveals the way out. On failure it does
+   * neither, so the reader stays dirty and free to retry: the page's `onError` has already
+   * toasted the reason, and letting the rejection escape here would be an unhandled rejection.
+   */
+  const handleSubmit = async () => {
+    try {
+      await onSubmit(shots);
+      markClean();
+      setHasSubmitted(true);
+    } catch {
+      // The page owns the failure toast — see above.
+    }
+  };
+
   return (
     <div className="mx-auto w-full max-w-2xl space-y-2">
       <PhotoStrip
@@ -102,8 +125,11 @@ export function InspectionGuideFlow({
         <GuideReviewScreen
           totalCount={shots.length}
           dirtyCount={dirtyCount(shots)}
+          canSubmit={hasPendingChanges(shots)}
           isSubmitting={isSubmitting}
-          onSubmit={() => onSubmit(shots)}
+          hasSubmitted={hasSubmitted}
+          onSubmit={handleSubmit}
+          onLeave={onLeave}
         />
       ) : (
         <ShotStepPanel

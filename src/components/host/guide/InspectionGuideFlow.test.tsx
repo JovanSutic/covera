@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { RouterProvider, createMemoryRouter } from "react-router";
@@ -28,7 +28,9 @@ let captureSeq = 0;
  * `MemoryRouter` is not one. So the harness builds the smallest `createMemoryRouter` that
  * hosts the component, which is the same constraint `router.behaviour.test.ts` documents.
  */
-function renderFlow() {
+function renderFlow(
+  overrides: Partial<Parameters<typeof InspectionGuideFlow>[0]> = {},
+) {
   captureSeq = 0;
 
   const router = createMemoryRouter(
@@ -38,7 +40,8 @@ function renderFlow() {
         element: (
           <InspectionGuideFlow
             initialShots={twoPending()}
-            onSubmit={() => {}}
+            onSubmit={() => Promise.resolve()}
+            onLeave={() => {}}
             assets={[]}
             referencePhotos={[]}
             renderCamera={(onCapture) => (
@@ -52,6 +55,7 @@ function renderFlow() {
                 stub-shutter
               </button>
             )}
+            {...overrides}
           />
         ),
       },
@@ -180,5 +184,69 @@ describe("the confirmation as the (N+1)th step (prep §3)", () => {
     expect(
       screen.queryByRole("button", { name: "shotGuide.actions.goToCurrent" }),
     ).not.toBeInTheDocument();
+  });
+});
+
+describe("the submit, and what happens after it (feature/59)", () => {
+  /** Take every photo and press Next, which lands the cursor on the confirmation. */
+  async function reachConfirmation(user: ReturnType<typeof userEvent.setup>) {
+    for (let photo = 0; photo < 2; photo += 1) {
+      await user.click(shutter());
+      await user.click(next());
+    }
+  }
+
+  it("is live once photos were taken this session", async () => {
+    const user = userEvent.setup();
+    renderFlow();
+
+    await reachConfirmation(user);
+
+    expect(submit()).toBeEnabled();
+    expect(screen.queryByText("shotGuide.review.unchanged")).not.toBeInTheDocument();
+  });
+
+  it("goes dead again after the upload lands, and offers the way out (D25/D26)", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn(async () => {});
+    renderFlow({ onSubmit });
+
+    await reachConfirmation(user);
+    await user.click(submit());
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    // markClean cleared every rawFile, so there is nothing left to send.
+    expect(submit()).toBeDisabled();
+    expect(screen.getByText("shotGuide.review.submitted")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "shotGuide.review.leave" }),
+    ).toBeInTheDocument();
+  });
+
+  it("stays dirty when the upload FAILS, so the reader can retry (D26)", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn(() => Promise.reject(new Error("upload failed")));
+    renderFlow({ onSubmit });
+
+    await reachConfirmation(user);
+    await user.click(submit());
+
+    expect(submit()).toBeEnabled();
+    expect(screen.queryByText("shotGuide.review.submitted")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "shotGuide.review.leave" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("hands onLeave to the frame's way out", async () => {
+    const user = userEvent.setup();
+    const onLeave = vi.fn();
+    renderFlow({ onSubmit: () => Promise.resolve(), onLeave });
+
+    await reachConfirmation(user);
+    await user.click(submit());
+    await user.click(screen.getByRole("button", { name: "shotGuide.review.leave" }));
+
+    expect(onLeave).toHaveBeenCalledTimes(1);
   });
 });

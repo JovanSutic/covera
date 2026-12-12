@@ -31,5 +31,20 @@ export function useCapturedShots(initialShots: CapturedApartmentShot[]) {
     [],
   );
 
-  return { shots, capture };
+  /**
+   * D23 (feature/59): clears the session marker on every shot, which is what puts the
+   * review frame's Submit back to disabled after a successful upload.
+   *
+   * `isDirty` reads `rawFile` alone, so clearing that one field IS "nothing is pending". A
+   * second flag beside the file is exactly the desync the named predicate exists to
+   * prevent. `capturedImageUrl` survives untouched: the photo the reader just sent stays
+   * on screen rather than blinking back to the empty camera placeholder.
+   */
+  const markClean = useCallback((): void => {
+    setShots((previous) =>
+      previous.map((shot) => ({ ...shot, rawFile: undefined })),
+    );
+  }, []);
+
+  return { shots, capture, markClean };
 }
