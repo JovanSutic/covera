@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { useSearchParams } from "react-router";
+import type { ReactNode } from "react";
+import { useNavigate, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -32,13 +33,17 @@ import {
   fetchShotsWithAccess,
 } from "@/lib/api/specialAccess";
 import { prepopulateShots } from "@/lib/helpers/prepopulateShots";
-import { getProofWindowState } from "@/lib/helpers/proofWindow";
+import {
+  getProofWindowState,
+  isProofWindowInactive,
+} from "@/lib/helpers/proofWindow";
 import { addClientId } from "@/lib/helpers/uuid";
 import {
   submitInspectionPhotos,
   type CapturedApartmentShot,
 } from "@/lib/api/submitPhotoProofs";
-import { appPaths, useRouteParams } from "@/lib/router";
+import { appPaths, buildPath, useRouteParams } from "@/lib/router";
+import { withLang } from "@/lib/router/lang";
 
 /**
  * D2/D8: the capture flow as a page rather than a dialog.
@@ -124,6 +129,35 @@ const guestReferencePhotosKey = (
  */
 const NO_PHOTOS: ShotWithAssets[] = [];
 
+/**
+ * D9/D11/D22 (feature/59): the ONE refusal view. The host and the link holder render the
+ * same screen; the only difference is the back link, which a link holder has nowhere to go
+ * back to, and which is therefore omitted rather than blanked (58/D58).
+ *
+ * The title is a parameter because the two families of refusal say different things:
+ * "Photos are no longer needed" for the inactive states, and "Proofs cannot be taken right
+ * now" for the two that are merely early. The subtitle always comes from the caller, which
+ * is the only place that knows the state.
+ */
+function GuideRefusalView({
+  titleKey,
+  subtitleKey,
+  backLink,
+}: {
+  titleKey: string;
+  subtitleKey: string;
+  backLink?: ReactNode;
+}) {
+  const { t } = useTranslation("host");
+
+  return (
+    <PageLayout size="lg">
+      <PageTitle title={t(titleKey)} subtitle={t(subtitleKey)} />
+      {backLink}
+    </PageLayout>
+  );
+}
+
 function useReservationWithAccess(
   reservationId: string | undefined,
   accessId: string | null,
@@ -197,8 +231,9 @@ function useReferencePhotosWithAccess(
 }
 
 export default function InspectionGuidePage() {
-  const { t } = useTranslation("host");
+  const { t, i18n } = useTranslation("host");
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   const { apartmentId, reservationId } = useRouteParams(
     appPaths.inspectionGuide,
@@ -354,6 +389,26 @@ export default function InspectionGuidePage() {
   });
 
   /**
+   * D25 (feature/59): `mutateAsync`, not `mutate` — the flow learns that the upload landed
+   * from this promise, and clears its pending marker only then. The wrapper keeps the return
+   * type `Promise<void>`: `mutateAsync` resolves with the confirm response, and nothing here
+   * has any use for it. `onError` still owns the failure toast, so a rejection is expected
+   * here and is caught by the flow (D26).
+   */
+  const submitGuide = async (completedShots: CapturedApartmentShot[]) => {
+    await submitMutation.mutateAsync(completedShots);
+  };
+
+  /**
+   * D27/D28 (feature/59): the way out after a successful submit — the public home page, for
+   * both readers. `?accessId=` is deliberately dropped: the reader is leaving the credential
+   * behind, and a link holder navigating to "/" with a stale token still says nothing.
+   */
+  const leaveGuide = () => {
+    navigate(withLang(buildPath(appPaths.root), i18n.language));
+  };
+
+  /**
    * D38/D39 + D3: the guest branch. It returns BEFORE the host path's loading, error and
    * proof-window branches.
    *
@@ -390,6 +445,32 @@ export default function InspectionGuidePage() {
       );
     }
 
+    /**
+     * D9/D10 (feature/59): the link's own gate. It sits here — after loading and after the
+     * invalid-link check — because it reads the read this branch already made: no new
+     * request, and the same `publicApi()` credential (invariant 11).
+     *
+     * Only the INACTIVE states are refused. `TOO_EARLY` and `NOT_STARTED` are not: the
+     * window's opening bound is a frontend notion the backend does not enforce (it closes
+     * submissions at check-in and at approval, and nowhere else), and this branch's
+     * deliberate absence of a window gate is preserved for every state where a submit would
+     * actually succeed.
+     */
+    const guestWindow = getProofWindowState(guestReservation.data, Date.now());
+
+    if (isProofWindowInactive(guestWindow.state)) {
+      return (
+        <GuideRefusalView
+          titleKey="inspectionGuidePage.inactive.title"
+          subtitleKey={
+            guestWindow.state === "APPROVED"
+              ? "inspectionGuidePage.inactive.approved"
+              : "inspectionGuidePage.inactive.expired"
+          }
+        />
+      );
+    }
+
     return (
       <PageLayout size="lg">
         <PageTitle
@@ -416,7 +497,8 @@ export default function InspectionGuidePage() {
         <InspectionGuideFlow
           initialShots={preparedGuestShots}
           isSubmitting={submitMutation.isPending}
-          onSubmit={(completedShots) => submitMutation.mutate(completedShots)}
+          onSubmit={submitGuide}
+          onLeave={leaveGuide}
           assets={isGuest ? (guestAssets.data ?? []) : assets}
           referencePhotos={
             (isGuest ? guestReferencePhotos.data?.photos : referencePhotos?.photos) ?? []
@@ -464,22 +546,29 @@ export default function InspectionGuidePage() {
   const window = getProofWindowState(reservation, Date.now());
 
   if (!window.canTakeShots) {
+    // D7/D22: the four states split in two. `isProofWindowInactive` answers whether the
+    // photos are "no longer needed" (over, or locked) or merely "not yet"; the state picks
+    // the subtitle within each family. Nothing here re-derives a date — invariant 10.
+    const isInactive = isProofWindowInactive(window.state);
+
     return (
-      <PageLayout size="lg">
-        <PageTitle
-          title={t("inspectionGuidePage.unavailable.title")}
-          subtitle={t(
-            window.state === "APPROVED"
-              ? "inspectionGuidePage.unavailable.alreadySubmitted"
-              : window.state === "EXPIRED"
-                ? "inspectionGuidePage.unavailable.expired"
-                : window.state === "NOT_STARTED"
-                  ? "inspectionGuidePage.unavailable.notStarted"
-                  : "inspectionGuidePage.unavailable.tooEarly",
-          )}
-        />
-        {backToReservation}
-      </PageLayout>
+      <GuideRefusalView
+        titleKey={
+          isInactive
+            ? "inspectionGuidePage.inactive.title"
+            : "inspectionGuidePage.unavailable.title"
+        }
+        subtitleKey={
+          isInactive
+            ? window.state === "APPROVED"
+              ? "inspectionGuidePage.inactive.approved"
+              : "inspectionGuidePage.inactive.expired"
+            : window.state === "NOT_STARTED"
+              ? "inspectionGuidePage.unavailable.notStarted"
+              : "inspectionGuidePage.unavailable.tooEarly"
+        }
+        backLink={backToReservation}
+      />
     );
   }
 
@@ -506,7 +595,8 @@ export default function InspectionGuidePage() {
       <InspectionGuideFlow
         initialShots={preparedShots}
         isSubmitting={submitMutation.isPending}
-        onSubmit={(completedShots) => submitMutation.mutate(completedShots)}
+        onSubmit={submitGuide}
+        onLeave={leaveGuide}
         assets={isGuest ? (guestAssets.data ?? []) : assets}
         referencePhotos={
           (isGuest ? guestReferencePhotos.data?.photos : referencePhotos?.photos) ?? []

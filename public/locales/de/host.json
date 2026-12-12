@@ -350,10 +350,13 @@
     },
     "unavailable": {
       "title": "Es können derzeit keine Nachweise erstellt werden.",
-      "alreadySubmitted": "Für diese Reservierung wurden bereits Fotonachweise eingereicht. Sie können diese auf der Reservierungsseite einsehen.",
-      "expired": "Das Proof-Fenster wurde geschlossen. Fotonachweise können nicht mehr eingereicht werden.",
       "notStarted": "Diese Reservierung hat kein Check-in-Datum, daher kann das Nachweisfenster nicht berechnet werden.",
       "tooEarly": "Das Proof-Fenster wurde noch nicht geöffnet. Kommen Sie näher zum Check-in zurück."
+    },
+    "inactive": {
+      "title": "Fotos werden nicht mehr benötigt",
+      "approved": "Der Gastgeber hat die Fotos für diese Reservierung freigegeben.",
+      "expired": "Der Check-in hat bereits begonnen, daher können keine Fotos mehr gesendet werden."
     },
     "toast": {
       "submitSuccess": "Fotonachweise übermittelt",

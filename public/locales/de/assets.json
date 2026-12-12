@@ -205,11 +205,14 @@
       "confirmTitle": "Review"
     },
     "review": {
-      "title": "Alle gesammelten Fotos",
-      "description": "Sie haben alle {{total}} Fotos für diesen Aufenthalt aufgenommen.",
-      "retakeOnly": "Nur die {{count}} neu aufgenommenen Fotos werden hochgeladen.",
-      "checklist": "Überprüfen Sie die Fotoliste oben, bevor Sie sie einreichen. Nach der Einreichung werden die Nachweise dieser Reservierung zugeordnet und können nicht mehr geändert werden.",
-      "submit": "Fotos einreichen"
+      "title": "Prüfe deine Fotos",
+      "retakeOnly": "{{count}} von {{total}} Fotos sind neu. Nur die neuen werden hochgeladen.",
+      "checklist": "Sieh dir vor dem Senden die Fotoliste oben an.",
+      "submit": "Fotos einreichen",
+      "instructions": "Prüfe, ob jedes Foto eine gute Qualität hat und den Anweisungen für seine Aufnahme entspricht.",
+      "unchanged": "Bisher hat sich nichts geändert. Mach ein Foto neu, um das Senden zu ermöglichen.",
+      "submitted": "Deine Fotos wurden gesendet. Als Nächstes prüft sie der Gastgeber.",
+      "leave": "Diese Seite verlassen"
     },
     "leave": {
       "title": "Den Leitfaden verlassen?",

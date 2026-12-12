@@ -350,10 +350,13 @@
     },
     "unavailable": {
       "title": "Kanıtlar şu anda alınamıyor",
-      "alreadySubmitted": "Bu rezervasyon için fotoğraflı kanıtlar zaten gönderildi. Bunları rezervasyon sayfasında görebilirsiniz.",
-      "expired": "Prova penceresi kapandı. Fotoğraf provaları artık gönderilemiyor.",
       "notStarted": "Bu rezervasyonun giriş tarihi yoktur, dolayısıyla prova penceresi hesaplanamaz.",
       "tooEarly": "Prova penceresi henüz açılmadı. Check-in işlemine tekrar yaklaşın."
+    },
+    "inactive": {
+      "title": "Artık fotoğraf gerekmiyor",
+      "approved": "Ev sahibi bu rezervasyonun fotoğraflarını onayladı.",
+      "expired": "Giriş çoktan başladı, bu yüzden artık fotoğraf gönderilemez."
     },
     "toast": {
       "submitSuccess": "Fotoğraflı provalar gönderildi",

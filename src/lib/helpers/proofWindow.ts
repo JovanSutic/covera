@@ -144,6 +144,23 @@ export function getProofWindowState(
   };
 }
 
+/**
+ * D7/D20 (feature/59): the guide's INACTIVE predicate — the window can no longer take a
+ * photo because the collection is locked, or because the stay has started.
+ *
+ * It is deliberately NOT `state !== "OPEN"`. `TOO_EARLY` and `NOT_STARTED` are the
+ * window's "not yet", and the guide answers those with their own copy ("come back closer
+ * to check-in"). Reporting them as "photos are no longer needed" would be a false
+ * statement about a reservation that is simply early.
+ *
+ * It reads this module's own state name and re-derives no date, so invariant 10 still
+ * holds: `getProofWindowState` remains the only computation of "may this reader take
+ * shots". This function only classifies its answer.
+ */
+export function isProofWindowInactive(state: ProofWindowStateName): boolean {
+  return state === "EXPIRED" || state === "APPROVED";
+}
+
 function resolveState({
   checkInTime,
   windowStartTime,
