@@ -205,11 +205,14 @@
       "confirmTitle": "Review"
     },
     "review": {
-      "title": "Tüm fotoğraflar toplandı",
-      "description": "Bu konaklama için tüm {{total}} fotoğraflarını çektiniz.",
-      "retakeOnly": "Yalnızca yeniden çektiğin {{count}} fotoğraf yüklenecek.",
-      "checklist": "Göndermeden önce yukarıdaki fotoğraf listesini kontrol edin. Kanıtlar gönderildikten sonra bu rezervasyona göre kaydedilir ve değiştirilemez.",
-      "submit": "Fotoğrafları gönderin"
+      "title": "Fotoğraflarını gözden geçir",
+      "retakeOnly": "{{total}} fotoğrafın {{count}} tanesi yeni. Yalnızca yenileri yüklenecek.",
+      "checklist": "Göndermeden önce yukarıdaki fotoğraf listesine bak.",
+      "submit": "Fotoğrafları gönderin",
+      "instructions": "Her fotoğrafın kalitesinin iyi olduğunu ve kendi çekim talimatlarına uyduğunu kontrol et.",
+      "unchanged": "Henüz bir değişiklik yok. Göndermeyi açmak için bir fotoğrafı yeniden çek.",
+      "submitted": "Fotoğrafların gönderildi. Sırada ev sahibi bunları inceleyecek.",
+      "leave": "Bu sayfadan ayrıl"
     },
     "leave": {
       "title": "Kılavuzdan ayrılmak istiyor musunuz?",

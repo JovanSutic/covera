@@ -235,3 +235,15 @@ export function isDirty(shot: CapturedApartmentShot | undefined): boolean {
 export function dirtyCount(shots: CapturedApartmentShot[]): number {
   return shots.filter(isDirty).length;
 }
+
+/**
+ * D21 (feature/59): the review frame's Submit is live only when this session changed
+ * something. `dirtyCount` is the number; this is the rule, named, because the button that
+ * offers the action and the sentence that explains it must answer the same question.
+ *
+ * A prepopulated guide opens with every shot captured and none of them dirty — which is
+ * exactly the state the source calls "same photos can't be sent multiple times".
+ */
+export function hasPendingChanges(shots: CapturedApartmentShot[]): boolean {
+  return dirtyCount(shots) > 0;
+}

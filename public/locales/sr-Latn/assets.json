@@ -205,11 +205,14 @@
       "confirmTitle": "Review"
     },
     "review": {
-      "title": "Sve fotografije su prikupljene",
-      "description": "Proverite gornju listu fotografija pre nego što pošaljete. Kada se predaju, dokazi se evidentiraju uz ovu rezervu i ne mogu se menjati.",
-      "retakeOnly": "Biće otpremljeno samo {{count}} ponovo snimljenih fotografija.",
-      "checklist": "Pošaljite fotografije",
-      "submit": "Želite da napustite vodič?"
+      "title": "Pregledaj svoje fotografije",
+      "retakeOnly": "{{count}} od {{total}} fotografija su nove. Samo nove će biti poslate.",
+      "checklist": "Pogledaj listu fotografija iznad pre slanja.",
+      "submit": "Želite da napustite vodič?",
+      "instructions": "Proveri da je svaka fotografija dobrog kvaliteta i da prati uputstva za svoj snimak.",
+      "unchanged": "Još ništa nije promenjeno. Ponovo snimi neku fotografiju da bi slanje bilo omogućeno.",
+      "submitted": "Tvoje fotografije su poslate. Domaćin ih zatim pregleda.",
+      "leave": "Napusti ovu stranicu"
     },
     "leave": {
       "title": "Imate fotografije koje još uvek nisu poslate. Ako sada odete, oni će biti izgubljeni.",

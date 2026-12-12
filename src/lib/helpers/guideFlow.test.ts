@@ -7,6 +7,7 @@ import {
   confirmationIndex,
   confirmationProgress,
   dirtyCount,
+  hasPendingChanges,
   initialCursorIndex,
   inspectionGuideSteps,
   isCaptured,
@@ -325,5 +326,38 @@ describe("isDirty / dirtyCount", () => {
     );
 
     expect(dirtyCount(shots)).toBe(1);
+  });
+});
+
+describe("hasPendingChanges", () => {
+  it("is false for a freshly opened guide — nothing captured, nothing to send", () => {
+    expect(hasPendingChanges(threePending())).toBe(false);
+  });
+
+  it("is FALSE for a prepopulated guide — every shot has a photo, none from this session (D43)", () => {
+    const shots = threePending().map((shot) => ({
+      ...shot,
+      capturedImageUrl: "https://cdn.example/key.jpg",
+    }));
+
+    expect(hasPendingChanges(shots)).toBe(false);
+  });
+
+  it("is true as soon as one photo was retaken", () => {
+    const shots = threePending().map((shot, index) =>
+      index === 1 ? { ...shot, rawFile: new File([], "retake.jpg") } : shot,
+    );
+
+    expect(hasPendingChanges(shots)).toBe(true);
+  });
+
+  it("goes false again when the same shots are marked clean — the submit-success reset (D23)", () => {
+    const retaken = threePending().map((shot, index) =>
+      index === 1 ? { ...shot, rawFile: new File([], "retake.jpg") } : shot,
+    );
+    const cleaned = retaken.map((shot) => ({ ...shot, rawFile: undefined }));
+
+    expect(hasPendingChanges(retaken)).toBe(true);
+    expect(hasPendingChanges(cleaned)).toBe(false);
   });
 });

@@ -202,11 +202,14 @@
       "confirmTitle": "Review"
     },
     "review": {
-      "title": "All photos collected",
-      "description": "You have taken all {{total}} photos for this stay.",
-      "retakeOnly": "Only the {{count}} photos you retook will be uploaded.",
-      "checklist": "Check the photo list above before you submit. Once submitted, the proofs are recorded against this reservation and cannot be changed.",
-      "submit": "Submit photos"
+      "title": "Review your photos",
+      "retakeOnly": "{{count}} of the {{total}} photos are new. Only the new ones will be uploaded.",
+      "checklist": "Check the photo list above before you submit.",
+      "submit": "Submit photos",
+      "instructions": "Check that every photo is good quality and follows the instructions for its shot.",
+      "unchanged": "Nothing has changed yet. Retake a photo to enable submitting.",
+      "submitted": "Your photos have been submitted. The host reviews them next.",
+      "leave": "Leave this page"
     },
     "leave": {
       "title": "Leave the guide?",

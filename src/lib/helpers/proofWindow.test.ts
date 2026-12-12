@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   PROOF_WINDOW_FALLBACK_HOURS,
   getProofWindowState,
+  isProofWindowInactive,
 } from "./proofWindow";
 import type { ProofWindowSubject } from "./proofWindow";
 
@@ -226,5 +227,24 @@ describe("isPast and isPastEnd — has the stay ended", () => {
     const state = getProofWindowState(subject({ checkOutDatetime: new Date(at(3 * HOUR)).toISOString() }), at(3 * HOUR));
 
     expect(state.isPast).toBe(false);
+  });
+});
+
+describe("isProofWindowInactive — the guide's inactive predicate (D7)", () => {
+  it("is true for EXPIRED and APPROVED — the two 'no longer needed' states", () => {
+    expect(isProofWindowInactive("EXPIRED")).toBe(true);
+    expect(isProofWindowInactive("APPROVED")).toBe(true);
+  });
+
+  it("is FALSE for TOO_EARLY and NOT_STARTED — those are 'not yet' and keep their own copy", () => {
+    // The shorthand `state !== "OPEN"` would fold these two in and tell a reader who is
+    // merely early that their photos are no longer needed. This is the assertion that
+    // stops that.
+    expect(isProofWindowInactive("TOO_EARLY")).toBe(false);
+    expect(isProofWindowInactive("NOT_STARTED")).toBe(false);
+  });
+
+  it("is false for OPEN, so it can never refuse a live window", () => {
+    expect(isProofWindowInactive("OPEN")).toBe(false);
   });
 });
