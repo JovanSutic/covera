@@ -163,7 +163,7 @@
       "instructionsTitle": "Prati ova uputstva",
       "requiredTitle": "Predmeti koji moraju biti jasno vidljivi",
       "requiredEmpty": "Sa ovom fotografijom nisu povezani posebni predmeti.",
-      "referenceTitle": "Ovako je ova fotografija ranije snimljena",
+      "referenceTitle": "Ovako je ova fotografija ranije slikana",
       "referenceEmpty": "Za ovu fotografiju još nema prethodne slike.",
       "referenceAlt": "Prethodna fotografija: {{title}}"
     },
@@ -183,7 +183,7 @@
       "warning": "Ostavite ovu karticu otvorenom dok se otpremanje ne završi."
     },
     "camera": {
-      "noPhoto": "Još uvek nije snimljena nijedna fotografija.",
+      "noPhoto": "Još uvek nije slikana nijedna fotografija.",
       "retakePhoto": "Ponovo snimi fotografiju",
       "openCamera": "Otvori kameru"
     },
@@ -197,8 +197,8 @@
     },
     "strip": {
       "ariaLabel": "Slike za snimanje",
-      "pendingItem": "Fotografija {{index}} od {{total}}, još nije snimljena",
-      "capturedItem": "Slika {{index}} od {{total}}, snimljeno — pogledajte je",
+      "pendingItem": "Fotografija {{index}} od {{total}}, još nije slikana",
+      "capturedItem": "Slika {{index}} od {{total}}, slikano — pogledajte je",
       "currentItem": "Trenutni korak",
       "activeItem": "Viewing",
       "confirmItem": "Confirmation",
@@ -208,7 +208,7 @@
       "title": "Pregledaj svoje fotografije",
       "retakeOnly": "{{count}} od {{total}} fotografija su nove. Samo nove će biti poslate.",
       "checklist": "Pogledaj listu fotografija iznad pre slanja.",
-      "submit": "Želite da napustite vodič?",
+      "submit": "Pošaljite fotografije",
       "instructions": "Proveri da je svaka fotografija dobrog kvaliteta i da prati uputstva za svoj snimak.",
       "unchanged": "Još ništa nije promenjeno. Ponovo snimi neku fotografiju da bi slanje bilo omogućeno.",
       "submitted": "Tvoje fotografije su poslate. Domaćin ih zatim pregleda.",
