@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 
 import { Card } from "@/components/shared/Card";
-import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/helpers/homeSections";
+
+import { HomeCta } from "./HomeCta";
 
 /**
  * The closing banner (wireframe §7).
@@ -10,8 +11,8 @@ import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/helpers/homeSections";
  * inherited from `Card`'s `variant`, and every child colour is explicit — `Card`'s children
  * inherit no foreground, so a `<p>` left unstyled would render dark-on-dark in light mode.
  *
- * The primary link reads "Email us office@coveralog.com": the label is translated, the address
- * is a code constant (D4), so the address is never a translated value.
+ * The primary action books an intro call on cal.com, in a new tab. The contact address is gone
+ * from the page (point 12).
  */
 export function HomeFinalCta(): React.JSX.Element {
   const { t } = useTranslation("home");
@@ -31,12 +32,7 @@ export function HomeFinalCta(): React.JSX.Element {
             <p className="mt-3 text-base text-gray-300 dark:text-gray-600">{t("start.body")}</p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={CONTACT_MAILTO}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent bg-white px-3 py-2 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100 dark:bg-gray-950 dark:text-white dark:hover:bg-gray-800"
-              >
-                {t("start.cta")} <span>{CONTACT_EMAIL}</span>
-              </a>
+              <HomeCta section="start" label={t("start.cta")} variant="onDark" />
               <a
                 href="#pricing"
                 className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/30 px-3 py-2 text-sm font-medium text-white transition-colors hover:border-white/60 dark:border-gray-300 dark:text-gray-900 dark:hover:border-gray-400"

@@ -294,7 +294,7 @@
       "createInspection": "Misafir inceleme bağlantısı oluştur",
       "delete": "Rezervasyonu sil",
       "tooltip": {
-        "cannotDelete": "Zaten başlamış olan rezervasyonlar silinemez.",
+        "cannotDelete": "Başlamış olan hiçbir rezervasyon silinemez.",
         "cannotDeletePast": "Bu konaklama sona erdi, dolayısıyla artık silinemez.",
         "copyGuestMessage": "Konuğun inceleme bağlantısını içeren hazır bir mesajı kopyalar, böylece bunu rezervasyon platformunuza yapıştırabilirsiniz.",
         "copyMessagePast": "Bu konaklama sona erdiğinden misafir mesajı artık kullanılamıyor.",

@@ -294,7 +294,7 @@
       "createInspection": "Gastbesichtigungslink erstellen",
       "delete": "Reservierung löschen",
       "tooltip": {
-        "cannotDelete": "Bereits gestartete Reservierungen können nicht gelöscht werden.",
+        "cannotDelete": "Jede bereits begonnene Reservierung kann nicht gelöscht werden.",
         "cannotDeletePast": "Dieser Aufenthalt ist beendet und kann daher nicht mehr gelöscht werden.",
         "copyGuestMessage": "Kopiert eine vorgefertigte Nachricht mit dem Inspektionslink des Gastes, damit Sie ihn in Ihre Buchungsplattform einfügen können.",
         "copyMessagePast": "Dieser Aufenthalt ist vorbei, daher ist die Gastnachricht nicht mehr verfügbar.",

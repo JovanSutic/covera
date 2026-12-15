@@ -1,6 +1,7 @@
 {
   "login": {
     "welcome": "Welcome to Covera",
+    "backToHome": "Back to home",
     "subtitle": "Log in or sign up to manage your account.",
     "passUpdate": {
       "welcomeWithName": "Welcome to Covera, {{name}}",
