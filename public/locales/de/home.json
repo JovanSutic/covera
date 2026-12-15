@@ -6,10 +6,10 @@
     "pricing": "Preise"
   },
   "hero": {
-    "audience": "Für Agenturen für Kurzzeitvermietung mit 5 bis 100+ Wohnungen",
-    "headline": "Ein zeitgestempeltes Zustandsprotokoll für jede Wohnung, bei jedem Aufenthalt.",
-    "subheadline": "Fotos der Wohnung und ihrer Ausstattung, aufgenommen vor der Anreise jedes Gastes und der Reservierung zugeordnet. Wenn ein Gast einen Schaden bestreitet, haben Sie das Protokoll — nicht eine Erinnerung.",
-    "pitch": "Covera gibt Agenturen für Kurzzeitvermietung ein Fotoprotokoll jeder Wohnung und ihrer Ausstattung vor jedem Check-in, geführt nach Reservierung und über Aufenthalte hinweg — damit Schäden- und Diebstahlsansprüche auf Beweisen beruhen und die Kriterien der Plattform bereits erfüllt sind.",
+    "audience": "Für Agenturen für Kurzzeitvermietung und Gastgeber — schon ab einer Wohnung",
+    "headline": "Verlässliche Fotos vom Zustand Ihrer Wohnung, bevor jeder Gast anreist",
+    "subheadline": "Das größte Problem, wenn während eines Aufenthalts ein Schaden entsteht und Sie den Versicherungsprozess einleiten, ist immer dasselbe: Niemand hat zuverlässige Fotos vom Zustand des Apartments vor der Buchung. Covera bietet Ihnen den richtigen Ablauf, mit dem Sie diese Fotos ordnungsgemäß aufnehmen, speichern und verwalten können.",
+    "pitch": "Mehr Kontrolle, mehr Information, mehr Sicherheit. Ein Fotoprotokoll der Wohnung und ihrer Ausstattung vor jeder Anreise gibt Ihnen alle drei — geführt nach Reservierung, über Aufenthalte hinweg und bereits in der Form, die die Schadenskriterien der Plattformen verlangen.",
     "primaryCta": "Erstgespräch vereinbaren",
     "secondaryCta": "So funktioniert es",
     "noInstall": "Nichts zu installieren — weder für Sie, noch Ihre Reinigungskräfte oder Ihre Gäste.",
@@ -21,7 +21,7 @@
     }
   },
   "benefits": {
-    "title": "Vier Dinge, die eine Agentur ab dem ersten Tag erhält",
+    "title": "Vier Dinge, die jeder professionelle Gastgeber ab dem ersten Tag erhält",
     "subtitle": "Jede Funktion entspricht einem Geschäftsergebnis.",
     "visibility": {
       "title": "Der Zustand jeder Wohnung, stets aktuell",
@@ -29,14 +29,14 @@
       "body": "Fotos der Wohnung und jeder Ausstattung vor jeder Anreise im Protokoll — aufgenommen von der Person, die die Wohnung übergibt, für Sie sichtbar, ohne quer durch die Stadt zu fahren."
     },
     "organization": {
-      "title": "Protokolle, die Sie finden und filtern können",
-      "tag": "Effizienz",
-      "body": "Jedes Foto wird nach Wohnung, Datum und Reservierung abgelegt und bleibt dort über Aufenthalte hinweg. Keine Gruppenchat-Sammlungen, kein Suchen in drei Apps nach dem Zustand des letzten Monats."
+      "title": "Ein Register des Zustands Ihrer Wohnung",
+      "tag": "Struktur",
+      "body": "Jedes Foto wird nach Wohnung, Datum und Reservierung abgelegt und bleibt dort über Aufenthalte hinweg. Das ist es, was aus einem Ordner voller Bilder ein Register des Zustands der Wohnung macht — und genau das führen die professionellsten Gastgeber bereits, Aufenthalt für Aufenthalt."
     },
     "credibility": {
       "title": "Führen Sie einen sichtbar professionelleren Betrieb",
       "tag": "Wachstum und Bindung",
-      "body": "Geprüfte Übergabeprotokolle heben Ihren Standard gegenüber Gästen und zeigen Wohnungseigentümern, dass ihre Immobilie bei jedem Aufenthalt geprüft wird — der Unterschied zwischen Wohnungen verwalten und sie betreuen."
+      "body": "Geprüfte Übergabeprotokolle heben Ihren Standard gegenüber Gästen und bauen ihr Vertrauen auf, und sie zeigen Wohnungseigentümern, dass ihre Wohnung bei jedem Aufenthalt geprüft wird — der Unterschied zwischen Wohnungen verwalten und sie betreuen."
     },
     "leverage": {
       "title": "Die Oberhand bei Schäden- und Diebstahlstreitigkeiten",
@@ -45,23 +45,23 @@
     }
   },
   "contrast": {
-    "title": "Die zwei Stunden vor dem Check-in sind Ihr blinder Fleck",
-    "subtitle": "Beide Spalten sind derselbe Aufenthalt. Nur eine hinterlässt ein Protokoll.",
+    "title": "Mehr Kontrolle, mehr Information, mehr Sicherheit",
+    "subtitle": "Beide Spalten sind dieselbe Reservierung. Nur eine von ihnen hinterlässt ein Protokoll.",
     "statusQuoLabel": "Heute, ohne Protokoll",
     "newWayLabel": "Mit Covera",
     "statusQuo": {
-      "photos": "Reinigungskräfte schicken Fotos in einen Gruppenchat. Bis zum nächsten Morgen sind sie weggescrollt.",
-      "proof": "Nichts ist zeitgestempelt, also wird aus einem Streitfall Aussage gegen Aussage.",
-      "records": "Den Zustand des letzten Monats für eine Wohnung zu finden, bedeutet, drei Apps zu durchsuchen.",
-      "cost": "Ungeklärte Schäden gehen von der Marge der Agentur ab.",
-      "owners": "Eigentümer sehen Rechnungen, keine Nachweise, dass ihre Immobilie geschützt ist."
+      "photos": "Fotos landen in Gruppenchats und über mehrere Apps verteilt. Sie sind weder strukturiert noch benannt, und niemand findet die Sammlung des letzten Monats.",
+      "proof": "Ohne Zeitstempel ist der Zustand vor dem Aufenthalt nur jemandes Erinnerung.",
+      "records": "Den Zustand einer Wohnung zu rekonstruieren bedeutet, mehrere Apps und Chats zu durchsuchen.",
+      "cost": "Undokumentierte Schäden gehen von Ihrer Marge ab.",
+      "owners": "Eigentümer sehen Rechnungen, aber keine Nachweise, dass ihre Wohnung geschützt ist."
     },
     "newWay": {
-      "photos": "Eine geführte Bildliste pro Wohnung erzeugt bei jedem Aufenthalt dieselben Fotos — pro Ausstattung, aus demselben Winkel.",
+      "photos": "Eine geführte Bildliste pro Wohnung erzeugt bei jedem Aufenthalt dieselben Fotos — pro Ausstattung, aus demselben Winkel, an einem Ort.",
       "proof": "Jedes Foto ist zeitgestempelt und der Reservierung zugeordnet, sodass der Zustand vor der Anreise des Gastes eine Tatsache ist, keine Erinnerung.",
-      "records": "Filtern Sie nach Wohnung, Datum oder Reservierung und öffnen Sie das Protokoll in Sekunden. Laden Sie die Nachweise herunter oder senden Sie sie weiter.",
+      "records": "Filtern Sie nach Wohnung, Datum oder Reservierung und öffnen Sie das Protokoll in Sekunden. Sehen Sie alle Fotos, laden Sie sie herunter oder senden Sie sie weiter.",
       "cost": "Schäden werden vor dem Check-in dokumentiert, sodass der Anspruch auf den Aufenthalt zeigt, der sie verursacht hat.",
-      "owners": "Jeder Aufenthalt fügt der Geschichte der Wohnung einen geprüften Eintrag hinzu, bereit, einem Eigentümer gezeigt zu werden, ohne danach gefragt zu werden."
+      "owners": "Jeder Aufenthalt fügt der Geschichte der Wohnung einen geprüften Eintrag hinzu, bereit, einem Eigentümer gezeigt zu werden."
     }
   },
   "mechanism": {
@@ -69,7 +69,7 @@
     "subtitle": "Die Person, die die Wohnung übergibt, braucht kein Konto und installiert nichts.",
     "step1": {
       "title": "Die Wohnung einmal einrichten",
-      "body": "Fügen Sie die Wohnung hinzu und listen Sie die Ausstattung und Winkel auf, die fotografiert werden müssen. Diese Liste wird von da an der Standard für jeden Aufenthalt."
+      "body": "Fügen Sie die Wohnung hinzu und listen Sie die Ausstattung und Winkel auf, die fotografiert werden müssen — wir helfen Ihnen dabei, diese Liste zu erstellen. Sie wird von da an der Standard für jeden Aufenthalt."
     },
     "step2": {
       "title": "Der Zustand wird vor dem Check-in festgehalten",
@@ -82,7 +82,7 @@
   },
   "proof": {
     "title": "Das halten Sie für jede Reservierung in der Hand",
-    "subtitle": "Kein Ordner voller Fotos. Ein Protokoll, der Reservierung zugeordnet und in der Geschichte der Wohnung geführt.",
+    "subtitle": "Keine Fotos, die über Gruppenchats, mehrere Apps und die Fotogalerie von irgendwem verstreut sind. Sondern ein Protokoll, der Reservierung zugeordnet, in dem jedes Foto benannt, strukturiert und durchsuchbar ist — geführt in der Geschichte der Wohnung.",
     "artifact": {
       "headerLabel": "Reservierungsprotokoll",
       "statusLabel": "Nachweis erfasst",
@@ -94,6 +94,8 @@
       "stayValue": "6 Nächte · 12.–18. Sep",
       "photosLabel": "Fotos erfasst",
       "photosValue": "18 von 18",
+      "photosFolderLabel": "Fotoordner",
+      "seeAllPhotos": "Alle Fotos ansehen",
       "assetsLabel": "Inventar erfasst",
       "assetsValue": "24 Objekte in 4 Räumen",
       "claimAction": "Schaden melden",
@@ -102,8 +104,8 @@
     "caption": "Jeder Wert oben stammt aus dem Protokoll und nicht aus jemandes Eingabe."
   },
   "claims": {
-    "title": "Wenn etwas kaputtgeht, schreibt sich die Meldung von selbst",
-    "subtitle": "Die Beweise liegen bereits vor, bevor der Gast anreist.",
+    "title": "Wenn etwas beschädigt wird, haben Sie die Beweise bereits",
+    "subtitle": "Die Fotos wurden aufgenommen, bevor der Gast anreiste — die Frage, wie die Wohnung aussah, ist damit schon beantwortet.",
     "steps": {
       "detect": {
         "title": "Schaden erkennen",
@@ -111,7 +113,7 @@
       },
       "collect": {
         "title": "Beweise bündeln",
-        "body": "Jedes relevante Foto, mit Zeitstempel und an der Reservierung, an einem Ort gesammelt."
+        "body": "Jedes relevante Foto ist bereits mit einem Zeitstempel versehen und der Reservierung zugeordnet — an einem Ort."
       },
       "file": {
         "title": "Mit Anleitung melden",
@@ -138,19 +140,20 @@
     },
     "roiTitle": "Ein dokumentierter Anspruch bezahlt sechs Wohnungen für ein Jahr",
     "roiBody": "Eine einzelne Reparaturrechnung liegt zwischen 300 und 1.500 EUR. Bei 50 EUR pro Wohnung und Jahr deckt ein Schadenfall, gestützt auf ein zeitgestempeltes Protokoll, den Tarif um ein Vielfaches ab.",
+    "guaranteeTitle": "Zwei Monate, Geld zurück",
+    "guaranteeBody": "Testen Sie es für Ihre Wohnungen. Wenn es nichts für Sie ist, sagen Sie uns innerhalb von zwei Monaten Bescheid, und wir erstatten Ihnen den vollen Betrag.",
     "cta": "Erstgespräch vereinbaren",
     "pilotNote": "Starten Sie mit 3 bis 5 Wohnungen bei Ihren nächsten Aufenthalten."
   },
   "start": {
     "title": "Testen Sie es zuerst an Ihren eigenen Wohnungen",
-    "body": "Senden Sie uns Ihre Anzahl an Wohnungen und Ihren Standort. Wir richten einen Pilot bei Ihren nächsten Aufenthalten ein und zeigen Ihnen das Protokoll, das dabei entsteht.",
-    "cta": "Kontaktieren Sie uns",
+    "body": "Ob Sie eine Wohnung oder hundert betreiben: Senden Sie uns Ihre Anzahl an Wohnungen und Ihren Standort. Wir richten einen Pilot bei Ihren nächsten Aufenthalten ein und zeigen Ihnen das Protokoll, das dabei entsteht.",
+    "cta": "Erstgespräch vereinbaren",
     "ctaSecondary": "Preise ansehen",
     "noInstall": "Nichts zu installieren. Es funktioniert über einen Link im mobilen Browser."
   },
   "footer": {
     "tagline": "Ein zeitgestempeltes Zustandsprotokoll für jede Wohnung und jeden Aufenthalt.",
-    "contactLabel": "Kontakt",
     "rights": "Alle Rechte vorbehalten."
   }
 }

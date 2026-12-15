@@ -65,7 +65,11 @@ describe("the effective check-in is the deadline, not the plain one", () => {
 });
 
 describe("delete", () => {
-  it("carries no tooltip — deleting is self-explanatory (prep §2)", () => {
+  it("carries no ENABLED tooltip — the bar owns the disabled reason (prep §2, point 11)", () => {
+    // The helper's `tooltipKey` is the explanation of what a button DOES; deleting needs none.
+    // The reason a disabled delete cannot be used is not the helper's business — it is rendered
+    // by `ReservationActionsBar` from `tooltip.cannotDelete`, and `delete.enabled` is the only
+    // thing this table owes that surface.
     expect(rule().delete.tooltipKey).toBeUndefined();
   });
 

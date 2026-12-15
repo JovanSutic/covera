@@ -1,6 +1,7 @@
 {
   "login": {
     "welcome": "Willkommen bei Covera",
+    "backToHome": "Zurück zur Startseite",
     "subtitle": "Melden Sie sich an oder registrieren Sie sich, um Ihr Konto zu verwalten.",
     "passUpdate": {
       "welcomeWithName": "Willkommen bei Covera, {{name}}",

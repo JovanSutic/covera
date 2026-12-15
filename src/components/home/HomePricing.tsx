@@ -2,7 +2,8 @@ import { useTranslation } from "react-i18next";
 import { Check } from "lucide-react";
 
 import { Card } from "@/components/shared/Card";
-import { CONTACT_MAILTO } from "@/lib/helpers/homeSections";
+
+import { HomeCta } from "./HomeCta";
 
 /** The five "Included" rows, one shape mapped over so the list cannot drift from the keys. */
 const INCLUDES = ["apartments", "users", "storage", "reports", "support"] as const;
@@ -14,6 +15,9 @@ const INCLUDES = ["apartments", "users", "storage", "reports", "support"] as con
  * anchor sits on the page and the ROI block frames the plan as a fraction of one prevented
  * loss. The amount and the currency are separate keys (spec invariant) so a locale can
  * reorder or rename them — never a hardcoded `€50` glyph in JSX.
+ *
+ * The money-back guarantee (D19, point 9) sits between the ROI argument and the ask, which is
+ * where a risk-reducer does its work.
  */
 export function HomePricing(): React.JSX.Element {
   const { t } = useTranslation("home");
@@ -77,12 +81,21 @@ export function HomePricing(): React.JSX.Element {
             </p>
           </div>
 
-          <a
-            href={CONTACT_MAILTO}
-            className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent bg-gray-900 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-200"
-          >
-            {t("pricing.cta")}
-          </a>
+          <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/40">
+            <h4 className="text-sm font-semibold text-gray-900 dark:text-white">
+              {t("pricing.guaranteeTitle")}
+            </h4>
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
+              {t("pricing.guaranteeBody")}
+            </p>
+          </div>
+
+          <HomeCta
+            section="pricing"
+            label={t("pricing.cta")}
+            variant="primary"
+            className="mt-6 w-full"
+          />
 
           <p className="mt-3 text-center text-xs text-gray-500 dark:text-gray-400">
             {t("pricing.pilotNote")}

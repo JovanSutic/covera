@@ -1,6 +1,7 @@
 import { Outlet, ScrollRestoration, useNavigation } from "react-router";
 import Header from "@/components/Header";
 import { ProgressBar } from "./ProgressBar";
+import { RouteAnalytics } from "./RouteAnalytics";
 import { RouteAnnouncer } from "./RouteAnnouncer";
 
 export function Shell() {
@@ -13,6 +14,7 @@ export function Shell() {
       <Outlet />
       <ScrollRestoration getKey={(location) => location.pathname} />
       <RouteAnnouncer />
+      <RouteAnalytics />
     </div>
   );
 }

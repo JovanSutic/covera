@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { CONTACT_MAILTO } from "@/lib/helpers/homeSections";
-
+import { HomeCta } from "./HomeCta";
 import { HomeHeroVisual } from "./HomeHeroVisual";
 
 /**
@@ -36,12 +35,7 @@ export function HomeHero(): React.JSX.Element {
           <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">{t("hero.pitch")}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href={CONTACT_MAILTO}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent bg-gray-900 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-200"
-            >
-              {t("hero.primaryCta")}
-            </a>
+            <HomeCta section="hero" label={t("hero.primaryCta")} variant="primary" />
             <a
               href="#mechanism"
               className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-gray-400 dark:border-gray-700 dark:text-gray-300 dark:hover:border-gray-600"

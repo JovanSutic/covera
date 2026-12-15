@@ -1,6 +1,7 @@
 {
   "login": {
     "welcome": "Covera'ya hoş geldiniz",
+    "backToHome": "Ana sayfaya dön",
     "subtitle": "Hesabınızı yönetmek için giriş yapın veya kaydolun.",
     "passUpdate": {
       "welcomeWithName": "Covera'ya hoş geldiniz, {{name}}",

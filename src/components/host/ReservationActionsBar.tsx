@@ -33,8 +33,10 @@ interface ReservationActionsBarProps {
  * Every enable rule and every tooltip reason comes from
  * `getReservationActionAvailability` (D10) — the same table the table's menu reads.
  *
- * Delete carries no tooltip (prep §2): it is self-explanatory, and the info dot beside it
- * was noise. Every OTHER button's tooltip is the reason it is unavailable, or what it
+ * Delete carries no tooltip while it is ENABLED (prep §2): it is self-explanatory, and the info
+ * dot beside it was noise. While it is DISABLED it carries the one reason the operator asked for
+ * — `reservationPage.actions.tooltip.cannotDelete` — beside the button and never as its label
+ * (point 11). Every OTHER button's tooltip is the reason it is unavailable, or what it
  * does when it is.
  */
 export function ReservationActionsBar({
@@ -79,6 +81,8 @@ export function ReservationActionsBar({
           icon={<Trash2 className="w-4 h-4 shrink-0" />}
           label={deleteLabel}
           disabled={!rules.delete.enabled}
+          tooltip={rules.delete.enabled ? undefined : t("reservationPage.actions.tooltip.cannotDelete")}
+          tooltipLabel={deleteLabel}
         />
       </ConfirmButton>
     </div>
