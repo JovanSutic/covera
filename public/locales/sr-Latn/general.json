@@ -1,6 +1,7 @@
 {
   "login": {
     "welcome": "Dobrodošli u Covera",
+    "backToHome": "Nazad na početnu",
     "subtitle": "Prijavite se ili se prijavite da biste upravljali svojim nalogom.",
     "passUpdate": {
       "welcomeWithName": "Dobro došli u Coveru, {{name}}",

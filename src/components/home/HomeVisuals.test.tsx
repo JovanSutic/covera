@@ -47,6 +47,15 @@ describe("home visuals", () => {
     expect(screen.getByText("proof.artifact.inspectionAction")).toBeInTheDocument();
   });
 
+  // D18: the artifact depicts what the host gets — a folder of photos, and a way to see them
+  // all. Both are keys, so this is also a hardcoded-string guard.
+  it("depicts the photos folder and the see-all row", () => {
+    render(<HomeProofArtifact />);
+
+    expect(screen.getByText("proof.artifact.photosFolderLabel")).toBeInTheDocument();
+    expect(screen.getByText("proof.artifact.seeAllPhotos")).toBeInTheDocument();
+  });
+
   it("renders the hero mockup without a data source", () => {
     // No QueryClientProvider and no Router: the visual must mount on its own, which is what
     // keeps `prefetchCoverage.test.ts` green (spec §Data).

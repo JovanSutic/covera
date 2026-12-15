@@ -7,6 +7,7 @@ import App from "./App";
 import "./index.css";
 import "./i18n.tsx";
 import { getAuthUserFromJwt } from "./lib/auth";
+import { analytics } from "@/lib/analytics/ga";
 import { createSessionStore } from "./lib/router/session";
 import { SessionProvider } from "./lib/router/AppContext";
 import { queryClient } from "./lib/api/queryClient";
@@ -17,6 +18,8 @@ async function start() {
   // One session read, before the router exists. Every access check reads this
   // snapshot synchronously; none of them performs a request.
   await session.bootstrap();
+
+  analytics.init();
 
   createRoot(document.getElementById("root")!).render(
     <StrictMode>

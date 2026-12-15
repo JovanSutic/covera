@@ -102,6 +102,17 @@ export default function LoginForm() {
       >
         {t("loginForm.forgotPassword")}
       </AccessLink>
+
+      {/* The same way back the page's `BackLink` gives, repeated where the form's links
+          already are: the reader who is done with this screen is at the bottom of the
+          card, not at the arrow above it. Same styling as the forgot-password link, and
+          `AccessLink` for the same reason — the `public` guard keeps the role check. */}
+      <AccessLink
+        to={appPaths.root}
+        className="text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400"
+      >
+        {t("login.backToHome")}
+      </AccessLink>
     </form>
   );
 }

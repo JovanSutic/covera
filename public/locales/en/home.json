@@ -6,10 +6,10 @@
     "pricing": "Pricing"
   },
   "hero": {
-    "audience": "For short-term rental agencies managing 5 to 100+ apartments",
-    "headline": "A timestamped condition record for every apartment, on every stay.",
-    "subheadline": "Photos of the apartment and its assets, taken before each guest arrives and filed against the reservation. When a guest disputes damage, you have the record — not a memory.",
-    "pitch": "Covera gives short-term rental agencies a photo record of each apartment and its assets before every check-in, kept by reservation and carried across stays — so damage and theft claims rest on evidence, and the platform's criteria are already met.",
+    "audience": "For short-term rental agencies and hosts — from one apartment upwards",
+    "headline": "Reliable photos of your apartment's condition, before every guest arrives",
+    "subheadline": "The biggest issue when damage happens in your stay and you start the insurance process is that you are missing reliable photos of the apartment's state before the reservation. Covera gives you the right flow that will enable you to capture, store and manage them properly.",
+    "pitch": "More control, more information, more security. A photo record of the apartment and its assets before every arrival gives you all three — kept by reservation, carried across stays, and already in the shape the platforms' claim criteria ask for.",
     "primaryCta": "Book an introduction call",
     "secondaryCta": "See how it works",
     "noInstall": "Nothing to install — for you, your cleaners, or your guests.",
@@ -21,7 +21,7 @@
     }
   },
   "benefits": {
-    "title": "Four things an agency gets on day one",
+    "title": "Four things every professional host gets on day one",
     "subtitle": "Every feature maps to one business outcome.",
     "visibility": {
       "title": "Every apartment's condition, kept current",
@@ -29,14 +29,14 @@
       "body": "Photos of the apartment and each asset on file before every arrival — taken by whoever turns the apartment, visible to you without driving across town."
     },
     "organization": {
-      "title": "Records you can find and filter",
-      "tag": "Efficiency",
-      "body": "Every photo is filed by apartment, date and reservation, and stays there across stays. No group-chat dumps, no searching three apps for last month's condition."
+      "title": "A registry of your apartment's condition",
+      "tag": "Structure",
+      "body": "Every photo is filed by apartment, date and reservation and stays there across stays. That is what turns a folder of images into a registry of the apartment's state — and it is what the most professional hosts already keep, stay after stay."
     },
     "credibility": {
       "title": "Run a visibly more professional operation",
       "tag": "Growth and retention",
-      "body": "Verified handover records raise your standard in front of guests, and show apartment owners their asset is checked on every stay — the difference between managing apartments and looking after them."
+      "body": "Verified handover records raise your standard in front of guests and build their trust, and they show apartment owners their apartment is checked on every stay — the difference between managing apartments and looking after them."
     },
     "leverage": {
       "title": "The upper hand in damage and theft disputes",
@@ -45,23 +45,23 @@
     }
   },
   "contrast": {
-    "title": "The two hours before check-in are your blind spot",
-    "subtitle": "Both columns are the same stay. Only one leaves a record.",
+    "title": "More control, more information, more security",
+    "subtitle": "Both columns are the same reservation. Only one of them leaves a record.",
     "statusQuoLabel": "Today, without a record",
     "newWayLabel": "With Covera",
     "statusQuo": {
-      "photos": "Cleaners send photos to a group chat. They scroll away by the next morning.",
-      "proof": "Nothing is timestamped, so a dispute becomes one word against another.",
-      "records": "Finding last month's condition for one apartment means searching three apps.",
-      "cost": "Unresolved damage comes out of the agency margin.",
-      "owners": "Owners see invoices, not evidence that their asset is protected."
+      "photos": "Photos end up in group chats and across several apps. They are not structured, they are not named, and nobody can find last month's set.",
+      "proof": "Without a timestamp, the state before the stay is somebody's recollection.",
+      "records": "Reconstructing one apartment's condition means searching across apps and threads.",
+      "cost": "Undocumented damage comes out of your margin.",
+      "owners": "Owners see invoices, not evidence that their apartment is protected."
     },
     "newWay": {
-      "photos": "A guided shot list per apartment produces the same photos for every stay — per asset, from the same angle.",
+      "photos": "A guided shot list per apartment produces the same photos on every stay — per asset, from the same angle, in one place.",
       "proof": "Every photo is timestamped and filed against the reservation, so the state before the guest arrived is a fact, not a recollection.",
-      "records": "Filter by apartment, date or reservation and open the record in seconds. Download the proofs or send them on.",
+      "records": "Filter by apartment, date or reservation and open the record in seconds. See all the photos, download them, or send them on.",
       "cost": "Damage is documented before check-in, so the claim points at the stay that caused it.",
-      "owners": "Every stay adds a verified entry to the apartment's history, ready to show an owner without being asked."
+      "owners": "Every stay adds a verified entry to the apartment's history, ready to show an owner."
     }
   },
   "mechanism": {
@@ -69,7 +69,7 @@
     "subtitle": "The person turning the apartment needs no account and installs nothing.",
     "step1": {
       "title": "Set up the apartment once",
-      "body": "Add the apartment and list the assets and angles that must be photographed. That list becomes the standard for every stay from then on."
+      "body": "Add the apartment and list the assets and angles that must be photographed — we help you put that list together. It becomes the standard for every stay from then on."
     },
     "step2": {
       "title": "The condition is recorded before check-in",
@@ -82,7 +82,7 @@
   },
   "proof": {
     "title": "This is what you hold for every reservation",
-    "subtitle": "Not a folder of photos. A record filed to the reservation and kept in the apartment's history.",
+    "subtitle": "Not photos scattered across group chats, several apps and somebody's camera roll. Instead: one record, filed to the reservation, where every photo is named, structured and searchable — kept in the apartment's history.",
     "artifact": {
       "headerLabel": "Reservation record",
       "statusLabel": "Proof on record",
@@ -94,6 +94,8 @@
       "stayValue": "6 nights · 12–18 Sep",
       "photosLabel": "Photos on record",
       "photosValue": "18 of 18",
+      "photosFolderLabel": "Photo folder",
+      "seeAllPhotos": "See all photos",
       "assetsLabel": "Assets on record",
       "assetsValue": "24 items across 4 rooms",
       "claimAction": "File a damage claim",
@@ -102,8 +104,8 @@
     "caption": "Every value above comes from the record, not from someone typing it in."
   },
   "claims": {
-    "title": "When something breaks, the claim writes itself",
-    "subtitle": "The evidence is already on file before the guest arrives.",
+    "title": "When something is damaged, you already have the proof",
+    "subtitle": "The photos were taken before the guest arrived, so the question of what the apartment looked like is already answered.",
     "steps": {
       "detect": {
         "title": "Spot the damage",
@@ -111,7 +113,7 @@
       },
       "collect": {
         "title": "Collect the proof",
-        "body": "Every relevant photo, timestamped and attached to the reservation, gathered in one place."
+        "body": "Every relevant photo is already timestamped and attached to the reservation, in one place."
       },
       "file": {
         "title": "File with guidance",
@@ -138,19 +140,20 @@
     },
     "roiTitle": "One documented claim pays for six apartments for a year",
     "roiBody": "A single repair bill runs from 300 to 1,500 EUR. At 50 EUR per apartment per year, one damage claim backed by a timestamped record covers the plan many times over.",
+    "guaranteeTitle": "Two months, money back",
+    "guaranteeBody": "Take it for your apartments. If it is not for you, ask us within two months and we refund you in full.",
     "cta": "Book an introduction call",
     "pilotNote": "Start with 3 to 5 apartments on your next stays."
   },
   "start": {
     "title": "See it on your own apartments first",
-    "body": "Send us your apartment count and location. We will set up a pilot on your next stays and show you the record it produces.",
-    "cta": "Let's get in touch",
+    "body": "Whether you run one apartment or a hundred, send us your apartment count and location. We will set up a pilot on your next stays and show you the record it produces.",
+    "cta": "Book an introduction call",
     "ctaSecondary": "See the pricing",
     "noInstall": "Nothing to install. It works from a mobile browser link."
   },
   "footer": {
     "tagline": "A timestamped condition record for every apartment and every stay.",
-    "contactLabel": "Contact",
     "rights": "All rights reserved."
   }
 }

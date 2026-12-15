@@ -91,7 +91,7 @@
       "delete": "Delete reservation",
       "tooltip": {
         "actionPast": "This stay has already started, so this action is no longer available.",
-        "cannotDelete": "Reservations that have already started cannot be deleted.",
+        "cannotDelete": "Any reservation that has already started cannot be deleted.",
         "cannotDeletePast": "This stay is over, so it can no longer be deleted.",
         "copyGuestMessage": "Copies a ready-made message with the guest's inspection link, so you can paste it into your booking platform.",
         "copyMessagePast": "This stay is over, so the guest message is no longer available.",
