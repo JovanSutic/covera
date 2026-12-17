@@ -6,6 +6,7 @@ import {
 } from "@/api/generated/requests/services.gen";
 import PageLayout from "@/components/layout/PageLayout";
 import PageTitle from "@/components/PageTitle";
+import { publicApi } from "@/lib/api/api";
 import {
   inspectionQueryKey,
   useInspection,
@@ -72,6 +73,7 @@ function InspectionPage() {
   const { mutate: pingInspection } = useMutation({
     mutationFn: async (inspectionId: string) => {
       return await postInspectionsByIdPing({
+        ...publicApi(),
         path: { id: inspectionId },
       });
     },
@@ -111,6 +113,12 @@ function InspectionPage() {
   >({
     mutationFn: async ({ report }) => {
       const res = await postInspectionsByIdFlags({
+        // Anonymous base URL, like the read. `throwOnError` is put back to the client
+        // default AFTER the spread so this call keeps resolving with `{ error }`: the
+        // `if (res.error)` branch below is the one place D10's FLAG_ALREADY_EXISTS /
+        // FLAG_WINDOW_EXPIRED codes are read, and it needs a resolved 409, not a throw.
+        ...publicApi(),
+        throwOnError: false,
         path: { id },
         body: {
           shotId: report.shotId,
@@ -132,9 +140,9 @@ function InspectionPage() {
       );
       queryClient.invalidateQueries({ queryKey: inspectionQueryKey(id) });
 
-      toast.success(t("flagNotice.toast.acceptedTitle"), {
-        description: t("flagNotice.toast.acceptedDescription"),
-      });
+      // The only thing Accept says is that the report went: no description, because the guest has
+      // nothing left to do with it.
+      toast.success(t("guest:flagNotice.toast.acceptedTitle"));
     },
     // D10 — three different facts, three different answers.
     onError: (error, { shotId }) => {
@@ -162,7 +170,7 @@ function InspectionPage() {
       }
 
       // Anything else: the report was not saved, but it is still the guest's to retry.
-      toast.error(t("flagNotice.toast.acceptFailedTitle"), {
+      toast.error(t("guest:flagNotice.toast.acceptFailedTitle"), {
         description: error?.error?.message,
       });
     },
@@ -248,20 +256,15 @@ function InspectionPage() {
     ]);
     setFlaggedShot(null);
 
-    // The ready toast, built from `data.assetIds.length` exactly as the form used to build it: the
-    // copy now says "ready to send" rather than "flagged successfully" (D13).
-    const count = data.assetIds.length;
-    const targetText =
-      count > 0
-        ? t("flagContentForm.toast.targetAssets", { count })
-        : t("flagContentForm.toast.targetThisItem");
-
-    toast.info(t("flagNotice.toast.readyTitle", { targetText }), {
-      description: t("flagNotice.toast.readyDescription"),
+    // Saving only stages the report (D1), so the toast says exactly that and nothing more: the
+    // report is prepared, and the guest still has to accept it. It stays until dismissed because
+    // the Accept it asks for is on the card below, not in the toast.
+    toast.info(t("guest:flagNotice.toast.readyTitle"), {
+      description: t("guest:flagNotice.toast.readyDescription"),
       duration: Infinity,
       dismissible: true,
       action: {
-        label: t("flagContentForm.buttons.gotIt"),
+        label: t("guest:flagContentForm.buttons.gotIt"),
         onClick: () => toast.dismiss(),
       },
     });
@@ -275,11 +278,12 @@ function InspectionPage() {
     acceptFlagMutation.mutate({ shotId, report });
   };
 
+  // Declining is silent on purpose: the card disappearing is the whole answer, and a toast for an
+  // action the guest just took on purpose is noise.
   const handleDeclineFlag = (shotId: string) => {
     setPendingFlags((prev) =>
       prev.filter((report) => report.shotId !== shotId),
     );
-    toast.info(t("flagNotice.toast.declinedTitle"));
   };
 
   // Derived, never stored: which shot's card is disabled while its Accept is in flight.

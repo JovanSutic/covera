@@ -41,15 +41,12 @@
     },
     "buttons": {
       "cancel": "Cancel",
-      "submit": "Submit Report",
-      "submitting": "Submitting...",
+      "save": "Save",
       "gotIt": "Got it"
     },
     "toast": {
       "failedTitle": "Failed to flag item",
-      "failedDefaultMessage": "Failed to submit report. Please try again.",
-      "targetAssets": "{{count}} asset(s)",
-      "targetThisItem": "This item"
+      "failedDefaultMessage": "Failed to submit report. Please try again."
     }
   },
   "flagNotice": {
@@ -66,11 +63,9 @@
     "decline": "Decline",
     "windowClosed": "The window for reporting an issue with this stay has closed.",
     "toast": {
-      "readyTitle": "{{targetText}} ready to send",
-      "readyDescription": "It is not saved yet — review it below and accept it to send it to your host.",
+      "readyTitle": "Issue prepared",
+      "readyDescription": "You need to accept it to send it to your host.",
       "acceptedTitle": "Report sent",
-      "acceptedDescription": "Your host can see it now, and will ask you for a fresh photo.",
-      "declinedTitle": "Report removed",
       "acceptFailedTitle": "Could not send your report"
     }
   },

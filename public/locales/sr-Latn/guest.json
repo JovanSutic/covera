@@ -41,15 +41,12 @@
     },
     "buttons": {
       "cancel": "Otkaži",
-      "submit": "Pošalji izveštaj",
-      "submitting": "Slanje...",
+      "save": "Sačuvaj",
       "gotIt": "Razumem"
     },
     "toast": {
       "failedTitle": "Slanje izveštaja nije uspelo",
-      "failedDefaultMessage": "Prijava nije poslata. Pokušajte ponovo.",
-      "targetAssets": "{{count}} sredstava",
-      "targetThisItem": "Ovaj artikal"
+      "failedDefaultMessage": "Prijava nije poslata. Pokušajte ponovo."
     }
   },
   "flagNotice": {
@@ -58,7 +55,7 @@
     "detailsLabel": "Detalji",
     "itemsLabel": "Prijavljene stavke",
     "warningTitle": "Šta dalje",
-    "warningBody": "Napravite novu fotografiju prostora kako sada izgleda i pošaljite je u četu platforme preko koje ste rezervisali. Možete je poslati i domaćinu preko Vibera ili WhatsApp-a, ali je važno da je pošaljete i u četu platforme za rezervacije.",
+    "warningBody": "Napravite novu fotografiju prostora kako sada izgleda i pošaljite je u četu platforme preko koje ste rezervisali. Možete je poslati i domaćinu preko Vibera ili WhatsApp-a, ali je važno da je pošaljete i u četu platforme za rezervacije poput Airbnb-a i Booking-a.",
     "pendingTitle": "Pregledajte svoju prijavu",
     "pendingNotice": "Ova prijava još nije sačuvana. Prihvatite je da biste je poslali domaćinu ili je odbijte da biste je uklonili.",
     "accept": "Prihvati i pošalji",
@@ -66,11 +63,9 @@
     "decline": "Odbij",
     "windowClosed": "Rok za prijavu problema vezanog za ovaj boravak je istekao.",
     "toast": {
-      "readyTitle": "{{targetText}} spremno za slanje",
-      "readyDescription": "Još nije sačuvano — pregledajte ispod i prihvatite da biste poslali domaćinu.",
+      "readyTitle": "Prijava je pripremljena",
+      "readyDescription": "Morate je prihvatiti da biste je poslali domaćinu.",
       "acceptedTitle": "Prijava poslata",
-      "acceptedDescription": "Domaćin to sada može da vidi i tražiće od vas novu fotografiju.",
-      "declinedTitle": "Prijava uklonjena",
       "acceptFailedTitle": "Vaša prijava nije mogla da se pošalje"
     }
   },

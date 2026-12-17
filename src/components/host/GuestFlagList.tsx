@@ -78,7 +78,7 @@ export function GuestFlagList({
                 </p>
 
                 <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                  {t(`flagContentForm.reasons.${flag.reason}.label`)}
+                  {t(`guest:flagContentForm.reasons.${flag.reason}.label`)}
                 </p>
 
                 {assets.length > 0 && (

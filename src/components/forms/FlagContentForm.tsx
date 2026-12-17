@@ -222,7 +222,7 @@ export function FlagContentForm({
           disabled={!isValid}
           className="rounded-lg bg-black dark:bg-white dark:text-black px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
-          {t("flagContentForm.buttons.submit")}
+          {t("flagContentForm.buttons.save")}
         </button>
       </div>
     </form>

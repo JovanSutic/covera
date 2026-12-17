@@ -42,7 +42,9 @@ describe("GuestFlagList", () => {
     );
 
     expect(screen.getByText("Living room sweep")).toBeInTheDocument();
-    expect(screen.getAllByText("flagContentForm.reasons.damaged.label")).toHaveLength(2);
+    expect(
+      screen.getAllByText("guest:flagContentForm.reasons.damaged.label"),
+    ).toHaveLength(2);
     expect(screen.queryByText("reservationPage.guestFlags.empty")).not.toBeInTheDocument();
   });
 

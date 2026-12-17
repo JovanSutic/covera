@@ -63,7 +63,7 @@ export function GuestFlagDetailDialog({
                 {t("reservationPage.guestFlagDialog.reasonLabel")}
               </p>
               <p className="mt-0.5 text-sm">
-                {t(`flagContentForm.reasons.${flag.reason}.label`)}
+                {t(`guest:flagContentForm.reasons.${flag.reason}.label`)}
               </p>
             </div>
 

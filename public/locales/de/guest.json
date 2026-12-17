@@ -41,15 +41,12 @@
     },
     "buttons": {
       "cancel": "Abbrechen",
-      "submit": "Bericht einreichen",
-      "submitting": "Einreichen...",
+      "save": "Speichern",
       "gotIt": "Verstanden"
     },
     "toast": {
       "failedTitle": "Das Markieren des Elements ist fehlgeschlagen",
-      "failedDefaultMessage": "Fehler beim Senden des Berichts. Bitte versuchen Sie es erneut.",
-      "targetAssets": "{{count}} Vermögenswert(e)",
-      "targetThisItem": "Dieser Artikel"
+      "failedDefaultMessage": "Fehler beim Senden des Berichts. Bitte versuchen Sie es erneut."
     }
   },
   "flagNotice": {
@@ -66,11 +63,9 @@
     "decline": "Ablehnen",
     "windowClosed": "Das Zeitfenster für Meldungen zu diesem Aufenthalt ist geschlossen.",
     "toast": {
-      "readyTitle": "{{targetText}} bereit zum Senden",
-      "readyDescription": "Sie ist noch nicht gespeichert — prüfen Sie sie unten und bestätigen Sie sie, um sie an Ihren Gastgeber zu senden.",
+      "readyTitle": "Problem vorbereitet",
+      "readyDescription": "Sie müssen es bestätigen, um es an Ihren Gastgeber zu senden.",
       "acceptedTitle": "Meldung gesendet",
-      "acceptedDescription": "Ihr Gastgeber kann sie jetzt sehen und wird Sie um ein neues Foto bitten.",
-      "declinedTitle": "Meldung verworfen",
       "acceptFailedTitle": "Ihre Meldung konnte nicht gesendet werden"
     }
   },

@@ -41,15 +41,12 @@
     },
     "buttons": {
       "cancel": "İptal",
-      "submit": "Raporu Gönder",
-      "submitting": "Gönderiliyor...",
+      "save": "Kaydet",
       "gotIt": "Anladım"
     },
     "toast": {
       "failedTitle": "Öğe işaretlenemedi",
-      "failedDefaultMessage": "Rapor gönderilemedi. Lütfen tekrar deneyin.",
-      "targetAssets": "{{count}} varlık(lar)",
-      "targetThisItem": "Bu öğe"
+      "failedDefaultMessage": "Rapor gönderilemedi. Lütfen tekrar deneyin."
     }
   },
   "flagNotice": {
@@ -66,11 +63,9 @@
     "decline": "Reddet",
     "windowClosed": "Bu konaklamayla ilgili sorun bildirme süresi kapandı.",
     "toast": {
-      "readyTitle": "{{targetText}} gönderime hazır",
-      "readyDescription": "Henüz kaydedilmedi — aşağıdan gözden geçirin ve ev sahibinize göndermek için onaylayın.",
+      "readyTitle": "Sorun hazırlandı",
+      "readyDescription": "Ev sahibinize göndermek için onaylamanız gerekiyor.",
       "acceptedTitle": "Bildirim gönderildi",
-      "acceptedDescription": "Ev sahibiniz artık görebilir ve sizden yeni bir fotoğraf isteyecek.",
-      "declinedTitle": "Bildirim kaldırıldı",
       "acceptFailedTitle": "Bildiriminiz gönderilemedi"
     }
   },
