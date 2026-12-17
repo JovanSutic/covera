@@ -251,6 +251,19 @@
       "title": "Gastnachricht",
       "hint": "Kopieren Sie diesen Text und senden Sie ihn dem Gast im Nachrichtenbereich Ihrer Buchungsplattform oder per E-Mail. Über den Link sieht er die Fotos des Apartments und kann melden, was nicht in Ordnung ist."
     },
+    "guestFlags": {
+      "title": "Was der Gast gemeldet hat",
+      "empty": "Der Gast hat nichts gemeldet.",
+      "noShot": "Keinem bestimmten Foto zugeordnet",
+      "itemsLabel": "Gegenstände",
+      "viewDetails": "Details ansehen"
+    },
+    "guestFlagDialog": {
+      "title": "Vom Gast gemeldet",
+      "reasonLabel": "Grund",
+      "detailsLabel": "Was der Gast geschrieben hat",
+      "reportedOn": "Gemeldet {{val}}"
+    },
     "links": {
       "title": "Zugriffslinks",
       "grantSpecialAccess": "Speziellen Fotozugriff gewähren",

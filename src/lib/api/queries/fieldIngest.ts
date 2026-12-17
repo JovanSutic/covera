@@ -1,4 +1,5 @@
 import { getFieldIngestByToken } from "@/api/generated/requests/sdk.gen";
+import { publicApi } from "@/lib/api/api";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 import { useQuery } from "@tanstack/react-query";
 import { PREFETCH_STALE_TIME_MS } from "./shared";
@@ -26,8 +27,8 @@ export function fieldIngestQueryKey(token: string) {
  */
 export async function fetchFieldIngest(token: string, signal?: AbortSignal) {
   const response = await getFieldIngestByToken({
+    ...publicApi(signal ? { signal } : {}),
     path: { token },
-    ...(signal ? { signal } : {}),
   });
 
   return response.data;

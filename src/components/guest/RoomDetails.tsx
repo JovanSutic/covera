@@ -6,6 +6,11 @@ import type {
   InspectionFlag,
 } from "@/api/generated/requests/types.gen";
 import { RoomPhotoItem } from "./RoomPhotoItem";
+import {
+  flagForShot,
+  pendingFlagForShot,
+  type PendingFlag,
+} from "@/lib/helpers/inspectionFlags";
 
 interface RoomDetailViewProps {
   roomLocation: ApartmentShot["roomLocation"];
@@ -15,6 +20,12 @@ interface RoomDetailViewProps {
   onSelectRoom: (location: ApartmentShot["roomLocation"]) => void;
   onFlagShot?: (shotId: string) => void;
   flags?: InspectionFlag[];
+  /** The page's unconfirmed reports, one per shot at most (D1, D8). */
+  pendingFlags?: PendingFlag[];
+  isFlagWindowOpen?: boolean;
+  acceptingShotId?: string | null;
+  onAcceptFlag?: (shotId: string) => void;
+  onDeclineFlag?: (shotId: string) => void;
 }
 
 export function RoomDetails({
@@ -25,6 +36,11 @@ export function RoomDetails({
   onSelectRoom,
   onFlagShot,
   flags,
+  pendingFlags,
+  isFlagWindowOpen,
+  acceptingShotId,
+  onAcceptFlag,
+  onDeclineFlag,
 }: RoomDetailViewProps) {
   const { t } = useTranslation("guest");
   const roomName = roomLocation;
@@ -60,16 +76,24 @@ export function RoomDetails({
         {sweepShots.length > 0 && (
           <section className="space-y-3">
             <div className="space-y-4">
-              {sweepShots.map((shot) => (
-                <RoomPhotoItem
-                  key={shot.id}
-                  shot={shot}
-                  onFlagShot={onFlagShot}
-                  isFlagDisabled={(flags || []).some(
-                    (flag) => flag.shotId === shot.id,
-                  )}
-                />
-              ))}
+              {sweepShots.map((shot) => {
+                const flag = flagForShot(flags, shot.id);
+                const pendingFlag = pendingFlagForShot(pendingFlags, shot.id);
+
+                return (
+                  <RoomPhotoItem
+                    key={shot.id}
+                    shot={shot}
+                    onFlagShot={onFlagShot}
+                    flag={flag}
+                    pendingFlag={pendingFlag}
+                    isFlagWindowOpen={isFlagWindowOpen}
+                    acceptingShotId={acceptingShotId}
+                    onAcceptFlag={onAcceptFlag}
+                    onDeclineFlag={onDeclineFlag}
+                  />
+                );
+              })}
             </div>
           </section>
         )}
@@ -78,16 +102,24 @@ export function RoomDetails({
         {closeupShots.length > 0 && (
           <section className="space-y-3">
             <div className="space-y-4">
-              {closeupShots.map((shot) => (
-                <RoomPhotoItem
-                  key={shot.id}
-                  shot={shot}
-                  onFlagShot={onFlagShot}
-                  isFlagDisabled={(flags || []).some(
-                    (flag) => flag.shotId === shot.id,
-                  )}
-                />
-              ))}
+              {closeupShots.map((shot) => {
+                const flag = flagForShot(flags, shot.id);
+                const pendingFlag = pendingFlagForShot(pendingFlags, shot.id);
+
+                return (
+                  <RoomPhotoItem
+                    key={shot.id}
+                    shot={shot}
+                    onFlagShot={onFlagShot}
+                    flag={flag}
+                    pendingFlag={pendingFlag}
+                    isFlagWindowOpen={isFlagWindowOpen}
+                    acceptingShotId={acceptingShotId}
+                    onAcceptFlag={onAcceptFlag}
+                    onDeclineFlag={onDeclineFlag}
+                  />
+                );
+              })}
             </div>
           </section>
         )}

@@ -251,6 +251,19 @@
       "title": "Konuk mesajı",
       "hint": "Bu metni kopyalayıp rezervasyon platformunuzun mesaj alanında veya e-posta ile konuğa gönderin. Bağlantı sayesinde konuk apartmanın fotoğraflarını görür ve sorun gördüğü yerleri bildirebilir."
     },
+    "guestFlags": {
+      "title": "Konuğun bildirdikleri",
+      "empty": "Konuk hiçbir şey bildirmedi.",
+      "noShot": "Belirli bir fotoğrafla ilişkili değil",
+      "itemsLabel": "Öğeler",
+      "viewDetails": "Ayrıntıları gör"
+    },
+    "guestFlagDialog": {
+      "title": "Konuk tarafından bildirildi",
+      "reasonLabel": "Sebep",
+      "detailsLabel": "Konuğun yazdıkları",
+      "reportedOn": "Bildirilme tarihi {{val}}"
+    },
     "links": {
       "title": "Erişim bağlantıları",
       "grantSpecialAccess": "Özel fotoğraf erişimi ver",

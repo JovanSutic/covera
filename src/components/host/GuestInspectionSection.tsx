@@ -13,13 +13,18 @@ import { StatusChip } from "@/components/shared/StatusChip";
 import Typography from "@/components/Typography";
 import { useLoadedLanguage } from "@/hooks/useLoadedLanguage";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import type { Inspection } from "@/api/generated/requests/types.gen";
+import type {
+  DetailedInspection,
+  Inspection,
+} from "@/api/generated/requests/types.gen";
 import { createInspection } from "@/lib/api/inspections";
+import { useInspection } from "@/lib/api/queries/inspection";
 import { reservationQueryKey } from "@/lib/api/queries/reservation";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 import type { ActionWindow } from "@/lib/helpers/actionWindows";
 import { inspectionGuestUrl } from "@/lib/helpers/inspectionGuestUrl";
 import { SUPPORTED_LANGS, type AppLang } from "@/lib/router/lang";
+import { GuestFlagList } from "./GuestFlagList";
 
 interface GuestInspectionSectionProps {
   /** The reservation the inspection belongs to. */
@@ -98,6 +103,20 @@ export function GuestInspectionSection({
   // the UI's language while the link still gets `?lang=`. `undefined` until it is there, which is
   // the fallback text for that frame and the correct thing to show.
   const messageLang = useLoadedLanguage(guestLang);
+
+  // The guest's reports, for the list at the bottom of the section. The reservation's own
+  // `inspection` is the bare type and carries no flags, so the DETAILED read is the only source
+  // (D3) — and it is the same anonymous hook the guest page reads through, not a `withAuth()`
+  // variant: nothing on this page's inspection read has ever been authenticated, and the flag
+  // list does not change that.
+  //
+  // `enabled` is `Boolean(inspection)`, not the default `true`: without it a reservation with no
+  // inspection yet would hold a query that never runs and never resolves (the hook's own doc
+  // comment says so). The two casts are the hook's union return narrowed to the detailed shape the
+  // `detailed: true` query actually asks for.
+  const { data: detailed } = useInspection(inspection?.id, Boolean(inspection));
+  const flags = (detailed as DetailedInspection | undefined)?.flags ?? [];
+  const shots = (detailed as DetailedInspection | undefined)?.shots ?? [];
 
   // D10: the inspection is read from the RESERVATION, so the reservation is what this write
   // invalidates — and the apartment's list too, because the table renders the same fact on
@@ -216,6 +235,22 @@ export function GuestInspectionSection({
               </div>
             }
           />
+        </div>
+      )}
+
+      {/* The guest's reports, under the message that invited them. Its own block rather than part
+          of the message's: the message is how the guest was ASKED, this is what they ANSWERED, and
+          a host scanning the page for "did anything come back" should not have to read a URL to
+          find out. Same wrapper classes as the block above so the two read as siblings.
+
+          Read-only (D4): there is no resolve, dismiss or delete here, and none exists to call. */}
+      {inspection && (
+        <div className="mt-5 border-t border-gray-200 pt-5 dark:border-gray-800">
+          <Typography type="h4" className="mb-3">
+            {t("reservationPage.guestFlags.title")}
+          </Typography>
+
+          <GuestFlagList flags={flags} shots={shots} />
         </div>
       )}
     </SectionCard>
