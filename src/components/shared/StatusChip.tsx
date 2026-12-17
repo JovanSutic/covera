@@ -13,8 +13,13 @@ import type { ClaimTone } from "@/lib/helpers/claimStatus";
  * deliberately NOT migrated by this feature: each is a change to a component with
  * its own passing test, and bundling that into this phase would make the diff
  * unreviewable. Migrating them is recorded as out of scope.
+ *
+ * D11 exports it so the guest's flag notice uses the same tones instead of becoming the
+ * fourth copy. A constant exported beside a component is what `react-refresh` rejects, so
+ * the rule is disabled here rather than moving the map — the shape `RouteError` already uses.
  */
-const TONE_CLASSES: Record<ClaimTone, string> = {
+// eslint-disable-next-line react-refresh/only-export-components
+export const TONE_CLASSES: Record<ClaimTone, string> = {
   success:
     "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
   warning:

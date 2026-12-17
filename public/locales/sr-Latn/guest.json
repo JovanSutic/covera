@@ -14,16 +14,16 @@
         "subLabel": "Navedeno sredstvo nije vidljivo na fotografiji"
       },
       "damaged": {
-        "label": "područje izgleda oštećeno ili slomljeno",
-        "subLabel": "Zamućeno ili loše osvetljenje"
+        "label": "Oštećeno ili u lošem stanju",
+        "subLabel": "Područje izgleda oštećeno ili slomljeno"
       },
       "poor_photo": {
-        "label": "Kvalitet fotografije otežava verifikaciju",
-        "subLabel": "Netačna fotografija/soba"
+        "label": "Zamućeno ili loše osvetljenje",
+        "subLabel": "Kvalitet fotografije otežava verifikaciju"
       },
       "wrong_room": {
-        "label": "Slika se ne podudara sa ovom prostorijom ili stavkom",
-        "subLabel": "Drugi problem"
+        "label": "Netačna fotografija/soba",
+        "subLabel": "Slika se ne podudara sa ovom prostorijom ili stavkom"
       },
       "other": {
         "label": "Drugi problem",
@@ -43,15 +43,35 @@
       "cancel": "Otkaži",
       "submit": "Pošalji izveštaj",
       "submitting": "Slanje...",
-      "gotIt": "Sada možete poslati domaćinu ažuriranu fotografiju koja prikazuje novi izgled ili trenutno stanje."
+      "gotIt": "Razumem"
     },
     "toast": {
-      "flaggedSuccess": "Označavanje stavke nije uspelo",
-      "flaggedDescription": "Slanje izveštaja nije uspelo. Pokušajte ponovo.",
-      "failedTitle": "Označavanje sredstva nije uspelo",
+      "failedTitle": "Slanje izveštaja nije uspelo",
       "failedDefaultMessage": "Prijava nije poslata. Pokušajte ponovo.",
       "targetAssets": "{{count}} sredstava",
       "targetThisItem": "Ovaj artikal"
+    }
+  },
+  "flagNotice": {
+    "savedTitle": "Označili ste ovu fotografiju",
+    "reasonLabel": "Razlog",
+    "detailsLabel": "Detalji",
+    "itemsLabel": "Prijavljene stavke",
+    "warningTitle": "Šta dalje",
+    "warningBody": "Napravite novu fotografiju prostora kako sada izgleda i pošaljite je u četu platforme preko koje ste rezervisali. Možete je poslati i domaćinu preko Vibera ili WhatsApp-a, ali je važno da je pošaljete i u četu platforme za rezervacije.",
+    "pendingTitle": "Pregledajte svoju prijavu",
+    "pendingNotice": "Ova prijava još nije sačuvana. Prihvatite je da biste je poslali domaćinu ili je odbijte da biste je uklonili.",
+    "accept": "Prihvati i pošalji",
+    "accepting": "Slanje...",
+    "decline": "Odbij",
+    "windowClosed": "Rok za prijavu problema vezanog za ovaj boravak je istekao.",
+    "toast": {
+      "readyTitle": "{{targetText}} spremno za slanje",
+      "readyDescription": "Još nije sačuvano — pregledajte ispod i prihvatite da biste poslali domaćinu.",
+      "acceptedTitle": "Prijava poslata",
+      "acceptedDescription": "Domaćin to sada može da vidi i tražiće od vas novu fotografiju.",
+      "declinedTitle": "Prijava uklonjena",
+      "acceptFailedTitle": "Vaša prijava nije mogla da se pošalje"
     }
   },
   "inspectionIntro": {

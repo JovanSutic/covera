@@ -46,12 +46,32 @@
       "gotIt": "Anladım"
     },
     "toast": {
-      "flaggedSuccess": "{{targetText}} başarıyla işaretlendi",
-      "flaggedDescription": "Artık toplantı sahibine yeni görünümü veya mevcut durumu gösteren güncellenmiş bir fotoğraf gönderebilirsiniz.",
       "failedTitle": "Öğe işaretlenemedi",
       "failedDefaultMessage": "Rapor gönderilemedi. Lütfen tekrar deneyin.",
       "targetAssets": "{{count}} varlık(lar)",
       "targetThisItem": "Bu öğe"
+    }
+  },
+  "flagNotice": {
+    "savedTitle": "Bu fotoğrafı bildirdiniz",
+    "reasonLabel": "Neden",
+    "detailsLabel": "Ayrıntılar",
+    "itemsLabel": "Bildirdiğiniz öğeler",
+    "warningTitle": "Bundan sonra ne yapmalısınız",
+    "warningBody": "Alanın şu anki halini gösteren yeni bir fotoğraf çekin ve rezervasyon yaptığınız platformun sohbetinde gönderin. Ev sahibinize Viber veya WhatsApp üzerinden de gönderebilirsiniz, ancak rezervasyon platformunun sohbetine de göndermeniz önemlidir.",
+    "pendingTitle": "Bildiriminizi gözden geçirin",
+    "pendingNotice": "Bu bildirim henüz kaydedilmedi. Ev sahibinize göndermek için onaylayın, kaldırmak için reddedin.",
+    "accept": "Onayla ve gönder",
+    "accepting": "Gönderiliyor...",
+    "decline": "Reddet",
+    "windowClosed": "Bu konaklamayla ilgili sorun bildirme süresi kapandı.",
+    "toast": {
+      "readyTitle": "{{targetText}} gönderime hazır",
+      "readyDescription": "Henüz kaydedilmedi — aşağıdan gözden geçirin ve ev sahibinize göndermek için onaylayın.",
+      "acceptedTitle": "Bildirim gönderildi",
+      "acceptedDescription": "Ev sahibiniz artık görebilir ve sizden yeni bir fotoğraf isteyecek.",
+      "declinedTitle": "Bildirim kaldırıldı",
+      "acceptFailedTitle": "Bildiriminiz gönderilemedi"
     }
   },
   "inspectionIntro": {

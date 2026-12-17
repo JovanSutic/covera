@@ -251,6 +251,19 @@
       "title": "Poruka gosta",
       "hint": "Kopirajte ovaj tekst i pošaljite ga gostu u porukama vaše platforme za rezervaciju ili e-poštom. Putem veze gost vidi fotografije apartmana i može da prijavi sve što nije u redu."
     },
+    "guestFlags": {
+      "title": "Šta je gost prijavio",
+      "empty": "Gost nije ništa prijavio.",
+      "noShot": "Nije povezano sa određenom fotografijom",
+      "itemsLabel": "Stavke",
+      "viewDetails": "Prikaži detalje"
+    },
+    "guestFlagDialog": {
+      "title": "Prijavio gost",
+      "reasonLabel": "Razlog",
+      "detailsLabel": "Šta je gost napisao",
+      "reportedOn": "Prijavljeno {{val}}"
+    },
     "links": {
       "title": "Linkovi za pristup",
       "grantSpecialAccess": "Dodeli poseban foto pristup",
