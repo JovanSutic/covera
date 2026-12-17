@@ -171,6 +171,19 @@
       "title": "Guest message",
       "hint": "Copy this text and send it to the guest in your booking platform's message thread or by email. The link opens the apartment's photos, where they can flag anything that is wrong."
     },
+    "guestFlags": {
+      "title": "What the guest flagged",
+      "empty": "The guest has not flagged anything.",
+      "noShot": "Not tied to a specific photo",
+      "itemsLabel": "Items",
+      "viewDetails": "View details"
+    },
+    "guestFlagDialog": {
+      "title": "Flagged by the guest",
+      "reasonLabel": "Reason",
+      "detailsLabel": "What the guest wrote",
+      "reportedOn": "Reported {{val}}"
+    },
     "links": {
       "title": "Access links",
       "grantSpecialAccess": "Grant special photo access",

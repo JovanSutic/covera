@@ -41,17 +41,32 @@
     },
     "buttons": {
       "cancel": "Abbrechen",
-      "submit": "Bericht einreichen",
-      "submitting": "Einreichen...",
+      "save": "Speichern",
       "gotIt": "Verstanden"
     },
     "toast": {
-      "flaggedSuccess": "{{targetText}} erfolgreich markiert",
-      "flaggedDescription": "Sie können dem Gastgeber nun ein aktualisiertes Foto senden, das das neue Aussehen oder den aktuellen Zustand zeigt.",
       "failedTitle": "Das Markieren des Elements ist fehlgeschlagen",
-      "failedDefaultMessage": "Fehler beim Senden des Berichts. Bitte versuchen Sie es erneut.",
-      "targetAssets": "{{count}} Vermögenswert(e)",
-      "targetThisItem": "Dieser Artikel"
+      "failedDefaultMessage": "Fehler beim Senden des Berichts. Bitte versuchen Sie es erneut."
+    }
+  },
+  "flagNotice": {
+    "savedTitle": "Sie haben dieses Foto gemeldet",
+    "reasonLabel": "Grund",
+    "detailsLabel": "Einzelheiten",
+    "itemsLabel": "Gemeldete Gegenstände",
+    "warningTitle": "Wie es weitergeht",
+    "warningBody": "Machen Sie ein neues Foto des Bereichs, wie er jetzt aussieht, und senden Sie es im Chat der Plattform, über die Sie gebucht haben. Sie können es auch Ihrem Gastgeber per Viber oder WhatsApp senden, aber es ist wichtig, es zusätzlich im Chat der Buchungsplattform zu senden.",
+    "pendingTitle": "Ihre Meldung prüfen",
+    "pendingNotice": "Diese Meldung ist noch nicht gespeichert. Bestätigen Sie sie, um sie an Ihren Gastgeber zu senden, oder lehnen Sie sie ab, um sie zu verwerfen.",
+    "accept": "Bestätigen und senden",
+    "accepting": "Wird gesendet...",
+    "decline": "Ablehnen",
+    "windowClosed": "Das Zeitfenster für Meldungen zu diesem Aufenthalt ist geschlossen.",
+    "toast": {
+      "readyTitle": "Problem vorbereitet",
+      "readyDescription": "Sie müssen es bestätigen, um es an Ihren Gastgeber zu senden.",
+      "acceptedTitle": "Meldung gesendet",
+      "acceptFailedTitle": "Ihre Meldung konnte nicht gesendet werden"
     }
   },
   "inspectionIntro": {

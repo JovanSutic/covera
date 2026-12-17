@@ -41,17 +41,32 @@
     },
     "buttons": {
       "cancel": "Cancel",
-      "submit": "Submit Report",
-      "submitting": "Submitting...",
+      "save": "Save",
       "gotIt": "Got it"
     },
     "toast": {
-      "flaggedSuccess": "{{targetText}} flagged successfully",
-      "flaggedDescription": "You can now send the host an updated photo showing the new look or current condition.",
       "failedTitle": "Failed to flag item",
-      "failedDefaultMessage": "Failed to submit report. Please try again.",
-      "targetAssets": "{{count}} asset(s)",
-      "targetThisItem": "This item"
+      "failedDefaultMessage": "Failed to submit report. Please try again."
+    }
+  },
+  "flagNotice": {
+    "savedTitle": "You have flagged this photo",
+    "reasonLabel": "Reason",
+    "detailsLabel": "Details",
+    "itemsLabel": "Items you reported",
+    "warningTitle": "What to do next",
+    "warningBody": "Take a new photo of the area as it looks now and send it in the chat of the platform you booked on. You can also send it to your host on Viber or WhatsApp, but it is important to send it in the booking platform's chat as well.",
+    "pendingTitle": "Review your report",
+    "pendingNotice": "This report is not saved yet. Accept it to send it to your host, or decline it to remove it.",
+    "accept": "Accept and send",
+    "accepting": "Sending...",
+    "decline": "Decline",
+    "windowClosed": "The window for reporting an issue with this stay has closed.",
+    "toast": {
+      "readyTitle": "Issue prepared",
+      "readyDescription": "You need to accept it to send it to your host.",
+      "acceptedTitle": "Report sent",
+      "acceptFailedTitle": "Could not send your report"
     }
   },
   "inspectionIntro": {

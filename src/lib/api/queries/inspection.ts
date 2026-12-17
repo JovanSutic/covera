@@ -1,4 +1,5 @@
 import { getInspectionsById } from "@/api/generated/requests/sdk.gen";
+import { publicApi } from "@/lib/api/api";
 import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 import { useQuery } from "@tanstack/react-query";
 import { PREFETCH_STALE_TIME_MS } from "./shared";
@@ -20,6 +21,7 @@ export function inspectionQueryKey(id: string) {
  */
 export async function fetchInspection(id: string) {
   const response = await getInspectionsById({
+    ...publicApi(),
     path: { id },
     query: { detailed: true },
   });

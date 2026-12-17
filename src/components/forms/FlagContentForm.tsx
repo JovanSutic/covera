@@ -1,10 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import * as z from "zod";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import CustomSelect from "../formItems/Select";
 import Textarea from "../formItems/Textarea";
 import MultiSelect from "../formItems/MultiSelect";
@@ -12,8 +10,6 @@ import type {
   ShotWithAssets,
   InspectionFlag,
 } from "@/api/generated/requests/types.gen";
-import { postInspectionsByIdFlags } from "@/api/generated/requests/services.gen";
-import { QUERY_ACTIONS } from "@/lib/api/queryKeys";
 
 type FlagReason = InspectionFlag["reason"];
 const FLAG_REASONS: [FlagReason, ...FlagReason[]] = [
@@ -52,20 +48,23 @@ const flagSchema = z.object({
 export type FlagFormData = z.infer<typeof flagSchema>;
 
 interface FlagContentFormProps {
-  inspectionId: string; // Passed from parent view/route context
   shot: ShotWithAssets;
+  /**
+   * D1/D9: the page owns the write. This form collects the report and hands it over; it performs no
+   * request of its own, because submitting must not save anything yet.
+   */
+  onSubmit: (data: FlagFormData) => void;
   onSubmitSuccess?: () => void;
   onCancel?: () => void;
 }
 
 export function FlagContentForm({
-  inspectionId,
   shot,
+  onSubmit,
   onSubmitSuccess,
   onCancel,
 }: FlagContentFormProps) {
   const { t } = useTranslation(["guest", "assets"]);
-  const queryClient = useQueryClient();
 
   const reasonOptions = [
     {
@@ -99,7 +98,6 @@ export function FlagContentForm({
     register,
     handleSubmit,
     control,
-    setError,
     formState: { errors, isValid },
   } = useForm<FlagFormData>({
     resolver: zodResolver(flagSchema),
@@ -110,67 +108,6 @@ export function FlagContentForm({
       reason: undefined,
       details: "",
       status: "pending",
-    },
-  });
-
-  const createFlagMutation = useMutation({
-    mutationFn: async (formData: FlagFormData) => {
-      const res = await postInspectionsByIdFlags({
-        path: {
-          id: inspectionId,
-        },
-        body: {
-          shotId: formData.shotId,
-          assetIds: formData.assetIds,
-          reason: formData.reason,
-          details: formData.details,
-        },
-      });
-
-      if (res.error) {
-        throw res.error;
-      }
-
-      return res.data;
-    },
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: [...QUERY_ACTIONS.INSPECTION_GET_BY_ID, inspectionId],
-      });
-
-      const count = variables.assetIds.length;
-      const targetText =
-        count > 0
-          ? t("flagContentForm.toast.targetAssets", { count })
-          : t("flagContentForm.toast.targetThisItem");
-
-      toast.info(t("flagContentForm.toast.flaggedSuccess", { targetText }), {
-        description: t("flagContentForm.toast.flaggedDescription"),
-        duration: Infinity,
-        dismissible: true,
-        action: {
-          label: t("flagContentForm.buttons.gotIt"),
-          onClick: () => toast.dismiss(),
-        },
-      });
-
-      if (onSubmitSuccess) onSubmitSuccess();
-    },
-    onError: (error: any) => {
-      console.error("Failed to flag content", error);
-
-      const errorMessage =
-        error?.error?.message ||
-        t("flagContentForm.toast.failedDefaultMessage");
-
-      toast.error(t("flagContentForm.toast.failedTitle"), {
-        description: errorMessage,
-      });
-
-      setError("root", {
-        type: "server",
-        message: errorMessage,
-      });
     },
   });
 
@@ -185,12 +122,15 @@ export function FlagContentForm({
       subLabel: `${t("flagContentForm.labels.category")} ${asset.asset_type.category.replace(/_/g, " ")}`,
     }));
 
-  const onSubmit = (data: FlagFormData) => {
-    createFlagMutation.mutate(data);
+  // The only thing the form reports is that the page took the data; whether it is saved is the
+  // page's business (D9). `onSubmitSuccess` is what closes the dialog, as it did before.
+  const submit = (data: FlagFormData) => {
+    onSubmit(data);
+    onSubmitSuccess?.();
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-4">
+    <form onSubmit={handleSubmit(submit)} className="w-full space-y-4">
       <input type="hidden" {...register("shotId")} />
 
       <div className="space-y-1">
@@ -272,7 +212,6 @@ export function FlagContentForm({
           <button
             type="button"
             onClick={onCancel}
-            disabled={createFlagMutation.isPending}
             className="rounded-lg px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50 cursor-pointer"
           >
             {t("flagContentForm.buttons.cancel")}
@@ -280,12 +219,10 @@ export function FlagContentForm({
         )}
         <button
           type="submit"
-          disabled={!isValid || createFlagMutation.isPending}
+          disabled={!isValid}
           className="rounded-lg bg-black dark:bg-white dark:text-black px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
-          {createFlagMutation.isPending
-            ? t("flagContentForm.buttons.submitting")
-            : t("flagContentForm.buttons.submit")}
+          {t("flagContentForm.buttons.save")}
         </button>
       </div>
     </form>
