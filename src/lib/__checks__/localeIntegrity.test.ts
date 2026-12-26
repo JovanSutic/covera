@@ -23,7 +23,10 @@ import {
 
 const LOCALES = ["en", "de", "tr", "sr-Latn"] as const;
 const TARGET_LOCALES = ["de", "tr", "sr-Latn"] as const;
-const NAMESPACES = ["assets", "guest", "general", "home", "host"] as const;
+// D2: one of THREE hardcoded namespace lists — the others are localeParity.test.ts and
+// scripts/translate-locales.ts. A namespace missing from this one is silently unchecked by
+// the ratchet, which is how a half-supported namespace reaches a user.
+const NAMESPACES = ["assets", "guest", "general", "home", "host", "calculator"] as const;
 
 /**
  * Per-locale ceiling on values identical to English (≥3 letters once placeholders are

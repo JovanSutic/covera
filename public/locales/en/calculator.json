@@ -1,0 +1,458 @@
+{
+  "meta": {
+    "title": "Unit profitability & risk calculator",
+    "subtitle": "One apartment, four steps, about three minutes. No account, and nothing is saved."
+  },
+  "steps": {
+    "progress": "Step {{current}} of {{total}}",
+    "profile": "Your role",
+    "revenue": "Revenue",
+    "costs": "Costs",
+    "risks": "Risks",
+    "results": "Results",
+    "profileHint": "Who is answering, and who carries what.",
+    "revenueHint": "What this apartment earns in a typical month.",
+    "costsHint": "What it costs to run this apartment in a typical month.",
+    "risksHint": "How the building, the guests and the house rules put that profit at risk."
+  },
+  "nav": {
+    "back": "Back",
+    "next": "Next",
+    "calculate": "Calculate profitability",
+    "restart": "Start over"
+  },
+  "section": {
+    "profile": "Your role",
+    "revenue": "Revenue",
+    "costs": "Costs",
+    "risks": "Risks",
+    "costsFees": "Platform and payment fees",
+    "costsOperating": "Running costs (monthly)"
+  },
+  "results": {
+    "title": "This unit, month by month",
+    "editHint": "Change any answer without losing the rest",
+    "editStep": "Edit {{step}}",
+    "breakdown": {
+      "title": "How the numbers add up"
+    },
+    "defaultsUsed": "Values with an Estimated badge were worked out from the apartment size, because you left those fields blank.",
+    "defaultBadge": "Estimated",
+    "quickApplied": "You entered a quick monthly total here, so these are the lines it replaced.",
+    "metrics": {
+      "grossMonthly": "Revenue per month",
+      "totalCostsMonthly": "Costs per month",
+      "netMonthly": "Net profit per month",
+      "netAnnual": "Net profit per year",
+      "marginPct": "Net margin",
+      "riskAdjustedAnnual": "Risk-adjusted profit per year",
+      "netPerM2": "Net profit per m²",
+      "turnovers": "Turnovers per month",
+      "peerPercentile": "Against similar units"
+    },
+    "role": {
+      "title": "Your side of the numbers",
+      "note": {
+        "owner": "You own the apartment, so every cost on this page is yours — including the management fee, which is money leaving your pocket whether or not you do the work yourself.",
+        "operator": "You manage the apartment, so your income is the management fee, not the rent. Only the cost lines you are responsible for come out of it."
+      },
+      "income": "Income",
+      "costs": "Costs you carry",
+      "net": "Left for you",
+      "margin": "Your margin",
+      "otherTitle": {
+        "owner": "The owner's side",
+        "operator": "The operator's side"
+      },
+      "otherBody": "Income {{income}}, costs {{costs}}, leaving {{net}} a month."
+    },
+    "hidden": {
+      "title": "Your own time",
+      "hours": "Hours a month",
+      "value": "Worth a month",
+      "body": "About {{hours}} hours a month, worth roughly {{value}} a year, that nobody invoices you for. It is a real cost: it is the reason a profitable apartment can still feel like a second job."
+    },
+    "exposure": {
+      "title": "What is exposed",
+      "worstCase": "One serious incident — a fire, a flood, a theft — could cost about {{amount}}.",
+      "worstCaseMonths": "That is roughly {{months}} months of the profit above, gone at once rather than spread over years.",
+      "none": "Nothing in your answers combines into a flagged exposure."
+    },
+    "advice": {
+      "title": "What would reduce it",
+      "intro": "Each line is priced against the same model that produced the exposure above: what it costs a year, and what it takes off."
+    },
+    "benchmark": {
+      "title": "How this compares",
+      "body": "This unit sits at about {{percentile}} among units of a similar size.",
+      "reference": "There are not enough comparable units yet, so read this as a reference range rather than a ranking.",
+      "band": {
+        "under40": "under 40 m²",
+        "40to69": "40–69 m²",
+        "70to99": "70–99 m²",
+        "100to149": "100–149 m²",
+        "150plus": "150 m² and over"
+      }
+    }
+  },
+  "errors": {
+    "fixFields": "A few answers need a second look before this can be calculated."
+  },
+  "field": {
+    "role": {
+      "label": "Who is filling this in?",
+      "helper": "A host owns the apartment; an operator runs it for the owner. The two read the same figures as different businesses."
+    },
+    "cleaning_responsibility": {
+      "label": "Who pays for cleaning?",
+      "helper": "Cleaning and laundry. Whoever carries it is the one the changeover bill lands on."
+    },
+    "repairs_responsibility": {
+      "label": "Who pays for repairs and maintenance?",
+      "helper": "Replacements, minor repairs, and the reserve for scheduled maintenance."
+    },
+    "other_costs_responsibility": {
+      "label": "Who pays for everything else?",
+      "helper": "Platform fees, taxes, utilities, insurance and software — every cost line that is not cleaning or repairs."
+    },
+    "area_sqm": {
+      "label": "Apartment size (m²)",
+      "helper": "Total usable floor area used to normalize revenue, costs, and wear per m²."
+    },
+    "avg_nightly_rate": {
+      "label": "Average nightly rate",
+      "helper": "Typical nightly price across booked nights before platform fees."
+    },
+    "highest_nightly_rate": {
+      "label": "Highest nightly rate",
+      "helper": "Peak rate charged during high season, holidays, or major local events."
+    },
+    "lowest_nightly_rate": {
+      "label": "Lowest nightly rate",
+      "helper": "Lowest rate used during slow months or last-minute gap fills."
+    },
+    "occupied_days_month": {
+      "label": "Occupied days per month",
+      "helper": "Average number of booked nights in a typical month across the year."
+    },
+    "avg_stay_nights": {
+      "label": "Average stay length (nights)",
+      "helper": "Average nights per booking. Used to derive the monthly turnovers from occupied days and stay length."
+    },
+    "guest_cleaning_fee": {
+      "label": "Cleaning fee charged to guest (per stay)",
+      "helper": "Separate cleaning fee paid by the guest on each reservation."
+    },
+    "direct_booking_share": {
+      "label": "Direct / off-platform bookings (%)",
+      "helper": "Share of bookings made outside Airbnb/Booking (no platform protection)."
+    },
+    "extra_guest_fee": {
+      "label": "Extra guest fees (monthly)",
+      "helper": "Fees charged for guests above the base occupancy. Not the nightly rate, and not late check-out."
+    },
+    "quick_monthly_revenue": {
+      "label": "Quick monthly revenue total",
+      "helper": "One monthly figure instead of the individual revenue lines below."
+    },
+    "platform_fee_pct": {
+      "label": "Platform commission (%)",
+      "helper": "Average host-side commission charged by Airbnb, Booking.com, or OTAs."
+    },
+    "management_fee_pct": {
+      "label": "Management / operator fee (%)",
+      "helper": "Share of booking revenue retained for managing the apartment. Leave it blank if you manage it yourself."
+    },
+    "cleaning_cost_monthly": {
+      "label": "Apartment cleaning (monthly)",
+      "helper": "What you pay to have the apartment cleaned across every changeover in a typical month."
+    },
+    "laundry_cost_monthly": {
+      "label": "Linen & towel laundry (monthly)",
+      "helper": "Washing, drying, ironing, or linen service across every changeover in a typical month."
+    },
+    "consumables_cost": {
+      "label": "Guest consumables (monthly)",
+      "helper": "Bottled water, coffee/tea, toiletries, bulbs, batteries, maps, or printouts."
+    },
+    "property_tax_monthly": {
+      "label": "Property tax (monthly equivalent)",
+      "helper": "Annual real estate tax divided by 12."
+    },
+    "tourist_and_income_tax": {
+      "label": "Tourist tax & rental income tax (monthly)",
+      "helper": "Local occupancy taxes plus income/flat tax tied to short-term rental revenue."
+    },
+    "utilities_monthly": {
+      "label": "Utilities & connectivity (monthly)",
+      "helper": "Electricity, heating/cooling, water, building fees, internet, and phone line."
+    },
+    "replacements_repairs_monthly": {
+      "label": "Replacements & minor repairs (monthly)",
+      "helper": "Ongoing replacement of towels, linens, dishes, small appliances, and furniture wear."
+    },
+    "preventive_maintenance_monthly": {
+      "label": "Scheduled maintenance (monthly)",
+      "helper": "Monthly reserve for plumbing, painting, floor sanding, and AC servicing."
+    },
+    "insurance_monthly": {
+      "label": "Insurance cost (monthly)",
+      "helper": "Combined monthly cost of property and contents coverage, if carried."
+    },
+    "software_tools_monthly": {
+      "label": "Per-unit software & hardware fees (monthly)",
+      "helper": "Calendar sync, dynamic pricing, smart lock subscriptions, or guest tools."
+    },
+    "payment_processing_pct": {
+      "label": "Card & bank processing fees (%)",
+      "helper": "Average card acquiring, payout, and bank transfer fees on collected revenue."
+    },
+    "quick_monthly_costs": {
+      "label": "Quick monthly costs total",
+      "helper": "One monthly figure instead of the individual cost lines below."
+    },
+    "building_age_years": {
+      "label": "Building age (years)",
+      "helper": "Approximate age of the building (older plumbing, wiring, and windows raise failure risk)."
+    },
+    "years_since_renovation": {
+      "label": "Years since full renovation",
+      "helper": "Years since the last complete interior renovation."
+    },
+    "monthly_turnovers": {
+      "label": "Guest turnovers per month",
+      "helper": "Separate check-ins per month — turnovers, not nights. Left blank, it is estimated from occupied days and stay length."
+    },
+    "checkin_mode": {
+      "label": "Dominant check-in method",
+      "helper": "Whether guests mostly enter via lockbox/smart lock or are greeted in person. Greeting them costs your time, not just their convenience."
+    },
+    "contents_value": {
+      "label": "Total value of furnishings & items",
+      "helper": "Estimated replacement cost of furniture, appliances, electronics, and decor inside the unit."
+    },
+    "had_damage_last_12m": {
+      "label": "Damage incidents in the past 12 months",
+      "helper": "Any guest-caused breakage, heavy staining, or missing items over the last year."
+    },
+    "damage_claim_outcome": {
+      "label": "Outcome of last damage incident",
+      "helper": "Whether platform support or the guest covered the repair cost."
+    },
+    "unit_insured": {
+      "label": "Is the apartment structure insured?",
+      "helper": "Covers walls, fixed installations, and structural incidents."
+    },
+    "contents_insured": {
+      "label": "Are furnishings & items insured?",
+      "helper": "Covers furniture, TVs, appliances, and guest-accessible equipment."
+    },
+    "deposit_collected": {
+      "label": "Do you collect a security deposit?",
+      "helper": "A deposit that is actually held recovers part of whatever a claim does not."
+    },
+    "pets_and_events": {
+      "label": "Are pets or events allowed?",
+      "helper": "Pets and gatherings raise deep-cleaning and damage exposure. Smoking is asked separately."
+    },
+    "smoking_allowed": {
+      "label": "Is smoking allowed inside?",
+      "helper": "Indoor smoking is the one house rule with a fire consequence rather than a wear-and-tear one."
+    },
+    "fire_extinguisher": {
+      "label": "Is there a serviced fire extinguisher?",
+      "helper": "A checked extinguisher halves the modelled fire exposure, and costs far less than the fire."
+    },
+    "host_cancellations_12m": {
+      "label": "Cancellations you made in the past 12 months",
+      "helper": "Stays cancelled from your side — the ones a guest did not cancel."
+    },
+    "uses_pre_stay_docs": {
+      "label": "Do you document unit condition before check-in?",
+      "helper": "Whether the unit is photographed before a new guest arrives."
+    },
+    "pre_stay_record_storage": {
+      "label": "How are pre-stay photos captured & stored?",
+      "helper": "Chat apps and gallery uploads often lose original timestamps or mix old photos."
+    }
+  },
+  "enum": {
+    "role": {
+      "owner": "I own the apartment (host)",
+      "operator": "I manage it for the owner (operator)"
+    },
+    "cleaning_responsibility": {
+      "owner": "The owner",
+      "operator": "The operator",
+      "shared": "Split between us"
+    },
+    "repairs_responsibility": {
+      "owner": "The owner",
+      "operator": "The operator",
+      "shared": "Split between us"
+    },
+    "other_costs_responsibility": {
+      "owner": "The owner",
+      "operator": "The operator",
+      "shared": "Split between us"
+    },
+    "checkin_mode": {
+      "self_checkin": "Self check-in (lockbox or smart lock)",
+      "mixed": "Mixed — some self, some in person",
+      "in_person": "Greeted in person"
+    },
+    "had_damage_last_12m": {
+      "none": "No incidents",
+      "one_two": "One or two",
+      "three_plus": "Three or more"
+    },
+    "host_cancellations_12m": {
+      "none": "None",
+      "one_two": "One or two",
+      "three_plus": "Three or more"
+    },
+    "damage_claim_outcome": {
+      "paid_full": "Paid in full",
+      "paid_partial": "Paid in part",
+      "denied_or_unclaimed": "Denied or never claimed"
+    },
+    "pre_stay_record_storage": {
+      "chat_or_gallery": "Chat app or phone gallery",
+      "live_timestamped": "Live, timestamped capture"
+    },
+    "yesNo": {
+      "yes": "Yes",
+      "no": "No"
+    },
+    "unset": "Not answered"
+  },
+  "quick": {
+    "revenue": {
+      "label": "Quick monthly revenue",
+      "helper": "Fill this in, or fill in the individual lines below — anything you enter in a line wins."
+    },
+    "costs": {
+      "label": "Quick monthly costs",
+      "helper": "Fill this in, or fill in the individual lines below — anything you enter in a line wins."
+    },
+    "ignored": "Not used: your individual lines below take priority."
+  },
+  "validation": {
+    "required": "This one is needed before you can go on.",
+    "number": "Enter a number.",
+    "nonNegative": "Enter zero or more.",
+    "areaRange": "Enter the usable floor area in square metres, between 12 and 500.",
+    "ratePositive": "Enter a nightly rate greater than zero.",
+    "highestBelowAvg": "The peak rate cannot be below the average nightly rate.",
+    "lowestAboveAvg": "The lowest rate cannot be above the average nightly rate.",
+    "daysRange": "Enter the occupied nights per month, between 1 and 31.",
+    "stayRange": "Enter the average stay length in nights, between 1 and 90.",
+    "percent0to100": "Enter a percentage between 0 and 100.",
+    "platformFeeRange": "Enter the platform commission, between 0 and 35 percent.",
+    "managementFeeRange": "Enter the management fee, between 0 and 50 percent.",
+    "processingRange": "Enter the card and bank processing fees, between 0 and 10 percent.",
+    "ageRange": "Enter the building age in whole years, between 0 and 200.",
+    "renovationRange": "Enter the years since renovation in whole years, between 0 and 100.",
+    "renovationAfterBuild": "A renovation cannot be older than the building.",
+    "turnoverRange": "Enter the turnovers per month, between 0.5 and 31."
+  },
+  "callout": {
+    "success": {
+      "title": "What is working well",
+      "subtitle": "A few things are already in your favour here."
+    },
+    "warning": {
+      "title": "Where costs can be optimised",
+      "subtitle": "The largest controllable gaps we can see."
+    },
+    "alert": {
+      "title": "The main risk to this profit",
+      "subtitle": "One factor stands out above the rest."
+    }
+  },
+  "success": {
+    "cleaningFeeCoversTurnover": "Your cleaning fee brings in {{surplus}} a month more than the cleaning and laundry it pays for.",
+    "documentationInPlace": "You photograph the unit before check-in and keep live, timestamped records.",
+    "netMarginStrong": "A net margin of {{percent}} is a strong result for a unit this size.",
+    "directBookingsStrong": "{{percent}} of your bookings come direct, so you keep more of every stay.",
+    "bothInsured": "Both the structure and the contents are insured.",
+    "none": "Nothing stands out as a clear strength yet — the figures above are a fair starting point."
+  },
+  "warning": {
+    "cleaningTurnoverGap": "Cleaning and laundry cost {{amount}} a month more than the fee you charge for them.",
+    "otaFeeShare": "Platform commission takes {{amount}} a month — direct bookings would keep more of it.",
+    "consumablesPerM2": "Consumables run {{amount}} a month above what a unit this size usually needs.",
+    "utilitiesPerM2": "Utilities and connectivity run {{amount}} a month above the average for this size.",
+    "managementFeeShare": "Management fees take {{amount}} a month, which is above the usual share.",
+    "none": "No cost gap is large enough to be worth changing right now."
+  },
+  "risk": {
+    "unclaimedDamage": "Damage recovery is the biggest exposure: about {{amount}} a year goes unrecovered after incidents.",
+    "insuranceGap": "The gap between what incidents cost and what insurance covers is about {{amount}} a year.",
+    "depositProtection": "Holding a security deposit takes about {{amount}} a year off your unrecovered damage.",
+    "turnoverExposure": "Your monthly turnover count adds about {{amount}} a year in wear and tear.",
+    "checkinMethod": "How guests check in adds about {{amount}} a year to your exposure.",
+    "documentationGap": "Photos kept in a chat app or a phone gallery instead of a live, timestamped record add about {{amount}} a year in disputed damage.",
+    "fireHazard": "Smoking indoors without a serviced extinguisher adds about {{amount}} a year in fire exposure.",
+    "petsAndEvents": "Allowing pets or events adds about {{amount}} a year in deep-cleaning and damage exposure.",
+    "infrastructureAge": "An ageing building without a recent renovation is the biggest exposure: about {{amount}} a year in plumbing, wiring and window failures.",
+    "default": "Nothing stands out as a single dominant risk — every factor is below the level worth flagging."
+  },
+  "exposure": {
+    "fireHazard": {
+      "title": "Smoking indoors with no extinguisher",
+      "body": "Smoking is allowed inside and there is no serviced extinguisher. Each answer is survivable on its own; together they are the cheapest hazard on this page to remove."
+    },
+    "fireUninsured": {
+      "title": "A fire in a building nobody insures",
+      "body": "Smoking indoors, no extinguisher, and no cover on the structure. This is the one combination where a single event can end the whole operation rather than dent a year."
+    },
+    "uninsuredOldBuilding": {
+      "title": "An old building with no cover on the structure",
+      "body": "The building is old and has not been renovated recently, and the structure is not insured. The model already puts about {{amount}} a year against plumbing, wiring and window failures — and all of it lands on you."
+    },
+    "noInsuranceSpend": {
+      "title": "Nothing insured, nothing spent on insurance",
+      "body": "Neither the structure nor the contents are covered, and no insurance cost is entered. Every incident is then paid for in full, out of the profit above."
+    },
+    "uninsuredHighValue": {
+      "title": "{{amount}} of contents with no cover",
+      "body": "The furnishings and equipment are worth about {{amount}} and are not insured, so one incident takes that straight off the profit."
+    },
+    "uninsuredNoDeposit": {
+      "title": "High-value contents, uninsured, with no deposit",
+      "body": "There is about {{amount}} inside, none of it insured, and no deposit is held. A loss has nothing to be recovered from — not the insurer, not the guest."
+    },
+    "premiumRateLowOccupancy": {
+      "title": "A premium rate the calendar is not supporting",
+      "body": "At this nightly rate the unit has to be busy to work, and it is not. Read together, the two usually point at pricing or the listing rather than at demand."
+    },
+    "lowOccupancy": {
+      "title": "Few occupied nights",
+      "body": "The unit is empty more nights than it is full. Every fixed cost on this page is paid whether or not anyone is staying."
+    },
+    "hostCancellations": {
+      "title": "Cancellations you made yourself",
+      "body": "Cancellations from your side cost about {{amount}} in lost bookings over the last year. Unlike a guest's cancellation, this is one you control directly."
+    },
+    "operatorUptime": {
+      "title": "Your income stops when the unit does",
+      "body": "You are paid a share of what the unit takes, so an empty night costs you everything and the owner only the margin. Uptime is your business, not only theirs."
+    }
+  },
+  "advice": {
+    "contentsInsurance": "Contents insurance costs about {{cost}} a year and would take roughly {{benefit}} a year off the modelled exposure.",
+    "unitInsurance": "Structure insurance costs about {{cost}} a year and would take roughly {{benefit}} a year off the modelled exposure.",
+    "fireExtinguisher": "A serviced extinguisher costs about {{cost}} a year and would take roughly {{benefit}} a year off the modelled fire exposure.",
+    "noSmokingIndoors": "Moving smoking outside costs nothing and would take roughly {{benefit}} a year off the modelled exposure.",
+    "liveDocumentation": "Photographing the unit before each arrival costs nothing and would take roughly {{benefit}} a year off disputed damage.",
+    "collectDeposit": "Holding a security deposit costs nothing and would take roughly {{benefit}} a year off unrecovered damage."
+  },
+  "cta": {
+    "documentation": {
+      "title": "Close the documentation gap before the next check-in",
+      "body": "A live, timestamped capture of the unit before each arrival takes a couple of minutes in the browser — nothing to install, no gallery upload — and it is what makes a damage claim stand up.",
+      "link": "See how it works"
+    }
+  }
+}

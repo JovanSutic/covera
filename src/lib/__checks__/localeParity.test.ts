@@ -3,7 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 const LOCALES = ["en", "de", "tr", "sr-Latn"] as const;
-const NAMESPACES = ["assets", "guest", "general", "home", "host"] as const;
+// D2: one of THREE hardcoded namespace lists — the others are localeIntegrity.test.ts and
+// scripts/translate-locales.ts. A namespace missing from this one is silently unchecked by
+// parity, which is how a half-supported namespace reaches a user.
+const NAMESPACES = ["assets", "guest", "general", "home", "host", "calculator"] as const;
 
 function flatten(value: unknown, prefix = ""): string[] {
   if (value === null || typeof value !== "object") return prefix ? [prefix] : [];

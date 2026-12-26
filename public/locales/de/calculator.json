@@ -1,0 +1,458 @@
+{
+  "meta": {
+    "title": "Rechner für Rentabilität und Risiko einer Einheit",
+    "subtitle": "Eine Wohnung, vier Schritte, etwa drei Minuten. Kein Konto, und nichts wird gespeichert."
+  },
+  "steps": {
+    "progress": "Schritt {{current}} von {{total}}",
+    "profile": "Ihre Rolle",
+    "revenue": "Einnahmen",
+    "costs": "Kosten",
+    "risks": "Risiken",
+    "results": "Ergebnisse",
+    "profileHint": "Wer antwortet, und wer trägt was.",
+    "revenueHint": "Was diese Wohnung in einem typischen Monat einbringt.",
+    "costsHint": "Was es kostet, diese Wohnung in einem typischen Monat zu betreiben.",
+    "risksHint": "Wie das Gebäude, die Gäste und die Hausregeln diesen Gewinn gefährden."
+  },
+  "nav": {
+    "back": "Zurück",
+    "next": "Weiter",
+    "calculate": "Rentabilität berechnen",
+    "restart": "Von vorn beginnen"
+  },
+  "section": {
+    "profile": "Ihre Rolle",
+    "revenue": "Einnahmen",
+    "costs": "Kosten",
+    "risks": "Risiken",
+    "costsFees": "Plattform- und Zahlungsgebühren",
+    "costsOperating": "Betriebskosten (monatlich)"
+  },
+  "results": {
+    "title": "Diese Einheit, Monat für Monat",
+    "editHint": "Ändern Sie eine Antwort, ohne den Rest zu verlieren",
+    "editStep": "{{step}} bearbeiten",
+    "breakdown": {
+      "title": "Wie sich die Zahlen zusammensetzen"
+    },
+    "defaultsUsed": "Werte mit der Markierung „Geschätzt“ wurden aus der Wohnfläche abgeleitet, weil Sie diese Felder leer gelassen haben.",
+    "defaultBadge": "Geschätzt",
+    "quickApplied": "Sie haben hier eine monatliche Schnellsumme eingegeben — das sind die Posten, die sie ersetzt hat.",
+    "metrics": {
+      "grossMonthly": "Umsatz pro Monat",
+      "totalCostsMonthly": "Kosten pro Monat",
+      "netMonthly": "Nettogewinn pro Monat",
+      "netAnnual": "Nettogewinn pro Jahr",
+      "marginPct": "Nettomarge",
+      "riskAdjustedAnnual": "Risikobereinigter Gewinn pro Jahr",
+      "netPerM2": "Nettogewinn pro m²",
+      "turnovers": "Gästewechsel pro Monat",
+      "peerPercentile": "Im Vergleich zu ähnlichen Einheiten"
+    },
+    "role": {
+      "title": "Ihre Seite der Zahlen",
+      "note": {
+        "owner": "Ihnen gehört die Wohnung, also ist jede Kostenposition auf dieser Seite Ihre — auch die Verwaltungsgebühr, denn dieses Geld verlässt Ihre Tasche, ob Sie die Arbeit selbst machen oder nicht.",
+        "operator": "Sie verwalten die Wohnung, Ihr Einkommen ist also die Verwaltungsgebühr und nicht die Miete. Nur die Positionen, für die Sie verantwortlich sind, gehen davon ab."
+      },
+      "income": "Einnahmen",
+      "costs": "Von Ihnen getragene Kosten",
+      "net": "Ihnen bleibt",
+      "margin": "Ihre Marge",
+      "otherTitle": {
+        "owner": "Die Seite des Eigentümers",
+        "operator": "Die Seite des Betreibers"
+      },
+      "otherBody": "Einnahmen {{income}}, Kosten {{costs}}, monatlich bleiben {{net}}."
+    },
+    "hidden": {
+      "title": "Ihre eigene Zeit",
+      "hours": "Stunden pro Monat",
+      "value": "Monatlicher Wert",
+      "body": "Rund {{hours}} Stunden pro Monat, etwa {{value}} pro Jahr, die Ihnen niemand in Rechnung stellt. Das sind echte Kosten: deshalb kann sich eine rentable Wohnung trotzdem wie ein Zweitjob anfühlen."
+    },
+    "exposure": {
+      "title": "Was auf dem Spiel steht",
+      "worstCase": "Ein schwerer Vorfall — ein Brand, ein Wasserschaden, ein Diebstahl — könnte etwa {{amount}} kosten.",
+      "worstCaseMonths": "Das sind rund {{months}} Monate des Gewinns oben, auf einmal statt über Jahre verteilt.",
+      "none": "Aus Ihren Antworten ergibt sich keine markierte Belastung."
+    },
+    "advice": {
+      "title": "Was das verringern würde",
+      "intro": "Jede Zeile ist gegen dasselbe Modell gerechnet, das die Belastung oben erzeugt hat: was es pro Jahr kostet und was es abnimmt."
+    },
+    "benchmark": {
+      "title": "Wie das abschneidet",
+      "body": "Diese Einheit liegt bei etwa {{percentile}} im Vergleich zu ähnlich großen Einheiten.",
+      "reference": "Es gibt noch nicht genug vergleichbare Einheiten — lesen Sie das deshalb als Referenzbereich, nicht als Rangliste.",
+      "band": {
+        "under40": "unter 40 m²",
+        "40to69": "40–69 m²",
+        "70to99": "70–99 m²",
+        "100to149": "100–149 m²",
+        "150plus": "150 m² und mehr"
+      }
+    }
+  },
+  "errors": {
+    "fixFields": "Einige Antworten müssen noch einmal geprüft werden, bevor gerechnet werden kann."
+  },
+  "field": {
+    "role": {
+      "label": "Wer füllt das aus?",
+      "helper": "Ein Gastgeber besitzt die Wohnung, ein Betreiber führt sie für den Eigentümer. Beide lesen dieselben Zahlen als unterschiedliche Geschäfte."
+    },
+    "cleaning_responsibility": {
+      "label": "Wer zahlt die Reinigung?",
+      "helper": "Reinigung und Wäsche. Wer sie trägt, bei dem landet die Wechselrechnung."
+    },
+    "repairs_responsibility": {
+      "label": "Wer zahlt Reparaturen und Instandhaltung?",
+      "helper": "Ersatz, kleine Reparaturen und die Rücklage für geplante Instandhaltung."
+    },
+    "other_costs_responsibility": {
+      "label": "Wer zahlt alles andere?",
+      "helper": "Plattformgebühren, Steuern, Nebenkosten, Versicherung und Software — jede Position, die nicht Reinigung oder Reparatur ist."
+    },
+    "area_sqm": {
+      "label": "Wohnungsgröße (m²)",
+      "helper": "Gesamte nutzbare Wohnfläche, mit der Einnahmen, Kosten und Verschleiß pro m² normiert werden."
+    },
+    "avg_nightly_rate": {
+      "label": "Durchschnittlicher Nachtpreis",
+      "helper": "Üblicher Nachtpreis über die gebuchten Nächte, vor Plattformgebühren."
+    },
+    "highest_nightly_rate": {
+      "label": "Höchster Nachtpreis",
+      "helper": "Höchstpreis in der Hochsaison, an Feiertagen oder bei großen Veranstaltungen."
+    },
+    "lowest_nightly_rate": {
+      "label": "Niedrigster Nachtpreis",
+      "helper": "Niedrigster Preis in schwachen Monaten oder für kurzfristige Lückenfüller."
+    },
+    "occupied_days_month": {
+      "label": "Belegte Tage pro Monat",
+      "helper": "Durchschnittlich gebuchte Nächte in einem typischen Monat des Jahres."
+    },
+    "avg_stay_nights": {
+      "label": "Durchschnittliche Aufenthaltsdauer (Nächte)",
+      "helper": "Durchschnittliche Nächte pro Buchung. Daraus werden die monatlichen Wechsel aus belegten Tagen und Aufenthaltsdauer abgeleitet."
+    },
+    "guest_cleaning_fee": {
+      "label": "An den Gast berechnete Reinigungsgebühr (pro Aufenthalt)",
+      "helper": "Separate Reinigungsgebühr, die der Gast pro Reservierung zahlt."
+    },
+    "direct_booking_share": {
+      "label": "Direkte / plattformunabhängige Buchungen (%)",
+      "helper": "Anteil der Buchungen außerhalb von Airbnb/Booking (ohne Plattformschutz)."
+    },
+    "extra_guest_fee": {
+      "label": "Zusatzgästegebühren (monatlich)",
+      "helper": "Gebühren für Gäste über die Grundbelegung hinaus. Nicht der Nachtpreis und nicht der späte Check-out."
+    },
+    "quick_monthly_revenue": {
+      "label": "Schneller Monatsumsatz",
+      "helper": "Ein Monatswert statt der einzelnen Einnahmepositionen unten."
+    },
+    "platform_fee_pct": {
+      "label": "Plattformprovision (%)",
+      "helper": "Durchschnittliche Gastgeberprovision von Airbnb, Booking.com oder OTAs."
+    },
+    "management_fee_pct": {
+      "label": "Verwaltungs- und Betreibergebühr (%)",
+      "helper": "Anteil der Buchungseinnahmen für die Verwaltung der Wohnung. Lassen Sie das Feld leer, wenn Sie selbst verwalten."
+    },
+    "cleaning_cost_monthly": {
+      "label": "Reinigung der Wohnung (monatlich)",
+      "helper": "Was Sie zahlen, um die Wohnung in einem typischen Monat über alle Wechsel hinweg reinigen zu lassen."
+    },
+    "laundry_cost_monthly": {
+      "label": "Wäsche und Handtücher (monatlich)",
+      "helper": "Waschen, Trocknen, Bügeln oder Wäscheservice über alle Wechsel eines typischen Monats."
+    },
+    "consumables_cost": {
+      "label": "Verbrauchsmaterial für Gäste (monatlich)",
+      "helper": "Wasser, Kaffee und Tee, Toilettenartikel, Glühbirnen, Batterien, Pläne oder Ausdrucke."
+    },
+    "property_tax_monthly": {
+      "label": "Grundsteuer (Monatsanteil)",
+      "helper": "Jährliche Grundsteuer geteilt durch 12."
+    },
+    "tourist_and_income_tax": {
+      "label": "Kurtaxe und Mietertragsteuer (monatlich)",
+      "helper": "Kommunale Aufenthaltsabgaben plus Ertrag- oder Pauschalsteuer auf Kurzzeitmiete."
+    },
+    "utilities_monthly": {
+      "label": "Nebenkosten und Internet (monatlich)",
+      "helper": "Strom, Heizung und Kühlung, Wasser, Hausgeld, Internet und Telefonanschluss."
+    },
+    "replacements_repairs_monthly": {
+      "label": "Ersatz und kleine Reparaturen (monatlich)",
+      "helper": "Laufender Ersatz von Handtüchern, Bettwäsche, Geschirr, Kleingeräten und Möbelabnutzung."
+    },
+    "preventive_maintenance_monthly": {
+      "label": "Geplante Instandhaltung (monatlich)",
+      "helper": "Monatliche Rücklage für Sanitär, Malerarbeiten, Bodenschleifen und Klimaservice."
+    },
+    "insurance_monthly": {
+      "label": "Versicherungskosten (monatlich)",
+      "helper": "Monatliche Gesamtkosten für Gebäude- und Inhaltsversicherung, falls vorhanden."
+    },
+    "software_tools_monthly": {
+      "label": "Software und Hardware pro Einheit (monatlich)",
+      "helper": "Kalendersynchronisation, dynamische Preisgestaltung, Smart-Lock-Abos oder Gästetools."
+    },
+    "payment_processing_pct": {
+      "label": "Karten- und Bankgebühren (%)",
+      "helper": "Durchschnittliche Kartenakquise-, Auszahlungs- und Überweisungsgebühren auf vereinnahmte Einnahmen."
+    },
+    "quick_monthly_costs": {
+      "label": "Schnelle Monatskosten",
+      "helper": "Ein Monatswert statt der einzelnen Kostenpositionen unten."
+    },
+    "building_age_years": {
+      "label": "Gebäudealter (Jahre)",
+      "helper": "Ungefähres Alter des Gebäudes (ältere Leitungen, Elektrik und Fenster erhöhen das Ausfallrisiko)."
+    },
+    "years_since_renovation": {
+      "label": "Jahre seit der letzten Vollrenovierung",
+      "helper": "Jahre seit der letzten vollständigen Innenrenovierung."
+    },
+    "monthly_turnovers": {
+      "label": "Gästewechsel pro Monat",
+      "helper": "Getrennte Check-ins pro Monat, also Wechsel und nicht Nächte. Bleibt das Feld leer, wird der Wert aus belegten Tagen und Aufenthaltsdauer geschätzt."
+    },
+    "checkin_mode": {
+      "label": "Übliche Check-in-Methode",
+      "helper": "Ob Gäste überwiegend per Schlüsselkasten oder Smart Lock eintreten oder persönlich begrüßt werden. Die Begrüßung kostet Ihre Zeit, nicht nur deren Bequemlichkeit."
+    },
+    "contents_value": {
+      "label": "Gesamtwert der Einrichtung und Gegenstände",
+      "helper": "Geschätzter Wiederbeschaffungswert von Möbeln, Geräten, Elektronik und Dekoration in der Wohnung."
+    },
+    "had_damage_last_12m": {
+      "label": "Schadensfälle in den letzten 12 Monaten",
+      "helper": "Vom Gast verursachte Bruchschäden, starke Flecken oder fehlende Gegenstände im letzten Jahr."
+    },
+    "damage_claim_outcome": {
+      "label": "Ergebnis des letzten Schadensfalls",
+      "helper": "Ob der Plattform-Support oder der Gast die Reparaturkosten übernommen hat."
+    },
+    "unit_insured": {
+      "label": "Ist die Wohnung strukturell versichert?",
+      "helper": "Deckt Wände, feste Installationen und strukturelle Schäden ab."
+    },
+    "contents_insured": {
+      "label": "Ist die Einrichtung versichert?",
+      "helper": "Deckt Möbel, Fernseher, Geräte und für Gäste zugängliche Ausstattung ab."
+    },
+    "deposit_collected": {
+      "label": "Verlangen Sie eine Kaution?",
+      "helper": "Eine Kaution, die tatsächlich einbehalten wird, deckt einen Teil dessen, was ein Anspruch nicht deckt."
+    },
+    "pets_and_events": {
+      "label": "Sind Haustiere oder Feiern erlaubt?",
+      "helper": "Haustiere und Feiern erhöhen Grundreinigung und Schadensrisiko. Rauchen wird separat gefragt."
+    },
+    "smoking_allowed": {
+      "label": "Ist Rauchen drinnen erlaubt?",
+      "helper": "Rauchen in Innenräumen ist die einzige Hausregel mit Brandfolge statt nur Abnutzung."
+    },
+    "fire_extinguisher": {
+      "label": "Gibt es einen gewarteten Feuerlöscher?",
+      "helper": "Ein geprüfter Feuerlöscher halbiert die modellierte Brandbelastung und kostet weit weniger als der Brand."
+    },
+    "host_cancellations_12m": {
+      "label": "Stornierungen von Ihrer Seite in den letzten 12 Monaten",
+      "helper": "Aufenthalte, die Sie storniert haben — nicht die, die ein Gast storniert hat."
+    },
+    "uses_pre_stay_docs": {
+      "label": "Dokumentieren Sie den Zustand vor dem Check-in?",
+      "helper": "Ob die Wohnung fotografiert wird, bevor ein neuer Gast anreist."
+    },
+    "pre_stay_record_storage": {
+      "label": "Wie werden Vor-Anreise-Fotos erfasst und gespeichert?",
+      "helper": "Chat-Apps und Galerie-Uploads verlieren oft die ursprünglichen Zeitstempel oder mischen alte Fotos."
+    }
+  },
+  "enum": {
+    "role": {
+      "owner": "Mir gehört die Wohnung (Gastgeber)",
+      "operator": "Ich verwalte sie für den Eigentümer (Betreiber)"
+    },
+    "cleaning_responsibility": {
+      "owner": "Der Eigentümer",
+      "operator": "Der Betreiber",
+      "shared": "Geteilt"
+    },
+    "repairs_responsibility": {
+      "owner": "Der Eigentümer",
+      "operator": "Der Betreiber",
+      "shared": "Geteilt"
+    },
+    "other_costs_responsibility": {
+      "owner": "Der Eigentümer",
+      "operator": "Der Betreiber",
+      "shared": "Geteilt"
+    },
+    "checkin_mode": {
+      "self_checkin": "Selbst-Check-in (Schlüsselkasten oder Smart Lock)",
+      "mixed": "Gemischt, teils selbst und teils persönlich",
+      "in_person": "Persönliche Begrüßung"
+    },
+    "had_damage_last_12m": {
+      "none": "Keine Vorfälle",
+      "one_two": "Einer oder zwei",
+      "three_plus": "Drei oder mehr"
+    },
+    "host_cancellations_12m": {
+      "none": "Keine",
+      "one_two": "Eine oder zwei",
+      "three_plus": "Drei oder mehr"
+    },
+    "damage_claim_outcome": {
+      "paid_full": "Voll erstattet",
+      "paid_partial": "Teilweise erstattet",
+      "denied_or_unclaimed": "Abgelehnt oder nie geltend gemacht"
+    },
+    "pre_stay_record_storage": {
+      "chat_or_gallery": "Chat-App oder Handygalerie",
+      "live_timestamped": "Live mit Zeitstempel"
+    },
+    "yesNo": {
+      "yes": "Ja",
+      "no": "Nein"
+    },
+    "unset": "Nicht beantwortet"
+  },
+  "quick": {
+    "revenue": {
+      "label": "Schnelle Monatseinnahmen",
+      "helper": "Tragen Sie hier einen Wert ein oder füllen Sie die einzelnen Positionen unten aus. Was in einer Position steht, gewinnt."
+    },
+    "costs": {
+      "label": "Schnelle Monatskosten",
+      "helper": "Tragen Sie hier einen Wert ein oder füllen Sie die einzelnen Positionen unten aus. Was in einer Position steht, gewinnt."
+    },
+    "ignored": "Nicht verwendet: Ihre einzelnen Positionen unten haben Vorrang."
+  },
+  "validation": {
+    "required": "Diese Angabe wird gebraucht, bevor es weitergeht.",
+    "number": "Geben Sie eine Zahl ein.",
+    "nonNegative": "Geben Sie null oder mehr ein.",
+    "areaRange": "Geben Sie die nutzbare Wohnfläche in Quadratmetern an, zwischen 12 und 500.",
+    "ratePositive": "Geben Sie einen Nachtpreis größer als null ein.",
+    "highestBelowAvg": "Der Höchstpreis darf nicht unter dem durchschnittlichen Nachtpreis liegen.",
+    "lowestAboveAvg": "Der niedrigste Preis darf nicht über dem durchschnittlichen Nachtpreis liegen.",
+    "daysRange": "Geben Sie die belegten Nächte pro Monat an, zwischen 1 und 31.",
+    "stayRange": "Geben Sie die durchschnittliche Aufenthaltsdauer in Nächten an, zwischen 1 und 90.",
+    "percent0to100": "Geben Sie einen Prozentsatz zwischen 0 und 100 ein.",
+    "platformFeeRange": "Geben Sie die Plattformprovision an, zwischen 0 und 35 Prozent.",
+    "managementFeeRange": "Geben Sie die Verwaltungsgebühr an, zwischen 0 und 50 Prozent.",
+    "processingRange": "Geben Sie die Karten- und Bankgebühren an, zwischen 0 und 10 Prozent.",
+    "ageRange": "Geben Sie das Gebäudealter in ganzen Jahren an, zwischen 0 und 200.",
+    "renovationRange": "Geben Sie die Jahre seit der Renovierung in ganzen Jahren an, zwischen 0 und 100.",
+    "renovationAfterBuild": "Eine Renovierung kann nicht älter sein als das Gebäude.",
+    "turnoverRange": "Geben Sie die Wechsel pro Monat an, zwischen 0,5 und 31."
+  },
+  "callout": {
+    "success": {
+      "title": "Was gut läuft",
+      "subtitle": "Einiges spricht hier bereits für Sie."
+    },
+    "warning": {
+      "title": "Wo sich Kosten senken lassen",
+      "subtitle": "Die größten beeinflussbaren Lücken, die wir sehen."
+    },
+    "alert": {
+      "title": "Das Hauptrisiko für diesen Gewinn",
+      "subtitle": "Ein Faktor sticht deutlich hervor."
+    }
+  },
+  "success": {
+    "cleaningFeeCoversTurnover": "Ihre Reinigungsgebühr bringt monatlich {{surplus}} mehr ein, als Reinigung und Wäsche kosten.",
+    "documentationInPlace": "Sie fotografieren die Wohnung vor dem Check-in und führen Protokolle mit live gesetztem Zeitstempel.",
+    "netMarginStrong": "Eine Nettomarge von {{percent}} ist für eine Einheit dieser Größe ein starkes Ergebnis.",
+    "directBookingsStrong": "{{percent}} Ihrer Buchungen kommen direkt — Sie behalten also mehr von jedem Aufenthalt.",
+    "bothInsured": "Sowohl das Gebäude als auch die Einrichtung sind versichert.",
+    "none": "Noch sticht keine klare Stärke hervor — die Zahlen oben sind ein fairer Ausgangspunkt."
+  },
+  "warning": {
+    "cleaningTurnoverGap": "Reinigung und Wäsche kosten monatlich {{amount}} mehr, als Sie dafür berechnen.",
+    "otaFeeShare": "Die Plattformprovision kostet monatlich {{amount}} — Direktbuchungen würden mehr davon behalten.",
+    "consumablesPerM2": "Verbrauchsmaterial liegt monatlich {{amount}} über dem, was eine Einheit dieser Größe üblicherweise braucht.",
+    "utilitiesPerM2": "Nebenkosten und Internet liegen monatlich {{amount}} über dem Durchschnitt dieser Größe.",
+    "managementFeeShare": "Verwaltungsgebühren kosten monatlich {{amount}}, also mehr als der übliche Anteil.",
+    "none": "Keine Kostenlücke ist derzeit groß genug, um eine Änderung zu rechtfertigen."
+  },
+  "risk": {
+    "unclaimedDamage": "Schadensersatz ist die größte Belastung: rund {{amount}} pro Jahr werden nach Vorfällen nicht erstattet.",
+    "insuranceGap": "Die Lücke zwischen den Kosten von Vorfällen und der Versicherungsleistung beträgt rund {{amount}} pro Jahr.",
+    "depositProtection": "Eine einbehaltene Kaution nimmt rund {{amount}} pro Jahr von Ihrem nicht erstatteten Schaden.",
+    "turnoverExposure": "Ihre monatlichen Gästewechsel verursachen rund {{amount}} pro Jahr an Abnutzung.",
+    "checkinMethod": "Die Check-in-Art erhöht Ihre Belastung um rund {{amount}} pro Jahr.",
+    "documentationGap": "Fotos in einem Chat oder der Handygalerie statt eines live gestempelten Protokolls kosten rund {{amount}} pro Jahr an strittigen Schäden.",
+    "fireHazard": "Rauchen in Innenräumen ohne gewarteten Feuerlöscher erhöht die Brandbelastung um rund {{amount}} pro Jahr.",
+    "petsAndEvents": "Haustiere oder Feiern kosten rund {{amount}} pro Jahr an Grundreinigung und Schadensrisiko.",
+    "infrastructureAge": "Ein altes Gebäude ohne aktuelle Renovierung ist die größte Belastung: rund {{amount}} pro Jahr für Leitungen, Elektrik und Fenster.",
+    "default": "Kein einzelnes Risiko dominiert — jeder Faktor liegt unter der Schwelle, ab der er erwähnt werden sollte."
+  },
+  "exposure": {
+    "fireHazard": {
+      "title": "Rauchen drinnen ohne Feuerlöscher",
+      "body": "Rauchen ist drinnen erlaubt und es gibt keinen gewarteten Feuerlöscher. Jede Antwort allein ist verkraftbar; zusammen sind sie das billigste Risiko auf dieser Seite."
+    },
+    "fireUninsured": {
+      "title": "Ein Brand in einem Gebäude ohne Versicherung",
+      "body": "Rauchen drinnen, kein Feuerlöscher und kein Schutz für die Substanz. Das ist die eine Kombination, in der ein einzelnes Ereignis den ganzen Betrieb beenden kann."
+    },
+    "uninsuredOldBuilding": {
+      "title": "Altes Gebäude ohne Schutz für die Substanz",
+      "body": "Das Gebäude ist alt und lange nicht renoviert, und die Substanz ist nicht versichert. Das Modell rechnet bereits rund {{amount}} pro Jahr für Leitungen, Elektrik und Fenster — und alles davon trifft Sie."
+    },
+    "noInsuranceSpend": {
+      "title": "Nichts versichert, nichts für Versicherung ausgegeben",
+      "body": "Weder Substanz noch Einrichtung sind gedeckt, und es sind keine Versicherungskosten eingetragen. Jeder Vorfall wird dann vollständig aus dem Gewinn oben bezahlt."
+    },
+    "uninsuredHighValue": {
+      "title": "{{amount}} an Einrichtung ohne Deckung",
+      "body": "Möbel und Geräte sind etwa {{amount}} wert und nicht versichert — ein Vorfall nimmt das direkt vom Gewinn."
+    },
+    "uninsuredNoDeposit": {
+      "title": "Wertvolle Einrichtung, unversichert, ohne Kaution",
+      "body": "Es stehen etwa {{amount}} darin, nichts davon versichert und keine Kaution einbehalten. Ein Schaden hat nichts, woraus er ersetzt werden könnte."
+    },
+    "premiumRateLowOccupancy": {
+      "title": "Ein Premiumpreis, den der Kalender nicht trägt",
+      "body": "Bei diesem Nachtpreis muss die Wohnung gut gebucht sein, um zu funktionieren — und das ist sie nicht. Zusammen gelesen deuten beide meist auf Preis oder Inserat hin, nicht auf die Nachfrage."
+    },
+    "lowOccupancy": {
+      "title": "Wenige belegte Nächte",
+      "body": "Die Wohnung steht mehr Nächte leer, als sie belegt ist. Jede Fixkost auf dieser Seite wird bezahlt, ob jemand da ist oder nicht."
+    },
+    "hostCancellations": {
+      "title": "Stornierungen von Ihrer Seite",
+      "body": "Stornierungen von Ihrer Seite kosteten im letzten Jahr rund {{amount}} an verlorenen Buchungen. Anders als beim Gast liegt das direkt in Ihrer Hand."
+    },
+    "operatorUptime": {
+      "title": "Ihr Einkommen endet, wenn die Wohnung steht",
+      "body": "Sie werden am Umsatz der Wohnung beteiligt, also kostet eine leere Nacht Sie alles und den Eigentümer nur die Marge. Auslastung ist Ihr Geschäft, nicht nur seines."
+    }
+  },
+  "advice": {
+    "contentsInsurance": "Eine Inhaltsversicherung kostet etwa {{cost}} pro Jahr und würde die modellierte Belastung um rund {{benefit}} pro Jahr senken.",
+    "unitInsurance": "Eine Gebäudeversicherung kostet etwa {{cost}} pro Jahr und würde die modellierte Belastung um rund {{benefit}} pro Jahr senken.",
+    "fireExtinguisher": "Ein gewarteter Feuerlöscher kostet etwa {{cost}} pro Jahr und würde die modellierte Brandbelastung um rund {{benefit}} pro Jahr senken.",
+    "noSmokingIndoors": "Rauchen nach draußen zu verlegen kostet nichts und würde die modellierte Belastung um rund {{benefit}} pro Jahr senken.",
+    "liveDocumentation": "Die Wohnung vor jeder Anreise zu fotografieren kostet nichts und würde strittige Schäden um rund {{benefit}} pro Jahr senken.",
+    "collectDeposit": "Eine Kaution zu verlangen kostet nichts und würde nicht erstattete Schäden um rund {{benefit}} pro Jahr senken."
+  },
+  "cta": {
+    "documentation": {
+      "title": "Schließen Sie die Dokumentationslücke vor dem nächsten Check-in",
+      "body": "Eine live gestempelte Aufnahme der Wohnung vor jeder Anreise dauert im Browser wenige Minuten — nichts zu installieren, kein Galerie-Upload — und sie ist es, die einen Schadensanspruch belegbar macht.",
+      "link": "So funktioniert es"
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "meta": {
+    "title": "Kalkulator profitabilnosti i rizika jedinice",
+    "subtitle": "Jedan stan, četiri koraka, oko tri minuta. Bez naloga i ništa se ne čuva."
+  },
+  "steps": {
+    "progress": "Korak {{current}} od {{total}}",
+    "profile": "Vaša uloga",
+    "revenue": "Prihod",
+    "costs": "Troškovi",
+    "risks": "Rizici",
+    "results": "Rezultati",
+    "profileHint": "Ko popunjava i ko šta snosi.",
+    "revenueHint": "Koliko ovaj stan zarađuje u tipičnom mesecu.",
+    "costsHint": "Koliko košta vođenje ovog stana u tipičnom mesecu.",
+    "risksHint": "Kako zgrada, gosti i kućna pravila ugrožavaju taj profit."
+  },
+  "nav": {
+    "back": "Nazad",
+    "next": "Dalje",
+    "calculate": "Izračunaj profitabilnost",
+    "restart": "Počni iznova"
+  },
+  "section": {
+    "profile": "Vaša uloga",
+    "revenue": "Prihod",
+    "costs": "Troškovi",
+    "risks": "Rizici",
+    "costsFees": "Naknade platforme i plaćanja",
+    "costsOperating": "Troškovi poslovanja (mesečno)"
+  },
+  "results": {
+    "title": "Ova jedinica, mesec po mesec",
+    "editHint": "Promenite bilo koji odgovor bez gubljenja ostalih",
+    "editStep": "Izmeni {{step}}",
+    "breakdown": {
+      "title": "Kako se brojke sabiraju"
+    },
+    "defaultsUsed": "Vrednosti sa oznakom Procenjeno izračunate su na osnovu kvadrature stana, jer ste ta polja ostavili prazna.",
+    "defaultBadge": "Procenjeno",
+    "quickApplied": "Ovde ste uneli brzi mesečni zbir, pa su ovo stavke koje je zamenio.",
+    "metrics": {
+      "grossMonthly": "Prihod mesečno",
+      "totalCostsMonthly": "Troškovi mesečno",
+      "netMonthly": "Neto dobit mesečno",
+      "netAnnual": "Neto dobit godišnje",
+      "marginPct": "Neto marža",
+      "riskAdjustedAnnual": "Dobit prilagođena riziku godišnje",
+      "netPerM2": "Neto dobit po m²",
+      "turnovers": "Izmene gostiju mesečno",
+      "peerPercentile": "U poređenju sa sličnim jedinicama"
+    },
+    "role": {
+      "title": "Vaša strana brojki",
+      "note": {
+        "owner": "Stan je vaš, pa je svaka troškovna stavka na ovoj strani vaša — uključujući i naknadu za upravljanje, jer taj novac izlazi iz vašeg džepa bez obzira na to da li posao radite sami.",
+        "operator": "Vi upravljate stanom, pa je vaš prihod naknada za upravljanje, a ne kirija. Od toga se odbijaju samo stavke za koje ste vi odgovorni."
+      },
+      "income": "Prihod",
+      "costs": "Troškovi koje snosite",
+      "net": "Vama ostaje",
+      "margin": "Vaša marža",
+      "otherTitle": {
+        "owner": "Strana vlasnika",
+        "operator": "Strana operatera"
+      },
+      "otherBody": "Prihod {{income}}, troškovi {{costs}}, mesečno ostaje {{net}}."
+    },
+    "hidden": {
+      "title": "Vaše sopstveno vreme",
+      "hours": "Sati mesečno",
+      "value": "Vrednost mesečno",
+      "body": "Oko {{hours}} sati mesečno, otprilike {{value}} godišnje, koje vam niko ne fakturiše. To je stvarni trošak: zato profitabilan stan i dalje može da izgleda kao drugi posao."
+    },
+    "exposure": {
+      "title": "Šta je izloženo",
+      "worstCase": "Jedan ozbiljan incident — požar, poplava, krađa — mogao bi da košta oko {{amount}}.",
+      "worstCaseMonths": "To je oko {{months}} meseci dobiti iznad, izgubljenih odjednom umesto tokom godina.",
+      "none": "Iz vaših odgovora se ne sastavlja nijedna označena izloženost."
+    },
+    "advice": {
+      "title": "Šta bi to smanjilo",
+      "intro": "Svaka stavka je procenjena istim modelom koji je proizveo izloženost iznad: koliko košta godišnje i koliko toga skida."
+    },
+    "benchmark": {
+      "title": "Kako se ovo poredi",
+      "body": "Ova jedinica se nalazi na oko {{percentile}} među jedinicama slične veličine.",
+      "reference": "Još uvek nema dovoljno uporedivih jedinica, pa ovo čitajte kao referentni raspon, a ne kao rangiranje.",
+      "band": {
+        "under40": "ispod 40 m²",
+        "40to69": "40–69 m²",
+        "70to99": "70–99 m²",
+        "100to149": "100–149 m²",
+        "150plus": "150 m² i više"
+      }
+    }
+  },
+  "errors": {
+    "fixFields": "Nekoliko odgovora treba ponovo pregledati pre nego što se može izračunati."
+  },
+  "field": {
+    "role": {
+      "label": "Ko popunjava ovo?",
+      "helper": "Domaćin je vlasnik stana, a operater ga vodi za vlasnika. Obojica čitaju iste brojke kao različite poslove."
+    },
+    "cleaning_responsibility": {
+      "label": "Ko plaća čišćenje?",
+      "helper": "Čišćenje i veš. Na koga to padne, na njega dolazi i račun za izmenu gostiju."
+    },
+    "repairs_responsibility": {
+      "label": "Ko plaća popravke i održavanje?",
+      "helper": "Zamene, manje popravke i rezerva za planirano održavanje."
+    },
+    "other_costs_responsibility": {
+      "label": "Ko plaća sve ostalo?",
+      "helper": "Naknade platforme, porezi, režije, osiguranje i softver — svaka stavka koja nije čišćenje ili popravka."
+    },
+    "area_sqm": {
+      "label": "Veličina stana (m²)",
+      "helper": "Ukupna korisna površina po kojoj se prihod, troškovi i habanje svode na metar kvadratni."
+    },
+    "avg_nightly_rate": {
+      "label": "Prosečna cena po noći",
+      "helper": "Uobičajena cena noćenja pre naknada platforme."
+    },
+    "highest_nightly_rate": {
+      "label": "Najviša cena po noći",
+      "helper": "Najviša cena u sezoni, za praznike ili velike lokalne događaje."
+    },
+    "lowest_nightly_rate": {
+      "label": "Najniža cena po noći",
+      "helper": "Najniža cena u slabim mesecima ili za popunjavanje poslednjih slobodnih termina."
+    },
+    "occupied_days_month": {
+      "label": "Mesečna zauzetost",
+      "helper": "Prosečan broj noćenja u tipičnom mesecu tokom godine."
+    },
+    "avg_stay_nights": {
+      "label": "Prosečna dužina boravka (noći)",
+      "helper": "Prosečno noći po rezervaciji. Iz toga se izvode mesečne izmene iz zauzetih dana i dužine boravka."
+    },
+    "guest_cleaning_fee": {
+      "label": "Naknada za čišćenje koju plaća gost (po boravku)",
+      "helper": "Posebna naknada za čišćenje koju gost plaća pri svakoj rezervaciji."
+    },
+    "direct_booking_share": {
+      "label": "Direktne i vanplatformske rezervacije (%)",
+      "helper": "Udeo rezervacija van Airbnb i Bookinga, bez zaštite  i provizije platforme."
+    },
+    "extra_guest_fee": {
+      "label": "Naknade za dodatne goste (mesečno)",
+      "helper": "Naknade za goste iznad osnovnog kapaciteta. Nije cena po noći, a ni kasna odjava."
+    },
+    "quick_monthly_revenue": {
+      "label": "Ukupni mesečni prihodi",
+      "helper": "Jedan mesečni iznos umesto pojedinačnih prihodnih stavki ispod."
+    },
+    "platform_fee_pct": {
+      "label": "Provizija platforme (%)",
+      "helper": "Prosečna provizija koju uzimaju Airbnb, Booking.com ili OTA."
+    },
+    "management_fee_pct": {
+      "label": "Naknada za upravljanje (%)",
+      "helper": "Deo prihoda od rezervacija za upravljanje stanom. Ostavite prazno ako upravljate sami."
+    },
+    "cleaning_cost_monthly": {
+      "label": "Čišćenje stana (mesečno)",
+      "helper": "Koliko plaćate da se stan očisti kroz sve izmene gostiju u tipičnom mesecu."
+    },
+    "laundry_cost_monthly": {
+      "label": "Posteljina i peškiri (mesečno)",
+      "helper": "Pranje, sušenje, peglanje ili servis posteljine kroz sve izmene u tipičnom mesecu."
+    },
+    "consumables_cost": {
+      "label": "Potrošni materijal za goste (mesečno)",
+      "helper": "Voda, kafa i čaj, toaletni pribor, sijalice, baterije, mape ili štampani materijal."
+    },
+    "property_tax_monthly": {
+      "label": "Porez na imovinu (mesečni deo)",
+      "helper": "Godišnji porez na imovinu podeljen sa 12."
+    },
+    "tourist_and_income_tax": {
+      "label": "Boravišna taksa i porez na prihod od izdavanja (mesečno)",
+      "helper": "Lokalne boravišne takse plus porez na prihod ili paušalni porez vezan za kratkoročni najam."
+    },
+    "utilities_monthly": {
+      "label": "Režije i internet (mesečno)",
+      "helper": "Struja, grejanje i hlađenje, voda, troškovi zgrade, internet i telefonska linija."
+    },
+    "replacements_repairs_monthly": {
+      "label": "Zamene i manje popravke (mesečno)",
+      "helper": "Stalna zamena peškira, posteljine, posuđa, malih aparata i habanje nameštaja."
+    },
+    "preventive_maintenance_monthly": {
+      "label": "Planirano održavanje (mesečno)",
+      "helper": "Mesečna rezerva za vodovod, krečenje, brušenje podova i servis klime."
+    },
+    "insurance_monthly": {
+      "label": "Trošak osiguranja (mesečno)",
+      "helper": "Ukupni mesečni trošak osiguranja imovine i stvari, ako postoji."
+    },
+    "software_tools_monthly": {
+      "label": "Softver i oprema po jedinici (mesečno)",
+      "helper": "Sinhronizacija kalendara, dinamično određivanje cena, pretplate za pametne brave ili alati za goste."
+    },
+    "payment_processing_pct": {
+      "label": "Naknade za kartice i banku (%)",
+      "helper": "Prosečne naknade za kartice, isplate i bankovne transfere na naplaćeni prihod."
+    },
+    "quick_monthly_costs": {
+      "label": "Ukupni mesečni troškovi",
+      "helper": "Jedan mesečni iznos umesto pojedinačnih troškovnih stavki ispod."
+    },
+    "building_age_years": {
+      "label": "Starost zgrade (godine)",
+      "helper": "Približna starost zgrade; starije instalacije, struja i prozori povećavaju rizik od kvara."
+    },
+    "years_since_renovation": {
+      "label": "Godine od pune renovacije",
+      "helper": "Godine od poslednje potpune unutrašnje renovacije."
+    },
+    "monthly_turnovers": {
+      "label": "Izmene gostiju mesečno",
+      "helper": "Odvojene prijave gostiju mesečno, dakle izmene a ne noći. Ako ostane prazno, procenjuje se iz zauzetih dana i dužine boravka."
+    },
+    "checkin_mode": {
+      "label": "Preovlađujući način prijave",
+      "helper": "Da li gosti uglavnom ulaze preko kutije za ključeve ili pametne brave, ili ih dočekujete lično. Doček košta vaše vreme, ne samo njihovu udobnost."
+    },
+    "contents_value": {
+      "label": "Ukupna vrednost nameštaja i opreme",
+      "helper": "Procena troška zamene nameštaja, aparata, elektronike i dekoracije u stanu."
+    },
+    "had_damage_last_12m": {
+      "label": "Štete u poslednjih 12 meseci",
+      "helper": "Lomovi, jake fleke ili predmeti koje su gosti izgubili u poslednjih godinu dana."
+    },
+    "damage_claim_outcome": {
+      "label": "Ishod poslednje štete",
+      "helper": "Da li je trošak popravke pokrila podrška platforme ili gost."
+    },
+    "unit_insured": {
+      "label": "Da li je konstrukcija stana osigurana?",
+      "helper": "Pokriva zidove, fiksne instalacije i konstrukcijske štete."
+    },
+    "contents_insured": {
+      "label": "Da li su nameštaj i oprema osigurani?",
+      "helper": "Pokriva nameštaj, televizore, aparate i opremu dostupnu gostima."
+    },
+    "deposit_collected": {
+      "label": "Da li uzimate depozit?",
+      "helper": "Depozit koji se zaista zadrži pokriva deo onoga što zahtev ne pokrije."
+    },
+    "pets_and_events": {
+      "label": "Da li su dozvoljeni ljubimci ili proslave?",
+      "helper": "Ljubimci i okupljanja povećavaju dubinsko čišćenje i rizik od štete. Pušenje se pita odvojeno."
+    },
+    "smoking_allowed": {
+      "label": "Da li je pušenje dozvoljeno unutra?",
+      "helper": "Pušenje u zatvorenom je jedino kućno pravilo čija je posledica požar, a ne samo habanje."
+    },
+    "fire_extinguisher": {
+      "label": "Da li postoji servisiran protivpožarni aparat?",
+      "helper": "Pregledan aparat prepolovljuje modelovanu izloženost požaru i košta mnogo manje od požara."
+    },
+    "host_cancellations_12m": {
+      "label": "Otkazivanja sa vaše strane u poslednjih 12 meseci",
+      "helper": "Boravci koje ste vi otkazali — ne oni koje je otkazao gost."
+    },
+    "uses_pre_stay_docs": {
+      "label": "Da li dokumentujete stanje pre prijave gosta?",
+      "helper": "Da li se stan fotografiše pre dolaska novog gosta."
+    },
+    "pre_stay_record_storage": {
+      "label": "Kako se čuvaju fotografije pre dolaska?",
+      "helper": "Aplikacije za čet i galerije često izgube izvorne vremenske oznake ili pomešaju stare fotografije."
+    }
+  },
+  "enum": {
+    "role": {
+      "owner": "Stan je moj (domaćin)",
+      "operator": "Upravljam njime za vlasnika (operater)"
+    },
+    "cleaning_responsibility": {
+      "owner": "Vlasnik",
+      "operator": "Operater",
+      "shared": "Delimo"
+    },
+    "repairs_responsibility": {
+      "owner": "Vlasnik",
+      "operator": "Operater",
+      "shared": "Delimo"
+    },
+    "other_costs_responsibility": {
+      "owner": "Vlasnik",
+      "operator": "Operater",
+      "shared": "Delimo"
+    },
+    "checkin_mode": {
+      "self_checkin": "Samostalna prijava (kutija za ključeve ili pametna brava)",
+      "mixed": "Kombinovano, delom samostalno i delom lično",
+      "in_person": "Lični doček"
+    },
+    "had_damage_last_12m": {
+      "none": "Bez incidenata",
+      "one_two": "Jedan ili dva",
+      "three_plus": "Tri ili više"
+    },
+    "host_cancellations_12m": {
+      "none": "Nijedno",
+      "one_two": "Jedno ili dva",
+      "three_plus": "Tri ili više"
+    },
+    "damage_claim_outcome": {
+      "paid_full": "Plaćeno u celosti",
+      "paid_partial": "Plaćeno delimično",
+      "denied_or_unclaimed": "Odbijeno ili nikad prijavljeno"
+    },
+    "pre_stay_record_storage": {
+      "chat_or_gallery": "Aplikacija za čet ili galerija telefona",
+      "live_timestamped": "Snimanje uživo, sa vremenskom oznakom"
+    },
+    "yesNo": {
+      "yes": "Da",
+      "no": "Ne"
+    },
+    "unset": "Bez odgovora"
+  },
+  "quick": {
+    "revenue": {
+      "label": "Ukupni mesečni prihodi",
+      "helper": "Unesite jedan iznos ili popunite pojedinačne stavke ispod; ono što unesete u stavku ima prednost."
+    },
+    "costs": {
+      "label": "Ukupni mesečni troškovi",
+      "helper": "Unesite jedan iznos ili popunite pojedinačne stavke ispod; ono što unesete u stavku ima prednost."
+    },
+    "ignored": "Ne koristi se: pojedinačne stavke ispod imaju prednost."
+  },
+  "validation": {
+    "required": "Ovaj podatak je potreban pre nastavka.",
+    "number": "Unesite broj.",
+    "nonNegative": "Unesite nulu ili više.",
+    "areaRange": "Unesite korisnu površinu u kvadratnim metrima, između 12 i 500.",
+    "ratePositive": "Unesite cenu po noći veću od nule.",
+    "highestBelowAvg": "Najviša cena ne može biti niža od prosečne cene po noći.",
+    "lowestAboveAvg": "Najniža cena ne može biti viša od prosečne cene po noći.",
+    "daysRange": "Unesite broj zauzetih noći mesečno, između 1 i 31.",
+    "stayRange": "Unesite prosečnu dužinu boravka u noćima, između 1 i 90.",
+    "percent0to100": "Unesite procenat između 0 i 100.",
+    "platformFeeRange": "Unesite proviziju platforme, između 0 i 35 procenata.",
+    "managementFeeRange": "Unesite naknadu za upravljanje, između 0 i 50 procenata.",
+    "processingRange": "Unesite naknade za kartice i banku, između 0 i 10 procenata.",
+    "ageRange": "Unesite starost zgrade u punim godinama, između 0 i 200.",
+    "renovationRange": "Unesite godine od renovacije kao celi broj, između 0 i 100.",
+    "renovationAfterBuild": "Renovacija ne može biti starija od zgrade.",
+    "turnoverRange": "Unesite broj izmena gostiju mesečno, između 0,5 i 31."
+  },
+  "callout": {
+    "success": {
+      "title": "Šta već radi u vašu korist",
+      "subtitle": "Nekoliko stvari vam ovde već ide u prilog."
+    },
+    "warning": {
+      "title": "Gde se troškovi mogu smanjiti",
+      "subtitle": "Najveći nedostaci na koje možete uticati."
+    },
+    "alert": {
+      "title": "Glavni rizik za ovu dobit",
+      "subtitle": "Jedan faktor se izdvaja iznad ostalih."
+    }
+  },
+  "success": {
+    "cleaningFeeCoversTurnover": "Vaša naknada za čišćenje donosi {{surplus}} mesečno više nego što koštaju čišćenje i veš.",
+    "documentationInPlace": "Fotografišete jedinicu pre prijave i vodite zapise sa živim vremenskim žigom.",
+    "netMarginStrong": "Neto marža od {{percent}} je snažan rezultat za jedinicu ove veličine.",
+    "directBookingsStrong": "{{percent}} vaših rezervacija dolazi direktno, pa zadržavate više od svakog boravka.",
+    "bothInsured": "I objekat i oprema su osigurani.",
+    "none": "Još uvek se ne izdvaja jasna prednost — brojke iznad su poštena početna tačka."
+  },
+  "warning": {
+    "cleaningTurnoverGap": "Čišćenje i veš koštaju {{amount}} mesečno više nego naknada koju za njih naplaćujete.",
+    "otaFeeShare": "Provizija platforme uzima {{amount}} mesečno — direktne rezervacije bi zadržale više.",
+    "consumablesPerM2": "Potrošni materijal je {{amount}} mesečno iznad onoga što jedinica ove veličine obično zahteva.",
+    "utilitiesPerM2": "Režije i internet su {{amount}} mesečno iznad proseka za ovu veličinu.",
+    "managementFeeShare": "Naknade za upravljanje uzimaju {{amount}} mesečno, što je iznad uobičajenog dela.",
+    "none": "Nijedan troškovni nedostatak trenutno nije dovoljno velik da bi se menjao."
+  },
+  "risk": {
+    "unclaimedDamage": "Naplata štete je najveća izloženost: oko {{amount}} godišnje ostane nenaplaćeno nakon incidenata.",
+    "insuranceGap": "Razlika između troška incidenata i onoga što osiguranje pokriva je oko {{amount}} godišnje.",
+    "depositProtection": "Zadržan depozit skida oko {{amount}} godišnje sa vaše nenaplaćene štete.",
+    "turnoverExposure": "Broj mesečnih izmena gostiju dodaje oko {{amount}} godišnje na habanje.",
+    "checkinMethod": "Način na koji gosti ulaze dodaje oko {{amount}} godišnje na vašu izloženost.",
+    "documentationGap": "Fotografije u četu ili galeriji telefona umesto zapisa sa živim vremenskim žigom dodaju oko {{amount}} godišnje na spornu štetu.",
+    "fireHazard": "Pušenje u zatvorenom bez servisiranog aparata dodaje oko {{amount}} godišnje na izloženost požaru.",
+    "petsAndEvents": "Dozvoljavanje ljubimaca ili proslava dodaje oko {{amount}} godišnje na detaljno čišćenje i rizik od štete.",
+    "infrastructureAge": "Stara zgrada bez skorašnje renovacije je najveća izloženost: oko {{amount}} godišnje za instalacije, struju i prozore.",
+    "default": "Nijedan rizik se ne izdvaja kao dominantan — svaki faktor je ispod nivoa vrednog pomena."
+  },
+  "exposure": {
+    "fireHazard": {
+      "title": "Pušenje unutra bez aparata",
+      "body": "Pušenje je dozvoljeno unutra i nema servisiranog aparata. Svaki odgovor je sam po sebi podnošljiv; zajedno su najjeftiniji rizik na ovoj strani."
+    },
+    "fireUninsured": {
+      "title": "Požar u zgradi koju niko ne osigurava",
+      "body": "Pušenje unutra, bez aparata i bez osiguranja konstrukcije. To je jedina kombinacija u kojoj jedan događaj može da okonča celo poslovanje."
+    },
+    "uninsuredOldBuilding": {
+      "title": "Stara zgrada bez osiguranja konstrukcije",
+      "body": "Zgrada je stara i odavno nerenovirana, a konstrukcija nije osigurana. Model već računa oko {{amount}} godišnje za instalacije, struju i prozore — i sve to pada na vas."
+    },
+    "noInsuranceSpend": {
+      "title": "Ništa osigurano, ništa potrošeno na osiguranje",
+      "body": "Ni konstrukcija ni oprema nisu pokrivene, a trošak osiguranja nije unet. Svaki incident se tada plaća u celosti, iz dobiti iznad."
+    },
+    "uninsuredHighValue": {
+      "title": "{{amount}} opreme bez pokrića",
+      "body": "Nameštaj i aparati vrede oko {{amount}} i nisu osigurani, pa jedan incident to skida direktno sa dobiti."
+    },
+    "uninsuredNoDeposit": {
+      "title": "Vredna oprema, neosigurana i bez depozita",
+      "body": "Unutra je oko {{amount}}, ništa od toga nije osigurano i depozit se ne zadržava. Šteta nema iz čega da se nadoknadi."
+    },
+    "premiumRateLowOccupancy": {
+      "title": "Visoka cena koju kalendar ne prati",
+      "body": "Uz ovu cenu po noći stan mora da bude pun da bi funkcionisao, a nije. Zajedno čitano, to obično ukazuje na cenu ili oglas, a ne na potražnju."
+    },
+    "lowOccupancy": {
+      "title": "Malo zauzetih noći",
+      "body": "Stan je prazan više noći nego što je pun. Svaki fiksni trošak na ovoj strani se plaća bez obzira na to da li neko boravi."
+    },
+    "hostCancellations": {
+      "title": "Otkazivanja koja ste sami napravili",
+      "body": "Otkazivanja sa vaše strane koštala su oko {{amount}} u izgubljenim rezervacijama tokom prošle godine. Za razliku od gostovog otkazivanja, ovo je direktno u vašim rukama."
+    },
+    "operatorUptime": {
+      "title": "Vaš prihod staje kada i stan",
+      "body": "Plaća vam se udeo u onome što stan zaradi, pa prazna noć vas košta svega, a vlasnika samo marže. Zauzetost je vaš posao, ne samo njegov."
+    }
+  },
+  "advice": {
+    "contentsInsurance": "Osiguranje opreme košta oko {{cost}} godišnje i skinulo bi otprilike {{benefit}} godišnje sa modelovane izloženosti.",
+    "unitInsurance": "Osiguranje konstrukcije košta oko {{cost}} godišnje i skinulo bi otprilike {{benefit}} godišnje sa modelovane izloženosti.",
+    "fireExtinguisher": "Servisiran protivpožarni aparat košta oko {{cost}} godišnje i skinuo bi otprilike {{benefit}} godišnje sa modelovane izloženosti požaru.",
+    "noSmokingIndoors": "Premeštanje pušenja napolje ne košta ništa i skinulo bi otprilike {{benefit}} godišnje sa modelovane izloženosti.",
+    "liveDocumentation": "Fotografisanje stana pre svakog dolaska ne košta ništa i skinulo bi otprilike {{benefit}} godišnje sa sporne štete.",
+    "collectDeposit": "Uzimanje depozita ne košta ništa i skinulo bi otprilike {{benefit}} godišnje sa nenaplaćene štete."
+  },
+  "cta": {
+    "documentation": {
+      "title": "Zatvorite prazninu u dokumentaciji pre sledeće prijave",
+      "body": "Snimanje jedinice sa živim vremenskim žigom pre svakog dolaska traje nekoliko minuta u pregledaču — ništa se ne instalira, nema otpremanja iz galerije — i upravo to čini zahtev za štetu osnovanim.",
+      "link": "Pogledajte kako funkcioniše"
+    }
+  }
+}
