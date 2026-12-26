@@ -27,7 +27,10 @@ const GOOGLE_LANG_MAP: Record<string, string> = {
 // Listing it was inert (`existsSync` guards it) but made `general.json`'s `common.` KEY
 // PREFIX read as though it lived outside the audited set, which is how the corruption in
 // `common.loadingImage` went unnoticed.
-const NAMESPACES = ["assets", "general", "guest", "host", "home"];
+// D2: one of THREE hardcoded namespace lists — the others are localeParity.test.ts and
+// localeIntegrity.test.ts. A namespace missing from this one is silently SKIPPED by the
+// translator, so its copy quietly stays English.
+const NAMESPACES = ["assets", "general", "guest", "host", "home", "calculator"];
 
 /**
  * Segmentation no longer depends on `<split/>`.

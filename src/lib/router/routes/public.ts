@@ -68,6 +68,21 @@ export const appRoutes: readonly RouteNode[] = [
     handle: { crumb: "home.nav.home" },
   },
   {
+    // D1 (calculator): a public page INSIDE the shell, deliberately declared beside the homepage
+    // rather than in `outsideRoutes` — prep §2 asks for the existing layout shell, and inside it the
+    // Header and its language switcher come for free, which a page in four locales needs.
+    //
+    // `public` and no `accessParam`: nothing about this page is session-dependent. `data` is absent
+    // ON PURPOSE and is not an omission — the page reads nothing (no query key, no request, D15),
+    // so there is nothing for `prefetchCoverage.test.ts` to find and nothing to prefetch.
+    path: "calculator",
+    requires: "public",
+    page: () => import("@/pages/CalculatorPage"),
+    // Inert today (nothing renders `handle.crumb`), written with the namespace prefix the way
+    // `guest:inspectionIntroduction.title` is so it would still resolve if a header started reading it.
+    handle: { crumb: "calculator:meta.title" },
+  },
+  {
     path: "inspection/:id",
     requires: "public",
     params: { id: "uuid" },

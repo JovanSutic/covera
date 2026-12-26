@@ -66,6 +66,14 @@ export function buildPath<D extends PathDefinition>(
  */
 export const appPaths = definePaths({
   root: { pattern: "/", requires: ["public"], params: {} },
+  // D1 (calculator, 2026-12-26): the public unit calculator. `public` is the honest rule — there is
+  // no session, no token and no per-request authorisation, because the page computes from its own
+  // form values and makes no request at all (D15). No `:params`, so nothing is added to `params.ts`.
+  calculator: {
+    pattern: "/calculator",
+    requires: ["public"],
+    params: {},
+  },
   login: { pattern: "/login", requires: ["isAnonymous"], params: {} },
   updatePassword: { pattern: "/update-password", requires: ["public"], params: {} },
   // D10 (pre-launch prep): the recovery request. `isAnonymous` for the same reason /login

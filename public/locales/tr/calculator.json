@@ -1,0 +1,458 @@
+{
+  "meta": {
+    "title": "Birim kârlılık ve risk hesaplayıcısı",
+    "subtitle": "Bir daire, dört adım, yaklaşık üç dakika. Hesap yok ve hiçbir şey kaydedilmez."
+  },
+  "steps": {
+    "progress": "Adım {{current}} / {{total}}",
+    "profile": "Rolünüz",
+    "revenue": "Gelir",
+    "costs": "Giderler",
+    "risks": "Riskler",
+    "results": "Sonuçlar",
+    "profileHint": "Kim yanıtlıyor ve neyi kim karşılıyor.",
+    "revenueHint": "Bu dairenin tipik bir ayda kazandırdığı tutar.",
+    "costsHint": "Bu daireyi tipik bir ayda işletmenin maliyeti.",
+    "risksHint": "Binanın, misafirlerin ve ev kurallarının bu kârı nasıl riske attığı."
+  },
+  "nav": {
+    "back": "Geri",
+    "next": "İleri",
+    "calculate": "Kârlılığı hesapla",
+    "restart": "Baştan başla"
+  },
+  "section": {
+    "profile": "Rolünüz",
+    "revenue": "Gelir",
+    "costs": "Giderler",
+    "risks": "Riskler",
+    "costsFees": "Platform ve ödeme ücretleri",
+    "costsOperating": "İşletme giderleri (aylık)"
+  },
+  "results": {
+    "title": "Bu birim, ay ay",
+    "editHint": "Diğerlerini kaybetmeden herhangi bir yanıtı değiştirin",
+    "editStep": "{{step}} düzenle",
+    "breakdown": {
+      "title": "Rakamlar nasıl bir araya geliyor"
+    },
+    "defaultsUsed": "Tahmini etiketli değerler, o alanları boş bıraktığınız için daire alanından hesaplanmıştır.",
+    "defaultBadge": "Tahmini",
+    "quickApplied": "Burada aylık hızlı bir toplam girdiniz; aşağıdakiler onun yerine geçtiği kalemlerdir.",
+    "metrics": {
+      "grossMonthly": "Aylık gelir",
+      "totalCostsMonthly": "Aylık giderler",
+      "netMonthly": "Aylık net kâr",
+      "netAnnual": "Yıllık net kâr",
+      "marginPct": "Net marj",
+      "riskAdjustedAnnual": "Riske göre düzeltilmiş yıllık kâr",
+      "netPerM2": "m² başına net kâr",
+      "turnovers": "Aylık giriş sayısı",
+      "peerPercentile": "Benzer birimlere kıyasla"
+    },
+    "role": {
+      "title": "Rakamların sizin tarafı",
+      "note": {
+        "owner": "Daire sizin, dolayısıyla bu sayfadaki her gider kalemi size ait — işi kendiniz yapsanız da yapmasanız da cebinizden çıkan yönetim ücreti dahil.",
+        "operator": "Daireyi siz yönetiyorsunuz, dolayısıyla geliriniz kira değil yönetim ücretidir. Bu gelirden yalnızca sorumlu olduğunuz gider kalemleri düşer."
+      },
+      "income": "Gelir",
+      "costs": "Sizin karşıladığınız giderler",
+      "net": "Size kalan",
+      "margin": "Marjınız",
+      "otherTitle": {
+        "owner": "Mal sahibinin tarafı",
+        "operator": "İşletmecinin tarafı"
+      },
+      "otherBody": "Gelir {{income}}, gider {{costs}}; ayda {{net}} kalıyor."
+    },
+    "hidden": {
+      "title": "Kendi zamanınız",
+      "hours": "Aylık saat",
+      "value": "Aylık değeri",
+      "body": "Ayda yaklaşık {{hours}} saat, yılda kabaca {{value}}; bunun faturasını kimse size kesmiyor. Bu gerçek bir maliyet: kârlı bir dairenin yine de ikinci bir iş gibi hissettirmesinin nedeni budur."
+    },
+    "exposure": {
+      "title": "Neyin risk altında olduğu",
+      "worstCase": "Ciddi tek bir olay — yangın, su baskını, hırsızlık — yaklaşık {{amount}} tutabilir.",
+      "worstCaseMonths": "Bu, yukarıdaki kârın yaklaşık {{months}} ayı; yıllara yayılmak yerine bir anda.",
+      "none": "Yanıtlarınız birleştiğinde işaretlenmiş bir risk oluşturmuyor."
+    },
+    "advice": {
+      "title": "Bunu ne azaltır",
+      "intro": "Her satır, yukarıdaki riski üreten modelin aynısıyla fiyatlandırıldı: yılda ne kadara mal oluyor ve ne kadarını götürüyor."
+    },
+    "benchmark": {
+      "title": "Bu nasıl karşılaştırılıyor",
+      "body": "Bu birim, benzer büyüklükteki birimler arasında yaklaşık {{percentile}} seviyesinde.",
+      "reference": "Henüz yeterli sayıda karşılaştırılabilir birim yok; bunu bir sıralama değil, referans aralığı olarak okuyun.",
+      "band": {
+        "under40": "40 m² altı",
+        "40to69": "40–69 m²",
+        "70to99": "70–99 m²",
+        "100to149": "100–149 m²",
+        "150plus": "150 m² ve üzeri"
+      }
+    }
+  },
+  "errors": {
+    "fixFields": "Hesaplama yapılmadan önce birkaç yanıtın yeniden kontrol edilmesi gerekiyor."
+  },
+  "field": {
+    "role": {
+      "label": "Bunu kim dolduruyor?",
+      "helper": "Ev sahibi dairenin sahibidir; işletmeci onu mal sahibi adına yönetir. İkisi de aynı rakamları farklı işler olarak okur."
+    },
+    "cleaning_responsibility": {
+      "label": "Temizliği kim ödüyor?",
+      "helper": "Temizlik ve çamaşır. Bunu kim karşılıyorsa değişim faturası ona gelir."
+    },
+    "repairs_responsibility": {
+      "label": "Onarım ve bakımı kim ödüyor?",
+      "helper": "Yenileme, küçük onarımlar ve planlı bakım karşılığı."
+    },
+    "other_costs_responsibility": {
+      "label": "Diğer her şeyi kim ödüyor?",
+      "helper": "Platform ücretleri, vergiler, faturalar, sigorta ve yazılım — temizlik ya da onarım olmayan her gider kalemi."
+    },
+    "area_sqm": {
+      "label": "Daire büyüklüğü (m²)",
+      "helper": "Gelir, gider ve yıpranmayı metrekare başına normalize etmek için kullanılan toplam kullanılabilir alan."
+    },
+    "avg_nightly_rate": {
+      "label": "Ortalama gecelik fiyat",
+      "helper": "Platform ücretlerinden önce, dolu geceler üzerinden tipik gecelik fiyat."
+    },
+    "highest_nightly_rate": {
+      "label": "En yüksek gecelik fiyat",
+      "helper": "Yüksek sezonda, tatillerde veya büyük yerel etkinliklerde uygulanan en yüksek fiyat."
+    },
+    "lowest_nightly_rate": {
+      "label": "En düşük gecelik fiyat",
+      "helper": "Sakin aylarda veya son dakika boşluklarında uygulanan en düşük fiyat."
+    },
+    "occupied_days_month": {
+      "label": "Aylık dolu gün sayısı",
+      "helper": "Yıl boyunca tipik bir ayda ortalama dolu gece sayısı."
+    },
+    "avg_stay_nights": {
+      "label": "Ortalama konaklama süresi (gece)",
+      "helper": "Rezervasyon başına ortalama gece. Aylık giriş çıkış sayısı dolu gün ve konaklama süresinden buradan türetilir."
+    },
+    "guest_cleaning_fee": {
+      "label": "Misafirden alınan temizlik ücreti (konaklama başına)",
+      "helper": "Misafirin her rezervasyonda ödediği ayrı temizlik ücreti."
+    },
+    "direct_booking_share": {
+      "label": "Doğrudan ve platform dışı rezervasyonlar (%)",
+      "helper": "Airbnb ve Booking dışından gelen rezervasyonların payı; platform koruması yoktur."
+    },
+    "extra_guest_fee": {
+      "label": "Ek misafir ücretleri (aylık)",
+      "helper": "Temel kapasitenin üzerindeki misafirler için alınan ücretler. Gecelik fiyat değil, geç çıkış da değil."
+    },
+    "quick_monthly_revenue": {
+      "label": "Hızlı aylık gelir toplamı",
+      "helper": "Aşağıdaki tek tek gelir kalemleri yerine tek bir aylık tutar."
+    },
+    "platform_fee_pct": {
+      "label": "Platform komisyonu (%)",
+      "helper": "Airbnb, Booking.com veya OTA sitelerinin ev sahibinden aldığı ortalama komisyon."
+    },
+    "management_fee_pct": {
+      "label": "Yönetim ve işletme ücreti (%)",
+      "helper": "Dairenin yönetimi için rezervasyon gelirinden ayrılan pay. Kendiniz yönetiyorsanız boş bırakın."
+    },
+    "cleaning_cost_monthly": {
+      "label": "Daire temizliği (aylık)",
+      "helper": "Tipik bir ayda tüm giriş çıkışlar boyunca daireyi temizletmek için ödediğiniz tutar."
+    },
+    "laundry_cost_monthly": {
+      "label": "Çamaşır ve havlu (aylık)",
+      "helper": "Tipik bir ayın tüm değişimlerinde yıkama, kurutma, ütü veya çamaşırhane maliyeti."
+    },
+    "consumables_cost": {
+      "label": "Misafir sarf malzemeleri (aylık)",
+      "helper": "Su, kahve ve çay, tuvalet malzemeleri, ampul, pil, harita veya çıktılar."
+    },
+    "property_tax_monthly": {
+      "label": "Emlak vergisi (aylık karşılığı)",
+      "helper": "Yıllık emlak vergisinin 12 aya bölünmüş hâli."
+    },
+    "tourist_and_income_tax": {
+      "label": "Konaklama ve kira gelir vergisi (aylık)",
+      "helper": "Yerel konaklama vergileri ile kısa dönem kiralamaya bağlı gelir veya götürü vergi."
+    },
+    "utilities_monthly": {
+      "label": "Faturalar ve internet (aylık)",
+      "helper": "Elektrik, ısıtma ve soğutma, su, bina aidatı, internet ve telefon hattı."
+    },
+    "replacements_repairs_monthly": {
+      "label": "Yenileme ve küçük onarımlar (aylık)",
+      "helper": "Havlu, nevresim, tabak, küçük cihaz ve mobilya yıpranmasının sürekli yenilenmesi."
+    },
+    "preventive_maintenance_monthly": {
+      "label": "Planlı bakım (aylık)",
+      "helper": "Tesisat, boya, zemin zımparası ve klima bakımı için aylık karşılık."
+    },
+    "insurance_monthly": {
+      "label": "Sigorta maliyeti (aylık)",
+      "helper": "Varsa bina ve eşya sigortasının aylık toplam maliyeti."
+    },
+    "software_tools_monthly": {
+      "label": "Birim başına yazılım ve donanım ücretleri (aylık)",
+      "helper": "Takvim senkronizasyonu, dinamik fiyatlandırma, akıllı kilit abonelikleri veya misafir araçları."
+    },
+    "payment_processing_pct": {
+      "label": "Kart ve banka işlem ücretleri (%)",
+      "helper": "Tahsil edilen gelir üzerinden ortalama kart, ödeme ve banka transferi ücretleri."
+    },
+    "quick_monthly_costs": {
+      "label": "Hızlı aylık gider toplamı",
+      "helper": "Aşağıdaki tek tek gider kalemleri yerine tek bir aylık tutar."
+    },
+    "building_age_years": {
+      "label": "Bina yaşı (yıl)",
+      "helper": "Binanın yaklaşık yaşı; eski tesisat, elektrik ve pencereler arıza riskini artırır."
+    },
+    "years_since_renovation": {
+      "label": "Son tadilattan bu yana geçen yıl",
+      "helper": "Son tam iç tadilattan bu yana geçen yıl."
+    },
+    "monthly_turnovers": {
+      "label": "Aylık misafir giriş çıkış sayısı",
+      "helper": "Aylık ayrı giriş sayısı; gece değil, giriş çıkış. Boş bırakılırsa dolu gün ve konaklama süresinden tahmin edilir."
+    },
+    "checkin_mode": {
+      "label": "Ağırlıklı giriş yöntemi",
+      "helper": "Misafirlerin çoğunlukla kilit kutusu veya akıllı kilit ile mi girdiği, yoksa yüz yüze mi karşılandığı. Karşılama onların rahatlığı kadar sizin zamanınıza da mal olur."
+    },
+    "contents_value": {
+      "label": "Mobilya ve eşyaların toplam değeri",
+      "helper": "Daire içindeki mobilya, cihaz, elektronik ve dekorasyonun tahmini yenileme maliyeti."
+    },
+    "had_damage_last_12m": {
+      "label": "Son 12 aydaki hasar olayları",
+      "helper": "Geçen yıl misafir kaynaklı kırılma, yoğun leke veya kaybolan eşyalar."
+    },
+    "damage_claim_outcome": {
+      "label": "Son hasar olayının sonucu",
+      "helper": "Onarım maliyetini platform desteğinin mi yoksa misafirin mi karşıladığı."
+    },
+    "unit_insured": {
+      "label": "Daire yapısı sigortalı mı?",
+      "helper": "Duvarları, sabit tesisatı ve yapısal olayları kapsar."
+    },
+    "contents_insured": {
+      "label": "Mobilya ve eşyalar sigortalı mı?",
+      "helper": "Mobilya, televizyon, cihazlar ve misafirin erişebildiği ekipmanı kapsar."
+    },
+    "deposit_collected": {
+      "label": "Depozito alıyor musunuz?",
+      "helper": "Gerçekten tutulan bir depozito, talebin karşılamadığı kısmın bir bölümünü geri kazandırır."
+    },
+    "pets_and_events": {
+      "label": "Evcil hayvan veya etkinlik serbest mi?",
+      "helper": "Evcil hayvan ve toplantılar derin temizlik ve hasar riskini artırır. Sigara ayrıca sorulur."
+    },
+    "smoking_allowed": {
+      "label": "İçeride sigara serbest mi?",
+      "helper": "İçeride sigara, aşınma değil yangın sonucu doğuran tek ev kuralıdır."
+    },
+    "fire_extinguisher": {
+      "label": "Bakımlı bir yangın söndürücü var mı?",
+      "helper": "Kontrol edilmiş bir söndürücü, modellenen yangın riskini yarıya indirir ve yangından çok daha ucuza gelir."
+    },
+    "host_cancellations_12m": {
+      "label": "Son 12 ayda sizin iptal ettikleriniz",
+      "helper": "Sizin tarafınızdan iptal edilen konaklamalar — misafirin iptal etmedikleri."
+    },
+    "uses_pre_stay_docs": {
+      "label": "Girişten önce dairenin durumunu kaydediyor musunuz?",
+      "helper": "Yeni bir misafir gelmeden önce dairenin fotoğraflanıp fotoğraflanmadığı."
+    },
+    "pre_stay_record_storage": {
+      "label": "Giriş öncesi fotoğraflar nasıl alınıp saklanıyor?",
+      "helper": "Sohbet uygulamaları ve galeri yüklemeleri özgün zaman damgalarını sık sık kaybeder veya eski fotoğrafları karıştırır."
+    }
+  },
+  "enum": {
+    "role": {
+      "owner": "Daire benim (ev sahibi)",
+      "operator": "Mal sahibi adına ben yönetiyorum (işletmeci)"
+    },
+    "cleaning_responsibility": {
+      "owner": "Mal sahibi",
+      "operator": "İşletmeci",
+      "shared": "Paylaşılır"
+    },
+    "repairs_responsibility": {
+      "owner": "Mal sahibi",
+      "operator": "İşletmeci",
+      "shared": "Paylaşılır"
+    },
+    "other_costs_responsibility": {
+      "owner": "Mal sahibi",
+      "operator": "İşletmeci",
+      "shared": "Paylaşılır"
+    },
+    "checkin_mode": {
+      "self_checkin": "Kendi kendine giriş (kilit kutusu veya akıllı kilit)",
+      "mixed": "Karma; kısmen kendi kendine, kısmen yüz yüze",
+      "in_person": "Yüz yüze karşılama"
+    },
+    "had_damage_last_12m": {
+      "none": "Olay yok",
+      "one_two": "Bir veya iki",
+      "three_plus": "Üç veya daha fazla"
+    },
+    "host_cancellations_12m": {
+      "none": "Yok",
+      "one_two": "Bir veya iki",
+      "three_plus": "Üç veya daha fazla"
+    },
+    "damage_claim_outcome": {
+      "paid_full": "Tamamı ödendi",
+      "paid_partial": "Kısmen ödendi",
+      "denied_or_unclaimed": "Reddedildi veya hiç talep edilmedi"
+    },
+    "pre_stay_record_storage": {
+      "chat_or_gallery": "Sohbet uygulaması veya telefon galerisi",
+      "live_timestamped": "Canlı, zaman damgalı kayıt"
+    },
+    "yesNo": {
+      "yes": "Evet",
+      "no": "Hayır"
+    },
+    "unset": "Yanıtlanmadı"
+  },
+  "quick": {
+    "revenue": {
+      "label": "Hızlı aylık gelir",
+      "helper": "Buraya tek bir tutar yazın ya da aşağıdaki kalemleri doldurun; bir kaleme yazdığınız değer geçerlidir."
+    },
+    "costs": {
+      "label": "Hızlı aylık giderler",
+      "helper": "Buraya tek bir tutar yazın ya da aşağıdaki kalemleri doldurun; bir kaleme yazdığınız değer geçerlidir."
+    },
+    "ignored": "Kullanılmıyor: aşağıdaki kalemler önceliklidir."
+  },
+  "validation": {
+    "required": "Devam etmeden önce bu bilgi gerekli.",
+    "number": "Bir sayı girin.",
+    "nonNegative": "Sıfır veya daha fazlasını girin.",
+    "areaRange": "Kullanılabilir alanı metrekare olarak girin, 12 ile 500 arasında.",
+    "ratePositive": "Sıfırdan büyük bir gecelik fiyat girin.",
+    "highestBelowAvg": "En yüksek fiyat, ortalama gecelik fiyatın altında olamaz.",
+    "lowestAboveAvg": "En düşük fiyat, ortalama gecelik fiyatın üstünde olamaz.",
+    "daysRange": "Aylık dolu gece sayısını girin, 1 ile 31 arasında.",
+    "stayRange": "Ortalama konaklama süresini gece olarak girin, 1 ile 90 arasında.",
+    "percent0to100": "0 ile 100 arasında bir yüzde girin.",
+    "platformFeeRange": "Platform komisyonunu girin, 0 ile 35 yüzde arasında.",
+    "managementFeeRange": "Yönetim ücretini girin, 0 ile 50 yüzde arasında.",
+    "processingRange": "Kart ve banka işlem ücretlerini girin, 0 ile 10 yüzde arasında.",
+    "ageRange": "Bina yaşını tam yıl olarak girin, 0 ile 200 arasında.",
+    "renovationRange": "Tadilattan bu yana geçen yılı tam sayı olarak girin, 0 ile 100 arasında.",
+    "renovationAfterBuild": "Bir tadilat binadan daha eski olamaz.",
+    "turnoverRange": "Aylık giriş çıkış sayısını girin, 0,5 ile 31 arasında."
+  },
+  "callout": {
+    "success": {
+      "title": "İyi giden şeyler",
+      "subtitle": "Burada birkaç şey zaten sizin lehinize."
+    },
+    "warning": {
+      "title": "Maliyetlerin azaltılabileceği yerler",
+      "subtitle": "Görebildiğimiz en büyük kontrol edilebilir açıklar."
+    },
+    "alert": {
+      "title": "Bu kâr için ana risk",
+      "subtitle": "Bir faktör diğerlerinden açıkça ayrılıyor."
+    }
+  },
+  "success": {
+    "cleaningFeeCoversTurnover": "Temizlik ücretiniz, karşıladığı temizlik ve çamaşır maliyetinden ayda {{surplus}} fazla getiriyor.",
+    "documentationInPlace": "Girişten önce birimin fotoğrafını çekiyor ve canlı, zaman damgalı kayıtlar tutuyorsunuz.",
+    "netMarginStrong": "{{percent}} net marj, bu büyüklükteki bir birim için güçlü bir sonuç.",
+    "directBookingsStrong": "Rezervasyonlarınızın {{percent}} kadarı doğrudan geliyor; böylece her konaklamadan daha fazlası size kalıyor.",
+    "bothInsured": "Hem yapı hem de eşyalar sigortalı.",
+    "none": "Henüz belirgin bir güçlü yön öne çıkmıyor — yukarıdaki rakamlar iyi bir başlangıç noktası."
+  },
+  "warning": {
+    "cleaningTurnoverGap": "Temizlik ve çamaşır, bunlar için aldığınız ücretten ayda {{amount}} fazla tutuyor.",
+    "otaFeeShare": "Platform komisyonu ayda {{amount}} alıyor — doğrudan rezervasyonlar daha fazlasını size bırakır.",
+    "consumablesPerM2": "Sarf malzemeleri, bu büyüklükteki bir birimin genelde ihtiyaç duyduğundan ayda {{amount}} fazla.",
+    "utilitiesPerM2": "Faturalar ve internet, bu büyüklüğün ortalamasından ayda {{amount}} fazla.",
+    "managementFeeShare": "Yönetim ücretleri ayda {{amount}} tutuyor; bu olağan payın üzerinde.",
+    "none": "Şu anda değiştirmeye değecek kadar büyük bir maliyet açığı yok."
+  },
+  "risk": {
+    "unclaimedDamage": "Hasar tahsili en büyük risk: olaylardan sonra yılda yaklaşık {{amount}} geri alınamıyor.",
+    "insuranceGap": "Olayların maliyeti ile sigortanın karşıladığı arasındaki fark yılda yaklaşık {{amount}}.",
+    "depositProtection": "Tutulan bir depozito, geri alınamayan hasarınızdan yılda yaklaşık {{amount}} düşürür.",
+    "turnoverExposure": "Aylık giriş sayınız yılda yaklaşık {{amount}} aşınma maliyeti ekliyor.",
+    "checkinMethod": "Giriş şekli, riskinize yılda yaklaşık {{amount}} ekliyor.",
+    "documentationGap": "Canlı, zaman damgalı kayıt yerine sohbet uygulamasında veya telefon galerisinde tutulan fotoğraflar, ihtilaflı hasarlarda yılda yaklaşık {{amount}} ekliyor.",
+    "fireHazard": "İçeride sigara ve bakımlı söndürücü olmaması, yangın riskine yılda yaklaşık {{amount}} ekliyor.",
+    "petsAndEvents": "Evcil hayvana veya etkinliğe izin vermek; derin temizlik ve hasar riskinde yılda yaklaşık {{amount}} ekliyor.",
+    "infrastructureAge": "Yakın zamanda yenilenmemiş eski bir bina en büyük risk: tesisat, elektrik ve pencere arızaları için yılda yaklaşık {{amount}}.",
+    "default": "Baskın tek bir risk öne çıkmıyor — her faktör dikkat çekmeye değer seviyenin altında."
+  },
+  "exposure": {
+    "fireHazard": {
+      "title": "Söndürücüsüz iç mekânda sigara",
+      "body": "İçeride sigara serbest ve bakımlı bir söndürücü yok. Her yanıt tek başına atlatılabilir; ikisi birlikte bu sayfadaki en ucuza giderilebilir risk."
+    },
+    "fireUninsured": {
+      "title": "Sigortasız bir binada yangın",
+      "body": "İçeride sigara, söndürücü yok ve yapının sigortası yok. Tek bir olayın bir yılı sarsmakla kalmayıp tüm işi bitirebileceği tek bileşim budur."
+    },
+    "uninsuredOldBuilding": {
+      "title": "Yapısı sigortasız eski bir bina",
+      "body": "Bina eski ve uzun süredir tadilat görmemiş, yapı da sigortalı değil. Model tesisat, elektrik ve pencereler için yılda yaklaşık {{amount}} hesaplıyor — ve tamamı size düşüyor."
+    },
+    "noInsuranceSpend": {
+      "title": "Hiçbir şey sigortalı değil, sigortaya hiç harcama yok",
+      "body": "Ne yapı ne eşya güvence altında ve sigorta gideri girilmemiş. Bu durumda her olayın bedeli tamamen yukarıdaki kârdan ödenir."
+    },
+    "uninsuredHighValue": {
+      "title": "Güvencesiz {{amount}} değerinde eşya",
+      "body": "Mobilya ve cihazlar yaklaşık {{amount}} değerinde ve sigortalı değil; tek bir olay bunu doğrudan kârdan düşer."
+    },
+    "uninsuredNoDeposit": {
+      "title": "Değerli eşya, sigortasız ve depozitosuz",
+      "body": "İçeride yaklaşık {{amount}} var; hiçbiri sigortalı değil ve depozito tutulmuyor. Bir kaybın telafi edilebileceği hiçbir kaynak yok."
+    },
+    "premiumRateLowOccupancy": {
+      "title": "Takvimin taşımadığı bir yüksek fiyat",
+      "body": "Bu gecelik fiyatta dairenin işlemesi için dolu olması gerekir, ama değil. İkisi birlikte okunduğunda genellikle talep değil fiyat ya da ilan sorununa işaret eder."
+    },
+    "lowOccupancy": {
+      "title": "Az sayıda dolu gece",
+      "body": "Daire, dolu olduğundan daha çok gece boş kalıyor. Bu sayfadaki her sabit gider, içinde biri olsun olmasın ödenir."
+    },
+    "hostCancellations": {
+      "title": "Kendi yaptığınız iptaller",
+      "body": "Sizin tarafınızdan yapılan iptaller geçen yıl yaklaşık {{amount}} kayıp rezervasyona mal oldu. Misafirin iptalinin aksine bu doğrudan sizin elinizde."
+    },
+    "operatorUptime": {
+      "title": "Daire durduğunda geliriniz de durur",
+      "body": "Dairenin hasılatından pay alıyorsunuz; bu yüzden boş bir gece size her şeye, mal sahibine ise yalnızca marja mal olur. Doluluk sadece onun değil, sizin de işiniz."
+    }
+  },
+  "advice": {
+    "contentsInsurance": "Eşya sigortası yılda yaklaşık {{cost}} tutar ve modellenen riskten yılda kabaca {{benefit}} düşürür.",
+    "unitInsurance": "Yapı sigortası yılda yaklaşık {{cost}} tutar ve modellenen riskten yılda kabaca {{benefit}} düşürür.",
+    "fireExtinguisher": "Bakımlı bir söndürücü yılda yaklaşık {{cost}} tutar ve modellenen yangın riskinden yılda kabaca {{benefit}} düşürür.",
+    "noSmokingIndoors": "Sigara içmeyi dışarı taşımak hiçbir şeye mal olmaz ve modellenen riskten yılda kabaca {{benefit}} düşürür.",
+    "liveDocumentation": "Her varıştan önce daireyi fotoğraflamak hiçbir şeye mal olmaz ve ihtilaflı hasarlardan yılda kabaca {{benefit}} düşürür.",
+    "collectDeposit": "Depozito tutmak hiçbir şeye mal olmaz ve geri alınamayan hasardan yılda kabaca {{benefit}} düşürür."
+  },
+  "cta": {
+    "documentation": {
+      "title": "Bir sonraki girişten önce belgeleme açığını kapatın",
+      "body": "Her varıştan önce birimin canlı, zaman damgalı kaydı tarayıcıda birkaç dakika sürer — kurulacak bir şey yok, galeri yüklemesi yok — ve hasar talebini geçerli kılan da budur.",
+      "link": "Nasıl çalıştığını görün"
+    }
+  }
+}
